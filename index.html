@@ -4031,7 +4031,7 @@ function profile() {
   const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Гость';
   page('Профиль', '<div class="ss-hero"><div class="ss-ico" data-av style="width:76px;height:76px;margin:0 auto;border-radius:50%;font-size:28px;overflow:hidden;padding:0">' + esc(name[0]) + '</div><div class="amt" style="font-size:24px;margin-top:12px">' + esc(name) + '</div><div class="sub">' + (u.username ? '@' + esc(u.username) : 'Telegram') + (WLAPI.mode === 'demo' ? ' · <span class="ss-demo">демо-данные</span>' : '') + '</div></div>'
     + sec('Помощь') + card(row(ico(I.help), 'Поддержка', 'ответим в Telegram', '', 'sup') + row(ico(I.doc), 'Условия и AML-политика', 'документы сервиса', '', 'docs'))
-    + note('Оформление и цвет бренда выбираются в боте, кнопкой «Старт»'),
+    ,
     { mount: el => { if (window.WL_avatar) window.WL_avatar(el.querySelector('[data-av]')); },
       on: { sup: () => toast('Партнёр укажет свою поддержку'), docs: () => toast('Партнёр подставит свои документы') } });
 }
