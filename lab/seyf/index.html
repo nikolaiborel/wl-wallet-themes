@@ -619,16 +619,36 @@ main,section,header,footer,h1,h2,p{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .money.in-rub{font-size:clamp(26px,8.1vw,39px)}.ss-cardv .top{min-height:0}
+html[data-theme] .ss-h{grid-template-columns:44px minmax(0,1fr) 44px}
+.ss [data-terms] .ss-kv{align-items:center;font-size:14px}
+.ss [data-terms] .ss-kv b{flex:none}
+.ss [data-terms] .ss-kv span{color:var(--mut)}
+.ss [data-terms] .ss-kv:first-child b{font-weight:750}
+.ss .ss-prod{padding:18px 3px 10px;text-align:left}
+.ss .ss-prod h3{font:650 18px/1.2 var(--face);letter-spacing:-.035em}
+.ss [data-products]{display:grid;gap:4px;background:color-mix(in srgb,var(--fg) 6%,var(--s-bg));padding:4px;border-radius:16px}
+.ss [data-products] button{flex:1;border:0;background:transparent;border-radius:13px;color:var(--mut)}
+.ss [data-products] button.on{background:var(--paper);color:var(--fg);box-shadow:0 2px 4px #11141b18}
+.ss .ss-acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss .ss-act{display:flex;align-items:center;gap:8px;font:600 13px/1.1 var(--face)}
+.ss .ss-act i{margin:0;width:34px;height:34px;flex:none}
+.ss .ss-act:disabled{opacity:.5}
+.ss-sheet{padding-bottom:0;align-items:flex-end;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.ss-sheet>div{max-height:calc(var(--height) - var(--st));overflow-y:auto;padding-bottom:calc(16px + var(--sb))}
+.ss-sheet .x{width:44px;height:44px}
+.ss-sheet .ss-btn{animation-delay:.65s}
+.ss-sheet p,.ss-sheet h3{animation-delay:.52s}
+@media(max-height:640px){.ss-sheet .ss-fan{height:188px;transform:scale(.8)}}
 
 .seyf{--mut:#a2a6ae;--link:color-mix(in srgb,var(--a) 77%,white);--s-card:#191a1e!important;--pos:#79dcbc;--line:#25262b;--radius:14px;--s-ico-fg:var(--link)!important}
 .seyf .feed .top{min-height:64px}
 .seyf .top [data-do=drawer]{margin-left:-9px}
 .seyf .logo{font-size:24px}.seyf .demo{font-family:ui-monospace,monospace;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
 .vault{position:relative;text-align:center;background:radial-gradient(ellipse closest-side at 50% 36%,#27292d,transparent);padding-top:4px}
-.dial{width:clamp(96px,14.1vh,128px);aspect-ratio:1;position:relative;border-radius:50%;box-shadow:inset 0 0 0 1px #424448,inset 0 2px 0 #65676b,0 8px 22px #03050788;background:linear-gradient(145deg,#2f3136,#131416);padding:15px}
+.dial{--size:clamp(100px,14.1vh,128px);width:var(--size);height:var(--size);display:block;position:relative;margin-inline:auto;box-sizing:border-box;appearance:none;-webkit-appearance:none;line-height:0;border-radius:50%;box-shadow:inset 0 0 0 1px #424448,inset 0 2px 0 #65676b,0 8px 22px #03050788;background:linear-gradient(145deg,#2f3136,#131416);padding:0}
 .dial:before{content:"";position:absolute;inset:5px;border-radius:50%;background:repeating-conic-gradient(#a2a3a6 0 1deg,transparent 1.25deg 6deg);mask:radial-gradient(closest-side,transparent 89%,#000 91%);-webkit-mask:radial-gradient(closest-side,transparent 89%,#000 91%)}
-.dial span{display:block;height:100%;background:radial-gradient(ellipse at 50% 25%,#26272e,#111214);border:1px solid #45464a;padding:9%;border-radius:50%;color:#e7e8e9;box-shadow:inset 0 4px 9px #050609,0 1px 0 #75767d;--wh-bg:#191a20}
-.dial svg{filter:drop-shadow(0 3px 1px #06060b);animation:wl-wheel 1.4s cubic-bezier(.23,.8,.22,1) both}
+.dial span{display:block;position:absolute;inset:12%;background:radial-gradient(ellipse at 50% 25%,#26272e,#111214);border:1px solid #45464a;padding:9%;border-radius:50%;color:#e7e8e9;box-shadow:inset 0 4px 9px #050609,0 1px 0 #75767d;--wh-bg:#191a20}
+.dial svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 1px #06060b);animation:wl-wheel 1.4s cubic-bezier(.23,.8,.22,1) both}
 .dial.locked svg{animation-direction:reverse;color:var(--link)}
 .dial:after{content:"";position:absolute;top:2px;left:calc(50% - 4px);border:4px solid transparent;border-top:8px solid var(--link)}
 .seyf .label{justify-content:center;letter-spacing:.2em;font-size:11px;text-transform:uppercase;color:var(--mut);margin:9px 0 0;padding-left:32px}
@@ -653,7 +673,278 @@ main,section,header,footer,h1,h2,p{margin:0}
 .safeBar{display:flex;align-items:center;gap:10px;padding:10px var(--g) 12px;box-shadow:0 -10px 16px var(--s-bg)}
 .safeBar .round{width:50px;height:50px}
 .safeBar .action{min-height:50px;background:var(--a);color:var(--s-on-acc);border-radius:14px}
-@media(max-height:680px){.dial{width:82px;padding:12px}.seyf .rail{margin-top:12px}.seyf .coin{min-height:54px}}
+@media(max-height:680px){.dial{--size:96px}.seyf .rail{margin-top:12px}.seyf .coin{min-height:54px}}
+html[data-theme=seif] .ss-h{height:66px}
+html[data-theme=seif] .ss-h h2{font:600 19px/1.2 var(--face);letter-spacing:-.03em;text-transform:none}
+html[data-theme=seif] .ss-sec{font:580 16px/1.25 var(--face);letter-spacing:-.02em;text-transform:none;color:var(--fg);margin:22px 2px 12px}
+.seyf .ss .ss-back{border-radius:50%;background:#1d1e22}
+.seyf .ss .hub{gap:10px}
+.seyf .hub .hub-cash{background:linear-gradient(#202226,#191a1d);box-shadow:inset 0 1px #ffffff14;gap:13px}
+.seyf .hub-cash .hub-icon{padding:8px;border-radius:12px;background:#ffffff0a}
+.seyf .hub-cash .hub-icon svg{width:20px;height:20px}
+.seyf .hub-scan{background:linear-gradient(115deg,color-mix(in srgb,var(--a) 17%,#171819),#18191b);min-height:96px!important}
+.seyf .hub-scan img{width:62px}
+.seyf .hub-scan .hub-copy b{font-size:17px}
+.seyf .hub-group{background:transparent}
+.seyf .hub-line .hub-icon{width:30px}
+.seyf .hub-group small{display:none}
+.seyf .hub-group button{min-height:62px}
+.seyf .hub-countries{background:transparent;border:1px solid #292b30}
+.seyf .hub-countries .hub-copy b,.seyf .hub-group .hub-copy b{font-weight:550}
+.seyf .ss-car .ss-cardv:not(.us):not(.ph),.seyf .ss-cardv:not(.us):not(.ph),.seyf .ss-vc.a{background:linear-gradient(123deg,#08090b33,#1f202180),url(../../assets/t-metal.webp) center/cover;box-shadow:inset 0 0 0 1px #ffffff40,0 10px 18px #0003}
+.seyf .ss-car .ss-cardv.us{background:linear-gradient(110deg,#5b461d,#ad843a 48%,#896229 70%,#573b14);box-shadow:inset 0 0 0 1px #e5c77d80}
+.seyf .ss-cardv .top>span:first-child{text-transform:uppercase;font-weight:440;letter-spacing:.24em}
+.seyf .ss-btn{font-weight:650}
+.seyf .ss [data-products] button.on{color:var(--link);background:#2a2b30}
+.seyf .ss .ss-card{border-radius:18px}
+
+.hub{display:grid;gap:12px;padding:6px 0 16px}
+.hub button{display:flex;width:100%;align-items:center;text-align:left;min-width:0;gap:13px;padding:16px;background:var(--paper);border-radius:var(--radius);color:var(--fg);position:relative;overflow:hidden;isolation:isolate;font:500 15px/1.35 var(--face)}
+.hub-copy{flex:1;min-width:0;z-index:1}
+.hub-copy b,.hub-copy small{display:block}
+.hub-copy b{font-size:16px;font-weight:640;letter-spacing:-.027em}
+.hub-copy small{font-size:13px;color:var(--mut);margin-top:3px}
+.hub-icon,.hub-chevron{display:grid;place-items:center;flex:none;color:var(--link)}
+.hub-icon svg{width:24px;height:24px}
+.hub-chevron{color:var(--mut)}
+.hub-chevron svg{width:17px;height:17px}
+.hub img{width:78px;object-fit:contain}
+.hub-group{background:var(--paper);border-radius:var(--radius);padding:0 15px}
+.hub-group button{padding:15px 0;background:none;border-radius:0}
+.hub-line+.hub-line{border-top:1px solid var(--line)}
+.hub-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hub-pair button{align-items:flex-start;flex-direction:column;gap:10px;padding:15px}
+.hub-pair .hub-chevron{display:none}
+.hub-pair small{font-size:12.5px}
+.hub button.hub-scan,.hub button.hub-poster{min-height:110px}
+.hub-scan .hub-copy b,.hub-poster .hub-copy b{font-size:20px}
+.hub button.hub-poster{background:var(--a);color:var(--s-on-acc)}
+.hub-poster small,.hub-poster .hub-chevron{color:inherit}
+.hub .hub-story{padding:0;gap:0}
+.hub-story img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.hub .hub-story .hub-copy{padding:12px}
+.hub .hub-object{gap:4px}
+.hub-object img{align-self:center;width:82px}
+.hub-object.hub-deposit{background:#e2f5da}
+.hub-object.hub-withdraw{background:#eee9ff}
+.hub-object.hub-cards{background:#ffeedb}
+.hub-object.hub-qr{background:#e1ecff}
+.hub button.hub-vault{display:block;min-height:170px;background:radial-gradient(ellipse at 90% 16%,#646162 0,transparent 44%),linear-gradient(120deg,#292a2e,#16171a 73%);border-radius:21px;box-shadow:inset 0 0 0 1px #ffffff1a;padding:20px}
+.hub-vault .hub-copy{display:block;max-width:55%}
+.hub-vault .hub-copy b{font-size:clamp(19px,5.5vw,27px);letter-spacing:-.045em}
+.hub-vault .hub-copy small{color:#d1d1d5;max-width:115px;font-size:14px;margin-top:6px}
+.hub-vault .hub-chevron{display:flex;align-items:center;justify-content:flex-start;margin-top:18px;gap:3px;color:var(--link)}
+.hub-vault .hub-chevron:before{content:"Открыть";font-weight:650;font-style:normal;font-size:14px}
+.hub-fan{position:absolute;inset:0 0 0 52%;pointer-events:none}
+.hub-fan i{width:66%;aspect-ratio:0.64;position:absolute;top:19%;left:7%;border-radius:12px;background:#131418 url(../../assets/t-metal.webp) center/cover;box-shadow:0 0 0 1px #ffffff42,0 2px 20px #0c0c0c88;transform-origin:50% 100%;transform:rotate(-12deg);animation:hub-open .65s cubic-bezier(.2,.8,.3,1.15) both}
+.hub-fan i:nth-child(2){transform:rotate(7deg);background:linear-gradient(115deg,#9d7b32,#e8cb85 37%,#bf9d56 60%,#9b712c);animation-delay:.06s}
+.hub-fan i:last-child{transform:rotate(27deg);top:22%;background:#1d1e20 url(../../assets/t-metal.webp) center/cover;animation-delay:.12s}
+.hub-fan i:last-child:after{content:"";position:absolute;width:26%;height:12%;background:linear-gradient(120deg,#eece82,#ffedcb,#af8033);border-radius:4px;left:13%;top:46%}
+.hub-fan span{display:block;font:400 13px system-ui;letter-spacing:.2em;padding:14px 12px}
+@keyframes hub-open{from{transform:translateY(35%) rotate(-12deg);opacity:0}}
+@media(max-width:359px){.hub button{padding:13px}.hub-group button{padding-inline:0}.hub .hub-story{padding:0}.hub-pair small{font-size:12px}.hub-pair .hub-copy b{font-size:15px}.hub img{width:64px}.hub-story img{width:100%}.hub .hub-vault .hub-copy small{font-size:13px}}
+
+
+.fd-title{margin:12px 0 20px}
+.fd-title h3{font:680 clamp(24px,6.5vw,29px)/1.16 var(--s-disp);margin:0 0 7px;letter-spacing:-.035em}
+.fd-title p,.fd-summary p{font-size:14px;line-height:1.45;color:var(--s-mut)}
+.fd-section{margin:21px 2px 9px;font-size:16px;font-weight:650}
+.fd-panel{border-radius:var(--s-r);background:var(--s-card);box-shadow:var(--s-sh);overflow:hidden;border:var(--s-bd);color:var(--s-cfg);font-variant-numeric:tabular-nums;margin-top:14px}
+.fd-section+.fd-panel{margin-top:0}
+.fd-panel .ss-kv>span{flex:0 1 auto}
+.fd-panel .ss-kv b{flex-shrink:1;min-width:0}
+.fd-panel .ss-kv b span{color:inherit}
+.fd-panel .ss-kv.tot{background:color-mix(in srgb,var(--s-acc) 8%,transparent);align-items:center}
+.fd-row{position:relative;width:100%;display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 14px;text-align:left}
+.fd-row+.fd-row:before{position:absolute;content:"";top:0;left:66px;right:16px;height:1px;background:var(--s-line)}
+.fd-row>svg{width:17px;height:17px;flex:none;color:var(--s-cmut)}
+.fd-row:active{background:color-mix(in srgb,var(--s-acc) 12%,transparent)}
+.fd-name{min-width:0;flex:1}
+.fd-name b{font-size:16px;font-weight:630;letter-spacing:-.02em}
+.fd-name small{display:block;font-size:13px;line-height:1.32;color:var(--s-cmut);margin-top:3px}
+.fd-extra{font-size:13px;font-weight:600}
+.fd-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--fd-color);color:white}
+.fd-icon svg{width:26px;height:26px}
+.fd-warning{display:flex;align-items:center;gap:11px;background:color-mix(in srgb,#f6a823 16%,var(--s-bg));border-radius:min(15px,var(--s-r));padding:13px;font-size:14px;line-height:1.38}
+.fd-warning svg{width:22px;height:22px;flex:none}
+.fd-ticket{text-align:center;padding:16px}
+.fd-ticket .ss-qr{width:min(52vw,196px);height:auto;aspect-ratio:1;margin:12px auto;padding:15px}
+.fd-ticket span,.fd-detail{color:var(--s-cmut);font-size:14px}
+.fd-detail{padding:13px 16px;border-block:1px solid var(--s-line)}
+.fd-address{overflow-wrap:anywhere;line-height:1.45;font-size:15px;letter-spacing:.01em;user-select:all;margin-top:6px;color:var(--s-cfg)}
+.fd-actions{display:flex;gap:10px;margin-top:14px}
+.fd-actions .ss-btn{margin:0}
+.fd-actions [data-a=share]{flex:0 0 56px;background:var(--s-card)}
+.fd-actions [data-a=cs]{border:1px solid var(--s-line);background:var(--s-card);color:var(--s-cfg)!important}
+.fd-skeleton{background:var(--s-card);color:var(--s-cmut);display:grid;place-items:center;border-radius:var(--s-r);min-height:270px;margin-top:12px}
+.fd-summary{text-align:center;margin:21px 0;display:grid;place-items:center;gap:7px;color:var(--s-mut)}
+.fd-summary strong{font:650 clamp(24px,7.5vw,34px)/1.18 var(--s-disp);letter-spacing:-.03em;color:var(--s-fg);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.fd-summary .ss-timer{margin-top:7px;color:var(--s-fg)}
+.fd-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;margin-top:10px}
+.fd-head:first-child{margin-top:0}
+.fd-head label,.fd-head b{font-size:15px;font-weight:630}
+.fd-head span{font-size:14px;color:var(--s-mut)}
+.fd-head button{font-size:14px;color:var(--link);min-height:44px;padding-inline:5px;font-weight:640}
+.fd-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.fd-options button{flex:1;min-height:44px;border:var(--s-fbd);background:var(--s-field);font-size:14px;border-radius:min(18px,var(--s-br));color:var(--s-ffg)}
+.fd-options .ss-chip{min-width:72px;font-size:14px;padding:0 10px}
+.fd-options .ss-chip.on{background:var(--s-btn-bg);color:var(--s-btn-fg)}
+.fd-amount{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--s-field);border:var(--s-fbd);border-radius:min(var(--s-r),18px);color:var(--s-ffg)}
+.fd-amount:focus-within{outline:2px solid var(--link);outline-offset:2px}
+.fd-amount input{flex:1;min-width:0;font:620 28px/1.25 var(--s-font);letter-spacing:-.035em;background:transparent;color:inherit;border:none;outline:none}
+.fd-amount input::placeholder{color:var(--s-mut)}
+.fd-hint{color:var(--s-mut);font-size:13px;margin:8px 0 0}
+.fd-hint:empty,.fd-head~[hidden]{display:none}
+.fd-hint.fd-error{color:color-mix(in srgb,#e43b42 74%,var(--s-fg))}
+html[data-theme=seif] .fd-panel{background:linear-gradient(135deg,#202126,#16171b);border-color:#323438;box-shadow:inset 0 1px 0 #ffffff08}
+html[data-theme=seif] .fd-icon{background:#111216;color:color-mix(in srgb,var(--fd-color) 68%,white);box-shadow:inset 0 0 0 1px #ffffff12,0 1px 0 #ffffff16}
+html[data-theme=seif] .fd-extra,html[data-theme=seif] .fd-summary strong{color:var(--link)}
+html[data-theme=seif] .fd-row+.fd-row:before{background:#ffffff14}
+html[data-theme=seif] .fd-row>svg{color:#b7b9c0}
+html[data-theme=praktikum] .fd-head button{color:var(--s-fg);text-decoration:underline}
+html[data-theme=tropiki] .fd-options button,html[data-theme=vitrina] .fd-options button{border-radius:24px}
+html[data-theme=rynok] .fd-options button{border-radius:12px}
+@media(max-width:370px){.fd-row{gap:8px;padding:12px 10px}.fd-name b{font-size:15px}.fd-row+.fd-row:before{left:56px}.fd-icon{width:36px;height:36px}.fd-icon svg{width:23px;height:23px}.fd-options .ss-chip{min-width:67px}.fd-panel .ss-kv{gap:8px}}
+
+/* Оплата и каталог валют */
+.px-hero,.px-list,.px-search,.px-directory,.px-amount,.px-quote{
+  border-radius:var(--s-r);background:var(--s-card);box-shadow:var(--s-sh);color:var(--s-cfg);border:var(--s-bd)
+}
+.px-hero{position:relative;isolation:isolate;overflow:hidden;padding:20px 16px;text-align:center;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--s-acc) 20%,var(--s-card)),var(--s-card) 80%)}
+.px-art{position:relative;margin:auto;width:126px;height:126px;padding:8px}
+.px-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px #10142526)}
+.px-hero h3{font-size:23px;letter-spacing:-.04em;line-height:1.15;margin:14px 0 8px}
+.px-hero p,.px-caption,.px-found{font-size:14px;color:var(--s-cmut);line-height:1.4}
+.px-hero p{max-width:32ch;margin:auto;text-wrap:balance}
+.px-title{font-size:18px;letter-spacing:-.03em;margin:22px 3px 10px;font-weight:650}
+.px-list{margin:0;padding:0 15px;overflow:hidden;list-style:none}
+.px-example,.px-directory,.px-merchant,.px-search,.px-list li,.px-field{display:flex;align-items:center;width:100%;text-align:left;gap:12px}
+.px-list>*+*{border-top:1px solid var(--s-line)}
+.px-example,.px-list li{padding:15px 0;min-height:58px}
+.px-flag{font-size:26px;line-height:1}
+.px-example b,.px-merchant b,.px-directory span{font-size:15.5px;font-weight:620;letter-spacing:-.02em;line-height:1.26;display:block}
+.px-example small,.px-merchant small{display:block;margin-top:3px;color:var(--s-cmut);font-size:13px}
+.px-directory{padding:18px 15px;margin-top:12px}
+.px-example svg,.px-directory svg,.px-search svg{width:20px;height:20px;flex:none;color:var(--s-cmut)}
+.px-directory svg:first-child{width:26px;height:26px;color:var(--link)}
+.px-example svg,.px-directory b,.px-list li b{margin-left:auto}
+.px-directory b,.px-list li b{font-size:13px;color:var(--s-cmut);font-variant-numeric:tabular-nums;font-weight:550}
+.px-caption{margin:16px auto;text-align:center;max-width:33ch;text-wrap:balance;color:var(--s-mut)}
+.px-merchant{justify-content:center;padding:24px 0}
+.px-amount,.px-quote{display:grid;padding:24px 16px;justify-items:center;gap:6px;text-align:center}
+.px-entry{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-width:0}
+.px-entry input{color:inherit;background:none;border:0;width:100%;min-width:0;font:620 clamp(26px,8vw,39px)/1.4 var(--s-font);text-align:right;letter-spacing:-.04em;outline:none}
+.px-entry b{font-size:18px;color:var(--s-cmut)}
+.px-amount:focus-within,.px-search:focus-within{outline:2px solid var(--link);outline-offset:2px}
+.px-fill{display:block;min-height:46px;margin:12px auto 0;font-size:14px;font-weight:600;color:var(--link);border-radius:var(--s-br);background:color-mix(in srgb,var(--s-acc) 10%,transparent);padding:0 14px}
+.px-quote{margin-bottom:14px}
+.px-quote strong{font-size:clamp(24px,7.7vw,35px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.px-quote>span,.px-amount>span:first-child,.px-field span,.px-timer{color:var(--s-cmut);font-size:14px}
+.px-field{justify-content:space-between;padding:16px 0}
+.px-field b{font-size:15px;text-align:right;letter-spacing:-.015em;word-break:normal;font-variant-numeric:tabular-nums}
+.px-loading{padding:64px 0;text-align:center;font-weight:600}
+.px-search{gap:8px;position:sticky;top:0;z-index:1;padding:0 12px;min-height:52px;border-radius:min(16px,var(--s-br));box-shadow:0 -10px 0 var(--s-bg)}
+.px-search input{background:none;border:0;color:inherit;outline:none;font:inherit;font-size:16px;min-width:0;flex:1}
+.px-search input::-webkit-search-cancel-button{display:none}
+.px-search input::placeholder{color:var(--s-cmut);opacity:1}
+.px-search button{height:44px;width:44px;margin-right:-10px}
+.px-search svg{vertical-align:middle}
+.px-found{margin:15px 4px 10px;color:var(--s-mut)}
+.px-list li{font-weight:560}
+.px-list li b{letter-spacing:.06em}
+/* Отделка витрины по бренду */
+.seyf .px-hero{background:radial-gradient(ellipse at 50% 0,#33353a 0,#1a1c20 54%,#151619);border:1px solid #36383c;box-shadow:inset 0 1px 0 #ffffff12}
+.seyf .px-art{width:136px;height:136px;padding:14px;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:17px 17px}
+.seyf .px-art:after{content:"";position:absolute;inset:0;border:2px solid var(--link);border-radius:18px;clip-path:polygon(0 0,20% 0,20% 21%,80% 21%,80% 0,100% 0,100% 20%,79% 20%,79% 80%,100% 80%,100% 100%,80% 100%,80% 79%,20% 79%,20% 100%,0 100%,0 80%,21% 80%,21% 20%,0 20%)}
+.seyf .px-art img{filter:drop-shadow(2px 7px 6px #0008)}
+.seyf .px-hero h3{font-weight:580;letter-spacing:-.025em;margin-top:20px}
+.seyf .px-list,.seyf .px-directory,.seyf .px-quote{border-color:#303137;background:linear-gradient(135deg,#1e1f23,#17181c)}
+.seyf .px-timer b,.seyf .px-list li b{color:var(--link)}
+.qrypto .px-hero{padding:0 0 18px;background:var(--s-card)}
+.qrypto .px-art{width:100%;height:clamp(130px,40vw,190px);padding:0}
+.qrypto .px-art img{object-fit:cover;filter:none}
+.qrypto .px-hero p{padding-inline:14px}
+.ubiko .px-hero{background:color-mix(in srgb,var(--s-acc) 13%,white);border-radius:32px}
+.ubiko .px-list{background:transparent;border:none;box-shadow:none;padding:0}
+.ubiko .px-example{background:var(--s-card);border-radius:22px;border:none;padding:18px 14px}
+.ubiko .px-example+.px-example{margin-top:8px}
+.polmira .px-hero{background:linear-gradient(150deg,#ede0bd,#fff7e6);border:none}
+.polmira .px-directory{background:color-mix(in srgb,var(--s-acc) 12%,var(--s-card))}
+.kurs .px-hero{background:var(--s-acc);color:var(--s-on-acc);border-radius:28px}
+.kurs .px-hero p{color:inherit;opacity:.88}
+.paygram .px-hero{background:radial-gradient(ellipse at 30% 0%,#ffc9d0,transparent 50%),radial-gradient(ellipse at 78% 12%,#bfe6ff,transparent 55%),white}
+.ucard .px-hero{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--s-acc) 22%,#151515),#131416 70%)}
+.ucard .px-directory{color:var(--s-acc)}
+@media(max-width:350px){.px-list{padding-inline:11px}.px-example,.px-directory{gap:8px}.px-example b,.px-directory span{font-size:14px}.px-field{gap:6px}.px-field b{font-size:14px}}
+@media(max-height:670px){.px-hero{padding-block:12px}.px-art,.seyf .px-art{width:96px;height:96px}.px-hero h3,.seyf .px-hero h3{font-size:20px;margin:10px 0 6px}.px-title{margin:15px 2px 8px}.px-merchant{padding:14px 0}}
+
+.rc-log,.rc-paper{--rc-dim:var(--mut,var(--s-mut));--rc-ink:var(--s-fg);--rc-hi:var(--link,var(--s-fg));--rc-bg:var(--s-card);--rc-radius:var(--s-r);--rc-rule:color-mix(in srgb,var(--rc-ink) 10%,transparent);color:var(--rc-ink);font-family:var(--face,system-ui);font-variant-numeric:tabular-nums}
+.rc-controls{position:sticky;top:0;z-index:1;padding-top:3px;background:var(--s-bg)}
+.rc-search{display:flex;align-items:center;gap:9px;padding:0 0 0 14px;height:49px;background:var(--rc-bg);border-radius:16px;color:var(--rc-dim);box-shadow:inset 0 0 0 1px var(--rc-rule)}
+.rc-search:focus-within{box-shadow:inset 0 0 0 1.5px var(--rc-hi)}
+.rc-search input{appearance:none;min-width:0;flex:1;font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--rc-ink);border:none;outline:none;background:none;padding:0 5px 0 0}
+.rc-search input::placeholder{color:var(--rc-dim);font-size:14px;opacity:1}
+.rc-search input::-webkit-search-cancel-button{display:none}
+.rc-search svg,.rc-paper dd svg{width:19px;height:19px;flex:none;vertical-align:middle}
+.rc-search button{height:44px;width:44px}
+.rc-filters{display:flex;justify-content:space-between;gap:3px;border-bottom:1px solid var(--rc-rule)}
+.rc-filters button{min-height:48px;padding:3px 1px 0;position:relative;color:var(--rc-dim);font-size:clamp(12px,3.55vw,15px);font-weight:550}
+.rc-filters button[aria-pressed=true]{color:var(--rc-ink);font-weight:700}
+.rc-filters button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:var(--rc-hi)}
+.rc-day h3,.rc-paper h3{font-size:16px;line-height:1.3;font-weight:660;letter-spacing:-.025em;margin:22px 2px 9px}
+.rc-group,.rc-paper{background:var(--rc-bg);border-radius:var(--rc-radius)}
+.rc-group{padding:0 clamp(10px,3.5vw,16px)}
+.rc-group .rc-row{display:grid;width:100%;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:11px;min-height:73px;text-align:left;padding:10px 0}
+.rc-row+.rc-row{border-top:1px solid var(--rc-rule)}
+.rc-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--rc-hi);background:color-mix(in srgb,var(--rc-hi) 10%,var(--rc-bg))}
+.rc-icon svg{width:52%;height:52%}
+.rc-row b,.rc-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-row b{font-size:15px;font-weight:630;letter-spacing:-.022em}
+.rc-row small{color:var(--rc-dim);margin-top:3px;font-size:12.5px;letter-spacing:-.01em}
+.rc-value{text-align:right}
+.rc-in{color:var(--pos,#08724b)}
+.rc-empty{text-align:center;color:var(--rc-dim);padding:64px 0}
+.rc-empty button{display:block;margin:10px auto;min-height:46px;color:var(--rc-ink);font-weight:620;text-decoration:underline;text-underline-offset:4px}
+.rc-paper{margin-top:12px;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+.rc-paper header{padding:26px 12px 24px;position:relative;border-bottom:1px dashed color-mix(in srgb,var(--rc-ink) 22%,transparent)}
+.rc-paper header:before,.rc-paper header:after{content:"";position:absolute;width:11px;height:22px;bottom:-11px;left:0;background:var(--s-bg);border-radius:0 11px 11px 0}
+.rc-paper header:after{left:auto;right:0;transform:rotate(180deg)}
+.rc-paper .rc-icon{width:60px;height:60px;margin:auto}
+.rc-paper h3{margin:14px auto 5px;font-size:19px}
+.rc-total{font-size:clamp(27px,8vw,39px);line-height:1.3;font-weight:680;letter-spacing:-.045em}
+.rc-total span{font-size:.63em;font-weight:580;letter-spacing:-.02em}
+.rc-paper time,.rc-paper footer{color:var(--rc-dim);font-size:13px}
+.rc-paper time{display:block;margin-top:8px}
+.rc-paper dl{margin:0;padding:12px 16px}
+.rc-paper dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 0}
+.rc-paper dt{text-align:left;color:var(--rc-dim);font-size:14px}
+.rc-paper dd{margin:0;max-width:65%;text-align:right;font-weight:610}
+.rc-paper dd svg{margin-top:-3px}
+.rc-paper footer{padding:14px;border-top:1px solid var(--rc-rule)}
+.seyf :is(.rc-log,.rc-paper){--rc-bg:#191b20;--rc-hi:color-mix(in srgb,var(--s-acc) 77%,#fff);--rc-dim:#acb1bc;--rc-radius:16px}
+.seyf .rc-group,.seyf .rc-paper{box-shadow:inset 0 1px 0 #ffffff16;background:linear-gradient(137deg,#21242a 0%,#191a1f 62%)}
+.seyf .rc-icon{background:linear-gradient(155deg,#34373e,#1a1b1f);box-shadow:inset 0 1px 0 #ffffff2e,0 2px 4px #0004}
+.seyf .rc-day h3{font-size:15px;color:#d9dce3}
+.seyf .rc-paper header{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--s-acc) 12%,transparent),transparent 72%)}
+.seyf .rc-paper .rc-icon{border:1px solid color-mix(in srgb,var(--s-acc) 56%,transparent);outline:1px solid #ffffff19;outline-offset:4px}
+.ubiko .rc-search,.ubiko .rc-icon{background:#eff3fc;color:#2d53aa}
+.ubiko .rc-icon{background:white}
+.qrypto .rc-icon{background:color-mix(in srgb,var(--s-acc) 19%,white);color:#141414}
+.qrypto .rc-paper header{background:color-mix(in srgb,var(--s-acc) 12%,white)}
+.polmira .rc-icon{background:#f1e7d6;color:#165e59}
+.polmira .rc-paper header{background:color-mix(in srgb,var(--s-acc) 12%,var(--rc-bg))}
+.kurs .rc-group{box-shadow:var(--s-sh)}
+.paygram .rc-paper,.paygram .rc-group{box-shadow:0 7px 20px #2529410b}
+.paygram .rc-icon{background:radial-gradient(ellipse at 30% 12%,#fff,#f3edf9 60%,#fadac988);color:#2f3140}
+.ucard .rc-icon{border-radius:14px;background:#232527;color:var(--s-acc)}
+.ucard .rc-group{background:none;padding:0}
+.ucard .rc-group .rc-row{background:var(--rc-bg);padding:12px;border-radius:17px;border:0;margin-top:7px}
+@media(max-width:355px){
+.rc-group .rc-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}
+.rc-group .rc-icon{width:34px;height:34px}
+.rc-row b{font-size:14px}.rc-row small{font-size:12px}
+.rc-paper dl{padding:10px 13px;font-size:14px}
+}
 </style></head><body class="seyf">
 <div id="app"><div id="wallet"><div class="loading" aria-label="Загрузка кошелька"></div></div></div>
 <script>//---------------------------------------------------------------------
@@ -3095,6 +3386,7 @@ function page(title, body, o = {}) {
   host = host || document.body;
   const el = document.createElement('div');
   el.className = 'ss';
+  el.dataset.screen = title;
   el.innerHTML = '<header class="ss-h"><button class="ss-back" type="button" aria-label="Назад">' + I.back + '</button><h2>' + esc(title) + '</h2><span>' + (o.right || '') + '</span></header>'
     + '<main class="ss-m">' + body + '</main>' + (o.foot ? '<footer class="ss-f">' + o.foot + '</footer>' : '');
   el.querySelector('.ss-back').addEventListener('click', back);
@@ -3168,172 +3460,309 @@ const note = (text, warn) => '<div class="ss-note ' + (warn ? 'warn' : '') + '">
 const sec = t => '<div class="ss-sec">' + t + '</div>';
 const card = (html, pad) => '<div class="ss-card' + (pad ? ' ss-pad' : '') + '">' + html + '</div>';
 
-/* ---------- Сервисы: все разделы API ---------- */
-async function services() {
-  const me = await WLAPI.me();
-  const th = document.documentElement.dataset.theme;
-  const F = [ // главные функции: действие, иконка, название, подпись, выключено
-    ['deposit', 'i-coin', 'Пополнить', 'USDT в 5 сетях, BTC'],
-    ['withdraw', 'i-globe', 'Вывести', 'на любой адрес в сети', !me.can_withdraw],
-    ['qr', 'i-qr', 'Оплата по QR', 'за рубежом и в России', !(me.can_pay_qr_world || me.can_pay_qr)],
-    ['cards', 'i-card', 'Карта', 'виртуальная, в долларах', !me.can_issue_cards],
-  ];
-  const M = [ // остальное: действие, иконка, название, подпись, справа
-    ['world', '<img class="ss-3d sm" src="' + i3d('i-globe') + '" alt="">', 'Кафе во Вьетнаме', 'Пример оплаты в донгах', me.can_pay_qr_world ? '' : '<span class="ss-tag">скоро</span>'],
-    ['ru', '<img class="ss-3d sm" src="' + i3d('i-qr') + '" alt="">', 'Магазин в России', 'Пример оплаты по СБП', me.can_pay_qr ? '' : '<span class="ss-tag">скоро</span>'],
-    ['countries', ico(I.list), 'Страны для QR', me.qr_world_countries.slice(0, 4).map(c => COUNTRIES[c][0]).join(' ') + ' и ещё ' + (me.qr_world_countries.length - 4), ''],
-    ['history', ico(I.clock), 'История', 'все операции и чеки', ''],
-    ['profile', ico(I.user), 'Профиль', 'поддержка и документы', ''],
-  ];
-  const dis = f => f[4] ? ' disabled style="opacity:.45"' : '';
-  const img = (f, cls) => '<img class="ss-3d ' + (cls || '') + '" src="' + i3d(f[1]) + '" alt="">';
-  const tile = (f, cls) => '<button class="ss-tile ' + (cls || '') + '" type="button" data-a="' + f[0] + '"' + dis(f) + '>' + img(f) + '<span><b>' + f[2] + '</b><small>' + f[3] + '</small></span></button>';
-  const rows = list => card(list.map(m => row(m[1], m[2], m[3], m[4], m[0])).join(''));
-  let body;
-  if (th === 'vitrina') { // Ubiko: лента больших карточек как курсы, подпись под карточкой
-    body = '<div class="sv-strip">' + F.map(f => '<button class="sv-course" type="button" data-a="' + f[0] + '"' + dis(f) + '><i>' + img(f) + '</i><small>' + f[3] + '</small><b>' + f[2] + '</b></button>').join('') + '</div>'
-      + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  } else if (th === 'praktikum') { // Qrypto: карточки-курсы с иллюстрацией сверху
-    body = F.map(f => '<button class="sv-ycard" type="button" data-a="' + f[0] + '"' + dis(f) + '><img src="' + i3d(f[1]) + '" alt=""><span><b>' + f[2] + '</b><small>' + f[3] + '</small></span></button>').join('')
-      + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  } else if (th === 'seif') { // Seyf: только нумерованный список
-    const all = F.map(f => [f[0], f[2], f[3], f]).concat(M.map(m => [m[0], m[2], m[3]]));
-    const n = k => String(k + 1).padStart(2, '0');
-    const lst = (a, from) => '<div class="sv-ledger">' + a.map((x, k) => '<button type="button" data-a="' + x[0] + '"' + (x[3] ? dis(x[3]) : '') + '><em>' + n(from + k) + '</em><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><i>›</i></button>').join('') + '</div>';
-    body = sec('Деньги') + lst(all.slice(0, 4), 0) + sec('Оплата по QR') + lst(all.slice(4, 7), 4) + sec('Ещё') + lst(all.slice(7), 7);
-  } else if (th === 'tropiki') { // Polmira: баннер «Карта» + три плитки в ряд
-    const c = F[3];
-    body = '<button class="sv-banner" type="button" data-a="' + c[0] + '"' + dis(c) + '><span><small>Карта в долларах</small><b>Платите по всему миру</b><em>Выпустить ›</em></span>' + img(c) + '</button>'
-      + '<div class="sv-three">' + F.slice(0, 3).map(f => '<button type="button" data-a="' + f[0] + '"' + dis(f) + '>' + img(f) + '<b>' + f[2] + '</b></button>').join('') + '</div>'
-      + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  } else if (th === 'tush') { // Kurs: круглые кнопки, как на главной, и карточки-строки
-    body = '<div class="sv-circles">' + F.map(f => '<button type="button" data-a="' + f[0] + '"' + dis(f) + '><i>' + img(f) + '</i>' + f[2].replace('Оплата по QR', 'Оплата QR') + '</button>').join('') + '</div>'
-      + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  } else if (th === 'siyanie') { // Paygram: бенто
-    body = '<div class="sv-bento">' + tile(F[3], 'tall') + tile(F[0]) + tile(F[1]) + tile(F[2], 'wide') + '</div>'
-      + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  } else if (th === 'rynok') { // Ucard: каждая функция крупной карточкой со стрелкой
-    body = '<div class="sv-stack">' + F.concat(M.slice(0, 2).map(m => [m[0], null, m[2], m[3]])).map(f => '<button type="button" data-a="' + f[0] + '"' + dis(f) + '>' + (f[1] ? img(f) : '<img class="ss-3d" src="' + i3d(f[0] === 'world' ? 'i-globe' : 'i-qr') + '" alt="">') + '<span><b>' + f[2] + '</b><small>' + f[3] + '</small></span><i>↗</i></button>').join('') + '</div>'
-      + sec('Ещё') + rows(M.slice(2));
-  } else { // Vezde: плитки 2×2 и списки
-    body = '<div class="ss-grid">' + F.map(f => tile(f)).join('') + '</div>' + sec('Оплата по QR') + rows(M.slice(0, 3)) + sec('Ещё') + rows(M.slice(3));
-  }
-  page('Сервисы', body, { hub: true, on: { deposit, withdraw, qr: () => qr(), world: () => routeQr(DEMO_QR.world, me), ru: () => routeQr(DEMO_QR.ru, me), cards, countries, history, profile } });
+/* Сервисы. Короткие пути к разделам, отдельная витрина у каждого бренда. */
+async function services(){
+ const parent=topScreen();
+ const [me,list]=await Promise.all([WLAPI.me(),WLAPI.cards()]);
+ if(topScreen()!==parent)return;
+ const brandId=document.documentElement.dataset.theme;
+ const hasCard=list[0];
+ const min=Math.min(...me.card_products.map(p=>Number(p.issue)));
+ const metal=`<span class="hub-fan" aria-hidden="true"><i></i><i></i><i><span>SEYF</span></i></span>`;
+ const cover=hasCard?'Карта • '+esc(hasCard.last4):'Виртуальная карта';
+ const cost=hasCard?STAT[hasCard.status][0]:'Выпуск от '+num(min,Number.isInteger(min)?0:2)+' USDT';
+ const n=me.qr_world_countries.length;
+ const available={deposit:true,withdraw:me.can_withdraw,cards:me.can_issue_cards||hasCard,qr:me.can_pay_qr||me.can_pay_qr_world,countries:me.can_pay_qr_world};
+ const items={
+  deposit:[I.down,'Пополнить','USDT или BTC','i-coin'],
+  withdraw:[I.up,'Вывести','На внешний адрес','i-globe'],
+  qr:[I.qr,'Оплатить по QR','За рубежом и по СБП','i-qr'],
+  cards:[I.card,cover,cost,'i-card'],
+  countries:[I.globe,'Страны для QR',n+' стран','i-globe'],
+  history:[I.clock,'История','Все операции и чеки'],
+  profile:[I.user,'Профиль','Помощь и документы'],
+  settings:[I.list,'Настройки','Валюта и приватность']
+ };
+ const artwork=k=>`<img src="${i3d(items[k][3])}" alt="">`;
+ const block=(k,layout='line',art='',title='',sub='')=>{
+   if(available[k]===false)return '';
+   const [svg,txt,info]=items[k];
+   return `<button type="button" class="hub-${layout} hub-${k}" data-a="${k}">${art||`<i class="hub-icon">${svg}</i>`}<span class="hub-copy"><b>${title||txt}</b><small>${sub||info}</small></span><i class="hub-chevron">${I.chev}</i></button>`;
+ };
+ const pair=(keys,kind,illustrate=false)=>`<div class="hub-pair">${keys.map(k=>block(k,kind,illustrate?artwork(k):'')).join('')}</div>`;
+ const group=(...keys)=>`<div class="hub-group">${keys.map(k=>block(k)).join('')}</div>`;
+ const personal=group('history','profile','settings');
+ const countriesLine=block('countries','line','','Где платить по QR','Поиск по стране или валюте');
+ const bank=['deposit','withdraw'];
+ let body;
+ switch(brandId){
+ case 'seif':
+   body=block('cards','vault',metal,hasCard?cover:'Карта Seyf',hasCard?cost:'В долларах · '+cost.replace('Выпуск','выпуск'))
+    +pair(bank,'cash')+block('qr','scan',artwork('qr'))+countriesLine+personal;
+   break;
+ case 'praktikum':
+   body=pair(['qr','cards',...bank],'story',true)+countriesLine+personal;
+   break;
+ case 'vitrina':
+   body=pair([...bank,'cards','qr'],'object',true)+countriesLine+personal;
+   break;
+ case 'tropiki':
+   body=block('countries','poster',artwork('countries'),'Оплата в поездке',n+' стран · Поиск по валюте')+pair(['qr','cards'],'cash')+group(...bank)+personal;
+   break;
+ case 'tush':
+   body=block('qr','scan',artwork('qr'))+group('cards',...bank,'countries')+personal;
+   break;
+ case 'siyanie':
+   body=block('cards','scan',artwork('cards'))+pair(bank,'cash')+group('qr','countries')+personal;
+   break;
+ case 'rynok':
+   body=block('cards','poster',artwork('cards'))+pair(bank,'cash')+block('qr','scan',artwork('qr'))+countriesLine+personal;
+   break;
+ default:
+   body=block('qr','scan',artwork('qr'))+pair(bank,'cash')+group('cards','countries')+personal;
+ }
+ const el=page('Сервисы',`<div class="hub">${body}</div>`,{hub:true,on:{
+   deposit,withdraw,qr:()=>qr(),countries,history,profile,settings,
+   cards:async()=>{
+     const scene=await cards();
+     if(!hasCard && topScreen()!==el && topScreen()?.querySelector('[data-car]'))cardsIntro();
+     return scene;
+   }
+ }});
 }
 
+
 /* ---------- Пополнить ---------- */
-const demoWarning = () => note('<b>Демо.</b> Не переводите деньги по этим реквизитам.', true);
+const fdMarks = {
+  TRON: ['#df3651', '<path d="M3 4l15 2 3 3-9 12zM3 4l12 7 3-5M12 21l3-10 6-2"/>'],
+  BSC: ['#efb925','<path d="M4 12l8-8 8 8-8 8zM8 12l4-4 4 4-4 4Z"/>'],
+  ETH: ['#5e78d1','<path d="M12 3l6 9-6 3-6-3zM6 15l6 6 6-6M12 3v12"/>'],
+  TON: ['#1c91d1','<path d="M4 7q0-2 2-2h12q2 0 2 2L12 20zM12 5v15"/>'],
+  SOL: ['#31314a','<path d="M7 6h12l-2 2H5zM5 11h12l2 2H7zM7 16h12l-2 2H5z" stroke="#85f1d7"/>'],
+  BTC: ['#ee8a11','<path d="M7 6h7a3 3 0 0 1 0 6H9m5 0a3 3 0 0 1 0 6H7m2-12v12M11 4v2m3-2v2m-3 12v2m3-2v2"/>'],
+  USDT: ['#189975','<path d="M5 6h14M12 6v14"/><ellipse cx="12" cy="12" rx="9" ry="2"/>']
+};
+function fdIcon(key) {
+  const [color, path] = fdMarks[key] || fdMarks[key === 'TRX' ? 'TRON' : 'USDT'];
+  return `<span class="fd-icon" style="--fd-color:${color}">${sv(path)}</span>`;
+}
+const fdName = n => NET[n][0] + ' · ' + NET[n][1];
+const fdDigits = a => a === 'USDT' ? 2 : 4;
+const fdAmount = (n, a) => num(n, fdDigits(a)) + ' ' + a;
+const fdLabel = (title, sub) => `<div class="fd-title"><h3>${title}</h3><p>${sub}</p></div>`;
+const fdPanel = content => `<div class="fd-panel">${content}</div>`;
+const demoWarning = () => `<div class="fd-warning">${I.warn}<span>Демо. Не переводите деньги по этим реквизитам.</span></div>`;
+const fdAction = (name, text, disabled = false) => `<button class="ss-btn" type="button" data-a="${name}" ${disabled?'disabled':''}>${text}</button>`;
+const fdChoice = (key, action, title, sub, hint) => `<button class="fd-row" type="button" data-a="${action}">
+  ${fdIcon(key)}<span class="fd-name"><b>${title}</b><small>${sub}</small></span>
+  ${hint ? `<span class="fd-extra">${hint}</span>` : ''}${I.chev}</button>`;
 function deposit() {
   const nets = ['TRON', 'BSC', 'ETH', 'TON', 'SOL'];
-  page('Пополнить', sec('USDT') + card(nets.map(n => row(coinIco('USDT'), NET[n][0], NET[n][1] + (n === 'TRON' ? ' · на точную сумму' : ' · постоянный адрес'), n === 'TRON' ? '<span class="ss-tag">25 мин</span>' : '', 'n_' + n)).join(''))
-    + sec('Bitcoin') + card(row(coinIco('BTC'), 'Bitcoin', 'BTC · зачисление после 3 подтверждений', '', 'n_BTC'))
-    + note('Пополнение приходит на ваш баланс автоматически, обычно за пару минут. Комиссии за пополнение нет'),
-    { on: Object.fromEntries([...nets, 'BTC'].map(n => ['n_' + n, () => n === 'TRON' ? depositTron() : depositAddr(n)])) });
+  const choices = nets.map(n => fdChoice(n, 'n_'+n, NET[n][0], n==='TRON'?'Точная сумма · 25 мин':'Постоянный адрес',NET[n][1]));
+  page('Пополнить', fdLabel('Выберите сеть','Она должна совпадать с сетью в кошельке отправителя.')
+    + '<h4 class="fd-section">USDT</h4>' + fdPanel(choices.join(''))
+    + '<h4 class="fd-section">BTC</h4>' + fdPanel(fdChoice('BTC','n_BTC','Bitcoin','После 3 подтверждений','BTC')),
+    { on: Object.fromEntries([...nets,'BTC'].map(n => ['n_'+n, () => n === 'TRON' ? depositTron() : depositAddr(n)])) });
 }
+const fdTicket = (net, r, asset) => fdPanel(`<div class="fd-ticket">
+  <b>${asset} · ${NET[net][1]}</b><div class="ss-qr">${qrSvg('DEMO '+r.address)}</div>
+  <span>Тестовый адрес · ${NET[net][0]}</span><div class="fd-address">${esc(r.address)}</div></div>`);
 async function depositAddr(net) {
   const asset = net === 'BTC' ? 'BTC' : 'USDT';
-  const el = page(NET[net][0], '<div class="ss-st wait" style="padding-top:80px"><div class="ic">' + I.load + '</div><p style="margin-top:14px">Готовим адрес…</p></div>');
-  const r = await WLAPI.clientAddress(net);
-  el.querySelector('.ss-m').innerHTML = demoWarning() + card('<div class="ss-pad" style="text-align:center"><div class="ss-qr">' + qrSvg('DEMO ' + r.address) + '</div>'
-      + '<div class="ss-mut" style="font-size:13px;margin-top:8px">Тестовый адрес ' + asset + ' · ' + NET[net][1] + '</div><div class="ss-addr">' + esc(r.address) + '</div></div>')
-    + '<div class="ss-copy"><button class="ss-btn" type="button" data-a="copy">' + I.copy + 'Скопировать</button><button class="ss-btn ghost" type="button" data-a="share" aria-label="Поделиться" style="width:64px;flex:none">' + I.share + '</button></div>'
-    + card(kv('Сеть', NET[net][0] + ' (' + NET[net][1] + ')') + kv('Минимум', r.min_deposit + ' ' + asset) + kv('Комиссия', '0 ' + asset)).replace('ss-card', 'ss-card" style="margin-top:14px')
-    + note('В рабочем кошельке сеть отправки должна совпадать с выбранной сетью.');
-  const on = { copy: () => copy('DEMO ' + r.address, 'Тестовый адрес скопирован'), share: () => { if (navigator.share) navigator.share({ text: 'Демо. Не переводите деньги. DEMO ' + r.address }).catch(() => {}); else copy('DEMO ' + r.address, 'Тестовый адрес скопирован'); } };
-  el.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a && on[a.dataset.a]) on[a.dataset.a](); });
+  const el = page(NET[net][0], '<div class="fd-skeleton" role="status">Готовим адрес…</div>');
+  let r;
+  try { r = await WLAPI.clientAddress(net); }
+  catch {
+    if (el !== topScreen()) return;
+    el.querySelector('.ss-m').innerHTML = status('bad','Адрес недоступен','Вернитесь к выбору сети и попробуйте ещё раз.');
+    return;
+  }
+  if (el !== topScreen()) return;
+  el.querySelector('.ss-m').innerHTML = demoWarning() + fdTicket(net,r,asset)
+    + `<div class="fd-actions">${fdAction('copy', I.copy+'Скопировать')}<button type="button" class="ss-btn ghost" data-a="share" aria-label="Поделиться">${I.share}</button></div>`
+    + fdPanel(kv('Минимум', esc(r.min_deposit)+' '+asset)+kv('Комиссия','0 '+asset));
+  el.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]');
+    if (!a || !['share','copy'].includes(a.dataset.a)) return;
+    if (a.dataset.a === 'share' && navigator.share) {
+      navigator.share({text:'Демо. Не переводите деньги. DEMO '+r.address}).catch(()=>{});
+    } else copy('DEMO '+r.address,'Тестовый адрес скопирован');
+  });
 }
 function depositTron() {
-  const el = page('TRON · USDT', '<div class="ss-hero"><div class="lbl">Сколько хотите внести</div></div>'
-    + '<label class="ss-field"><div class="ss-in big"><input inputmode="decimal" placeholder="0" data-amt><span class="suf">USDT</span></div></label>'
-    + '<div class="ss-chips">' + [10, 50, 100, 500].map(v => '<button class="ss-chip" type="button" data-a="q" data-v="' + v + '">' + v + '</button>').join('') + '</div>'
-    + note('В демо вы увидите пример точной суммы и временного адреса TRON. Ничего отправлять не нужно.'),
-    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Получить реквизиты</button>',
-      mount: el => { const i = el.querySelector('[data-amt]'), b = el.querySelector('[data-a=go]'); i.addEventListener('input', () => { b.disabled = !(decimal(el, 4) && Number(i.value.replace(',', '.')) >= 1); }); setTimeout(() => i.focus(), 350); },
-      on: { q: (a, e, el) => { const i = el.querySelector('[data-amt]'); i.value = a.dataset.v; i.dispatchEvent(new Event('input')); },
-            go: async (b, e, el) => { busy(b, true); const r = await WLAPI.exactDeposit(Number(el.querySelector('[data-amt]').value.replace(',', '.'))); busy(b, false); if (el === topScreen()) tronPay(r); } } });
+  page('Пополнить USDT', fdLabel('Сумма пополнения',fdName('TRON'))
+    + `<div class="fd-amount"><input aria-label="Сумма USDT" placeholder="0" inputmode="decimal" data-amt><b>USDT</b></div>
+       <div class="fd-hint" data-h aria-live="polite">Минимум 1 USDT</div>
+       <div class="fd-options">${[10,50,100,500].map(n=>`<button type="button" data-a="q" data-v="${n}">${n}</button>`).join('')}</div>`
+    + note('В демо покажем точную сумму и адрес на 25 минут. Ничего отправлять не нужно.'), {
+    foot: fdAction('go','Получить реквизиты',true),
+    mount: el => {
+      const i = el.querySelector('[data-amt]'), h = el.querySelector('[data-h]');
+      i.addEventListener('input', () => {
+        const valid = decimal(el,4) && Number(i.value.replace(',','.')) >= 1;
+        el.querySelector('[data-a=go]').disabled = !valid;
+        h.classList.toggle('fd-error',!!i.value && !valid);
+        h.textContent = i.value && !decimal(el,4) ? 'Введите число до 4 знаков после запятой' : 'Минимум 1 USDT';
+      });
+    },
+    on: {
+      q(a,e,el) { const i = el.querySelector('[data-amt]'); i.value=a.dataset.v; i.dispatchEvent(new Event('input')); },
+      async go(btn,e,el) {
+        busy(btn,true);
+        const r = await WLAPI.exactDeposit(Number(el.querySelector('[data-amt]').value.replace(',','.')));
+        busy(btn,false); if (el===topScreen()) tronPay(r);
+      }
+    }
+  });
 }
 function tronPay(r) {
   let stop;
-  page('Реквизиты USDT', demoWarning() + '<div class="ss-hero"><div class="lbl">Ровно эта сумма</div><div class="amt">' + esc(r.amount) + ' <span style="font-size:.5em">USDT</span></div><div class="sub">вы просили ' + esc(r.requested) + ', знаки после запятой помогают узнать ваш перевод</div></div>'
-    + '<div class="ss-timer"><i></i>Осталось <b>25:00</b></div>'
-    + card('<div class="ss-pad" style="text-align:center"><div class="ss-qr" style="width:176px;height:176px">' + qrSvg('DEMO ' + r.address) + '</div><div class="ss-mut" style="font-size:13px;margin-top:6px">Адрес TRON (TRC-20)</div><div class="ss-addr">' + esc(r.address) + '</div></div>').replace('ss-card', 'ss-card" style="margin-top:14px')
-    + '<div class="ss-copy"><button class="ss-btn" type="button" data-a="ca">' + I.copy + 'Адрес</button><button class="ss-btn ghost" type="button" data-a="cs">' + I.copy + 'Сумму</button></div>'
-    + note('Другая сумма, другой адрес или перевод после срока сами не зачислятся: их разбирает поддержка по хешу транзакции', true),
-    { replace: true, mount: el => { stop = countdown(el, r.expires_at, () => { el.querySelector('.ss-m').innerHTML = status('bad', 'Время вышло', 'Запросите новые реквизиты') + '<button type="button" class="ss-btn" data-a="renew">Получить новые реквизиты</button>'; }); }, close: () => stop && stop(),
-      on: { renew: () => { back(); depositTron(); }, ca: () => copy('DEMO ' + r.address, 'Тестовый адрес скопирован'), cs: () => copy(r.amount, 'Сумма скопирована') } });
+  page('Реквизиты USDT', demoWarning()
+    + `<div class="fd-summary"><span>Точная сумма</span><strong>${num(r.amount,4)} USDT</strong>
+       <p>Запрошено ${esc(r.requested)} USDT. По цифрам после запятой определяется перевод.</p>
+       <div class="ss-timer"><i></i>Осталось <b>25:00</b></div></div>`
+    + fdTicket('TRON',r,'USDT')
+    + `<div class="fd-actions">${fdAction('ca',I.copy+'Адрес')}${fdAction('cs',I.copy+'Сумма')}</div>`
+    + note('Если сумма или адрес отличаются либо срок истёк, для проверки потребуется хеш перевода.',true), {
+    replace:true,
+    mount(el) {
+      stop = countdown(el,r.expires_at,()=>{
+        el.querySelector('.ss-m').innerHTML = status('bad','Время вышло','Запросите новые реквизиты')+fdAction('renew','Получить новые реквизиты');
+      });
+    },
+    close:()=>stop?.(),
+    on:{
+      renew() { back(); depositTron(); },
+      ca:()=>copy('DEMO '+r.address,'Тестовый адрес скопирован'),
+      cs:()=>copy(r.amount,'Сумма скопирована')
+    }
+  });
 }
 
 /* ---------- Вывести ---------- */
 async function withdraw() {
-  const bal = (await WLAPI.balances()).filter(b => DEMO.withdraw[b.asset] && b.amount > 0);
-  page('Вывести', sec('Что выводим') + (bal.length ? card(bal.map(b => row(coinIco(b.asset), b.asset, 'доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4), usd(b.usd), 'a_' + b.asset)).join('')) : '<div class="ss-empty">На балансе пока пусто</div>')
-    + note('Вывод уходит в блокчейн. Отменить его после подтверждения нельзя, поэтому адрес проверяем дважды'),
-    { on: Object.fromEntries(bal.map(b => ['a_' + b.asset, () => withdrawForm(b)])) });
+  const from = topScreen();
+  const bal = (await WLAPI.balances()).filter(b => DEMO.withdraw[b.asset] && b.amount>0);
+  if (topScreen() !== from) return;
+  page('Вывести', fdLabel('Выберите монету','Доступно для вывода с тестового баланса.')
+    + (bal.length ? fdPanel(bal.map(b=>fdChoice(b.asset,'a_'+b.asset,b.asset,num(b.amount,fdDigits(b.asset))+' '+b.asset,usd(b.usd))).join(''))
+      : '<div class="ss-empty">На балансе пока пусто</div>')
+    + note('До подтверждения вы увидите комиссию и полную сумму списания.'),
+    { on:Object.fromEntries(bal.map(b=>['a_'+b.asset,()=>withdrawForm(b)])) });
 }
 function decimal(el, digits = 2) {
   const value = el.querySelector('[data-amt]').value.trim().replace(',', '.');
   return /^\d{1,12}(\.\d+)?$/.test(value) && (value.split('.')[1] || '').length <= digits;
 }
 function withdrawForm(b) {
-  const nets = DEMO.withdraw[b.asset]; let net = nets[0];
-  const memo = n => n === 'TON' || n === 'SOL';
-  const el = page('Вывести ' + b.asset, sec('Сеть') + '<div class="ss-seg">' + nets.map((n, i) => '<button class="ss-chip' + (i ? '' : ' on') + '" type="button" data-a="net" data-n="' + n + '">' + NET[n][1] + '</button>').join('') + '</div>'
-    + '<label class="ss-field"><span>Адрес получателя</span><div class="ss-in"><textarea rows="1" placeholder="Вставьте адрес" data-addr></textarea><button type="button" data-a="paste">Вставить</button></div></label>'
-    + '<label class="ss-field" data-memo style="display:none"><span>Комментарий (memo), если просит биржа</span><div class="ss-in"><input placeholder="необязательно" data-m></div></label>'
-    + '<label class="ss-field"><span>Сумма</span><div class="ss-in"><input inputmode="decimal" placeholder="0" data-amt><span class="suf">' + b.asset + '</span><button type="button" data-a="max">Макс</button></div></label>'
-    + '<div class="ss-hint" data-h>Доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset + '</div>'
-    + card(kv('Комиссия сети', '<span data-fee>—</span>') + kv('Спишется с баланса', '<span data-tot>—</span>', 'tot')).replace('ss-card', 'ss-card" style="margin-top:16px'),
-    { foot: '<button class="ss-btn" type="button" data-a="next" disabled>Продолжить</button>',
-      mount: el => { el.addEventListener('input', () => recalc(el)); },
-      on: { net: (a, e, el) => { net = a.dataset.n; el.querySelectorAll('[data-a=net]').forEach(x => x.classList.toggle('on', x === a)); el.querySelector('[data-memo]').style.display = memo(net) ? '' : 'none'; recalc(el); },
-            paste: async (a, e, el) => { try { el.querySelector('[data-addr]').value = await navigator.clipboard.readText(); recalc(el); } catch (_) { toast('Разрешите доступ к буферу или вставьте вручную'); } },
-            max: (a, e, el) => { const f = feeFor(net); el.querySelector('[data-amt]').value = Math.max(0, b.amount - f).toFixed(b.asset === 'USDT' ? 2 : 4); recalc(el); },
-            next: async (btn, e, el) => { busy(btn, true); const p = { asset: b.asset, network: net, address: el.querySelector('[data-addr]').value.trim(), amount: el.querySelector('[data-amt]').value.replace(',', '.'), memo: memo(net) ? el.querySelector('[data-m]').value.trim() || null : null };
-              const est = await WLAPI.estimateWithdrawal(p); busy(btn, false); if (el === topScreen()) withdrawConfirm(p, est); } } });
-  let tmr;
+  const {asset, amount} = b, nets = DEMO.withdraw[asset], digits = fdDigits(asset);
+  let net = nets[0];
+  const memo = () => net==='TON' || net==='SOL';
+  const availableText = 'Доступно '+fdAmount(amount,asset);
+  const content = `<div class="fd-head"><b>Сеть</b><span data-net>${NET[net][0]}</span></div>
+    <div class="fd-options">${nets.map(n=>`<button type="button" data-a="net" data-n="${n}" aria-pressed="${n===net}" class="ss-chip${n===net?' on':''}">${NET[n][1]}</button>`).join('')}</div>
+    <div class="fd-head"><label for="fd-address">Адрес получателя</label><button type="button" data-a="paste">Вставить</button></div>
+    <div class="ss-in"><textarea id="fd-address" rows="2" autocapitalize="off" spellcheck="false" placeholder="Адрес в выбранной сети" data-addr></textarea></div>
+    <div class="fd-hint fd-error" data-address-error aria-live="polite"></div>
+    <label class="ss-field" data-memo hidden><span>Комментарий (memo), если нужен</span><div class="ss-in"><input placeholder="Необязательно" data-m></div></label>
+    <div class="fd-head"><label for="fd-sum">Сумма перевода</label><button type="button" data-a="max">Макс</button></div>
+    <div class="fd-amount"><input id="fd-sum" inputmode="decimal" placeholder="0" data-amt><b>${asset}</b></div>
+    <div class="fd-hint" data-h aria-live="polite">${availableText}</div>`
+    + fdPanel(kv('Комиссия сети',`<span data-fee>${fdAmount(feeFor(net),asset)}</span>`)+kv('Спишется','<span data-tot>—</span>','tot'));
   function recalc(el) {
-    clearTimeout(tmr);
-    const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')), addr = el.querySelector('[data-addr]').value.trim();
-    const fee = feeFor(net), tot = money(a + fee), h = el.querySelector('[data-h]');
-    el.querySelector('[data-fee]').textContent = a ? '~' + num(fee, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset : '—';
-    el.querySelector('[data-tot]').textContent = a ? num(tot, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset : '—';
-    const over = tot > b.amount; h.classList.toggle('bad', over); h.textContent = over ? 'Не хватает: доступно ' + num(b.amount) + ' ' + b.asset : 'Доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset;
-    const valid = decimal(el, b.asset === 'USDT' ? 2 : 4);
-    if (!over && a > 0 && !valid) { h.classList.add('bad'); h.textContent = 'Проверьте число знаков после запятой'; }
-    el.querySelector('[data-a=next]').disabled = !(valid && a > 0 && addr.length > 20 && !over);
+    const input = el.querySelector('[data-amt]'), addr = el.querySelector('[data-addr]').value.trim();
+    const n=Number(input.value.replace(',','.')), valid=decimal(el,digits) && n>0;
+    const fee=feeFor(net), total=money(n+fee), over=valid && total>amount;
+    const addrOK=addr.length>20 && !/\s/.test(addr);
+    el.querySelector('[data-address-error]').textContent=addr && !addrOK ? 'Проверьте длину адреса и пробелы' : '';
+    el.querySelector('[data-fee]').textContent=fdAmount(fee,asset);
+    el.querySelector('[data-tot]').textContent=valid ? fdAmount(total,asset) : '—';
+    const h = el.querySelector('[data-h]');
+    h.classList.toggle('fd-error',over||(!valid && !!input.value));
+    h.textContent=over ? 'С комиссией не хватает '+fdAmount(total-amount,asset) :
+      !valid && input.value ? 'Введите сумму больше нуля, до '+digits+' знаков после запятой' : availableText;
+    el.querySelector('[data-a=next]').disabled=!(valid && !over && addrOK);
   }
+  page('Вывести '+asset,content,{
+    foot:fdAction('next','Проверить перевод',true),
+    mount(el) { el.addEventListener('input',()=>recalc(el)); },
+    on:{
+      net(a,e,el) {
+        net=a.dataset.n;
+        el.querySelectorAll('[data-a=net]').forEach(x=>{x.classList.toggle('on',x===a);x.setAttribute('aria-pressed',String(x===a));});
+        el.querySelector('[data-net]').textContent=NET[net][0];
+        el.querySelector('[data-memo]').hidden=!memo();
+        recalc(el);
+      },
+      async paste(a,e,el) {
+        try { el.querySelector('[data-addr]').value=await navigator.clipboard.readText(); recalc(el); }
+        catch { toast('Вставьте адрес вручную'); }
+      },
+      max(a,e,el) { el.querySelector('[data-amt]').value=Math.max(0,amount-feeFor(net)).toFixed(digits); recalc(el); },
+      async next(btn,e,el) {
+        busy(btn,true);
+        const p={asset, network:net, address:el.querySelector('[data-addr]').value.trim(),
+          amount:el.querySelector('[data-amt]').value.trim().replace(',','.'),
+          memo:memo() ? el.querySelector('[data-m]').value.trim()||null : null};
+        const est=await WLAPI.estimateWithdrawal(p);
+        busy(btn,false); recalc(el);
+        if (el===topScreen() && p.address===el.querySelector('[data-addr]').value.trim() &&
+            p.amount===el.querySelector('[data-amt]').value.trim().replace(',','.') &&
+            (!memo() || (p.memo||'')===el.querySelector('[data-m]').value.trim())) withdrawConfirm(p,est);
+      }
+    }
+  });
 }
-function withdrawConfirm(p, est) {
-  page('Проверьте вывод', '<div class="ss-hero"><div class="lbl">Получатель получит</div><div class="amt">' + num(p.amount, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset + '</div></div>'
-    + card(kv('Сеть', NET[p.network][0] + ' (' + NET[p.network][1] + ')') + kv('Адрес', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(p.address) + '</span>') + (p.memo ? kv('Memo', esc(p.memo)) : '') + kv('Комиссия сети', num(est.fee, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset) + kv('Спишется', num(est.total, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset, 'tot'))
-    + note('Демо. Сумма спишется только с тестового баланса.', true),
-    { foot: '<button class="ss-btn" type="button" data-a="go">Подтвердить вывод</button>',
-      on: { go: async btn => { busy(btn, true); await WLAPI.createWithdrawal(p); if (topScreen()?.contains(btn)) withdrawStatus(p); else window.WL_repaint?.(); } } });
+function withdrawConfirm(p,est) {
+  page('Проверка перевода',`<div class="fd-summary">${fdIcon(p.network)}<span>Получателю</span><strong>${fdAmount(p.amount,p.asset)}</strong></div>`
+    + fdPanel(kv('Сеть',fdName(p.network))
+      + `<div class="fd-detail">Адрес получателя<div class="fd-address">${esc(p.address)}</div></div>`
+      + (p.memo ? kv('Memo',esc(p.memo)) : '')+kv('Комиссия сети',fdAmount(est.fee,p.asset))+kv('Спишется',fdAmount(est.total,p.asset),'tot'))
+    + note('Демо. Спишем только с тестового баланса. Проверьте сеть и адрес.',true), {
+    foot:fdAction('go','Подтвердить вывод'),
+    on: { async go(btn) { busy(btn,true); await WLAPI.createWithdrawal(p); if(topScreen()?.contains(btn)) withdrawStatus(p); else window.WL_repaint?.(); } }
+  });
 }
 async function withdrawStatus(p) {
-  const el = page('Вывод', status('wait', 'Отправляем', num(p.amount, p.asset==='USDT'?2:4) + ' ' + p.asset + ' уходят в сеть ' + NET[p.network][1] + '. Обычно это занимает пару минут'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
-  const r = await WLAPI.withdrawalStatus();
-  if (el !== topScreen()) return;
-  el.querySelector('.ss-m').innerHTML = status('ok', 'Отправлено', num(p.amount, p.asset==='USDT'?2:4) + ' ' + p.asset + ' ушли на ' + esc(short(p.address))) + card(kv('Транзакция', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(r.tx_hash) + '</span>')).replace('ss-card', 'ss-card" style="margin-top:22px');
+  const details = fdPanel(kv('Сеть',fdName(p.network))+kv('Получатель',esc(short(p.address))));
+  const transfer = fdAmount(p.amount,p.asset);
+  const el = page('Вывод', status('wait','Обрабатываем перевод',transfer)+details, {
+    root:rootOf(),foot:fdAction('done','Готово'),on:{done:closeAll}
+  });
+  const r=await WLAPI.withdrawalStatus();
+  if(el!==topScreen())return;
+  el.querySelector('.ss-m').innerHTML=status('ok','Отправлено',transfer)+details
+    + fdPanel(kv('Транзакция',esc(r.tx_hash)))+note('Демо. Реального перевода не было.');
   haptic('ok');
 }
+
 
 /* ---------- Оплата по QR ---------- */
 const DEMO_QR = { world: '00020101021238570010A000000727012700069704220113PHO24SAIGON0208QRIBFTTA5303704540058025VN5906PHO 246006HCMC6304A1B2', ru: 'https://qr.nspk.ru/AS10003P3RH0LJ2A9ROO038L6NT5RU1M?type=02&bank=100000000111&sum=70000&cur=RUB&crc=AB75' };
 function qrKind(s) { s = (s || '').trim(); if (/^https?:\/\/qr\.nspk\.ru\//i.test(s) || /^ST0001[0-9]\|/.test(s)) return 'ru'; if (/^0002\d{2}01/.test(s)) return 'world'; return null; }
+const pxField = (name, value) => `<div class="px-field"><span>${name}</span><b>${value}</b></div>`;
+const pxFlag = code => `<span class="px-flag" aria-hidden="true">${COUNTRIES[code]?.[0] || '🇷🇺'}</span>`;
+const pxExample = (a, code, name, details) =>
+  `<button type="button" data-a="${a}" class="px-example">${pxFlag(code)}<span><b>${name}</b><small>${details}</small></span>${I.chev}</button>`;
+
 async function qr() {
   const from = topScreen(), me = await WLAPI.me();
   if (topScreen() !== from) return;
   const t = tg();
   const camera = t?.showScanQrPopup && t.isVersionAtLeast?.('6.4') && t.platform !== 'unknown';
-  const el = page('Оплата по QR',
-    '<div class="ss-hero ss-pay-intro"><img src="' + i3d('i-qr') + '" width="116" height="116" alt="" style="object-fit:contain">'
-    + '<div class="sub">В демо можно проверить курс и пройти оплату без реального списания.</div></div>'
-    + sec('Примеры оплаты') + card(
-        row('<span class="ss-ico ss-flag">🇻🇳</span>', 'Кафе во Вьетнаме', 'Введите сумму в донгах', '', 'w')
-      + row('<span class="ss-ico ss-flag">🇷🇺</span>', 'Магазин в России', 'СБП · 700 ₽', '', 'r'))
-    + card(row(ico(I.globe), 'Страны для оплаты', me.qr_world_countries.length + ' стран за рубежом', '', 'countries'))
-    + (camera ? '' : note('Сканер доступен в приложении Telegram. Здесь можно выбрать пример выше.')),
+  const el = page('Оплата по QR', `
+    <div class="px-hero">
+      <div class="px-art"><img src="${i3d('i-qr')}" alt=""></div>
+      <h3>Оплата из USDT</h3>
+      <p>Вы увидите курс и сумму до подтверждения. В демо деньги не списываются.</p>
+    </div>
+    <h3 class="px-title">Попробовать оплату</h3>
+    <div class="px-list">
+      ${pxExample('w','VN','Кафе во Вьетнаме','Введите сумму в донгах')}
+      ${pxExample('r','RU','Магазин в России','СБП · 700 ₽')}
+    </div>
+    <button type="button" class="px-directory" data-a="countries">${I.globe}<span>Страны и валюты</span><b>${me.qr_world_countries.length}</b>${I.chev}</button>
+    ${camera?'':'<p class="px-caption">Сканер доступен в Telegram. Для примеров камера не нужна.</p>'}`,
     { foot: camera ? '<button class="ss-btn" type="button" data-a="scan">' + I.qr + 'Сканировать QR</button>' : '',
       on: { w: () => routeQr(DEMO_QR.world, me), r: () => routeQr(DEMO_QR.ru, me), countries,
         scan: () => t.showScanQrPopup({ text: 'Демо. Сканирование без оплаты' }, data => {
@@ -3346,52 +3775,130 @@ async function qr() {
 }
 function routeQr(s, me) {
   const k = qrKind(s);
-  if (k === 'ru' && !me.can_pay_qr) return page('Оплата по QR', status('bad', 'Пока недоступно', 'Оплата QR СБП ещё не подключена. Скоро появится'));
-  if (k === 'world' && !me.can_pay_qr_world) return page('Оплата по QR', status('bad', 'Пока недоступно', 'Оплата QR за рубежом ещё не подключена'));
-  if (!k) return page('Оплата по QR', status('bad', 'Не узнали QR', 'Это не платёжный QR-код. Попробуйте другой'));
-  k === 'ru' ? quoteRu(s) : worldAmount(s);
+  if ((k === 'ru' && !me.can_pay_qr) || (k === 'world' && !me.can_pay_qr_world))
+    return page('Оплата по QR', status('bad', 'Пока недоступно', 'Этот способ оплаты ещё не подключён.'));
+  if (!k || !Object.values(DEMO_QR).includes(s))
+    return page('Оплата по QR', status('bad', 'Нужен тестовый QR', 'Вернитесь и выберите один из примеров.'));
+  return k === 'ru' ? quoteRu(s) : worldAmount(s);
 }
 function worldAmount(s) {
   const c = COUNTRIES.VN;
-  page('Сумма к оплате', '<div class="ss-hero"><div class="lbl">' + c[0] + ' PHO 24 · ' + c[1] + '</div></div>'
-    + '<label class="ss-field"><div class="ss-in big"><input inputmode="numeric" placeholder="0" data-amt><span class="suf">' + c[2] + '</span></div></label>'
-    + '<div class="ss-hint">В этом QR нет суммы. Введите её в местной валюте, как в чеке</div>',
-    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Рассчитать</button>',
-      mount: el => { const i = el.querySelector('[data-amt]'), b = el.querySelector('[data-a=go]'); i.addEventListener('input', () => { i.value = i.value.replace(/[^\d]/g, ''); b.disabled = !(decimal(el) && Number(i.value) > 0); }); setTimeout(() => i.focus(), 350); },
-      on: { go: async (b, e, el) => { busy(b, true); const q = await WLAPI.qrWorldQuote(s, Number(el.querySelector('[data-amt]').value)); busy(b, false); if (el === topScreen()) quote(q, true); } } });
+  page('Сумма к оплате', `
+    <div class="px-merchant">${pxFlag('VN')}<span><b>PHO 24</b><small>${c[1]}</small></span></div>
+    <label class="px-amount"><span>Сумма в чеке</span><span class="px-entry"><input data-amt type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="0" aria-label="Сумма в донгах"><b>${c[2]}</b></span></label>
+    <button type="button" class="px-fill" data-a="sample">Взять пример · 150 000 VND</button>
+    <p class="px-caption" data-help aria-live="polite">Суммы в QR нет. Введите её в донгах, чтобы увидеть стоимость в USDT.</p>`,
+    { foot:'<button class="ss-btn" data-a="go" type="button" disabled>Рассчитать в USDT</button>',
+      mount: el => {
+        const i = el.querySelector('[data-amt]'), b = el.querySelector('[data-a=go]');
+        const help = el.querySelector('[data-help]'), hint = help.textContent;
+        i.addEventListener('input', () => {
+          const raw = i.value.replace(/\s/g,'');
+          const valid = /^[0-9]{1,12}$/.test(raw) && +raw > 0;
+          i.setAttribute('aria-invalid', String(!valid && !!raw));
+          b.disabled = !valid;
+          help.textContent = valid ? num(raw,0)+' VND · на следующем экране проверьте курс.' : raw ? 'Введите целую сумму больше нуля.' : hint;
+        });
+        i.addEventListener('keydown', e => { if (e.key === 'Enter') b.click(); });
+      },
+      on: {
+        sample: (b,e,el) => {
+          const i = el.querySelector('[data-amt]'); i.value='150000'; i.dispatchEvent(new Event('input'));
+        },
+        go: async (b,e,el) => {
+          const amount = Number(el.querySelector('[data-amt]').value.replace(/\s/g,''));
+          busy(b,true);
+          const q = await WLAPI.qrWorldQuote(s,amount);
+          busy(b,false);
+          if (el === topScreen()) quote(q,true);
+        }
+      } });
 }
 async function quoteRu(s) {
-  const el = page('Оплата по QR', '<div class="ss-st wait" style="padding-top:80px"><div class="ic">' + I.load + '</div><p style="margin-top:14px">Узнаём сумму и курс…</p></div>');
-  const q = await WLAPI.qrQuote(s); if (el !== topScreen()) return; quote(q, false, true);
+  const el = page('Оплата по QR', '<div class="px-loading" role="status">Проверяем сумму и курс…</div>');
+  try {
+    const q = await WLAPI.qrQuote(s);
+    if (el === topScreen()) quote(q,false,true);
+  } catch {
+    if (el === topScreen()) page('Оплата по QR',status('bad','Нет курса','Вернитесь и попробуйте снова.'),{replace:true});
+  }
 }
+const pxLocal = (q,world) => world ? num(q.fiat_amount,0)+' '+esc(q.currency) : num(q.amount_rub)+' ₽';
+const pxRate = (q,world) => num(q.rate)+' '+(world?esc(q.currency):'₽');
 function quote(q, world, replace) {
   let stop;
-  if (!available('USDT', Number(q.amount))) {
-    return page('Оплата по QR', status('bad', Number(q.amount) > 0 ? 'Недостаточно USDT' : 'Слишком маленькая сумма',
-      Number(q.amount) > 0 ? 'Нужно ' + num(q.amount) + ' USDT. Доступно ' + num(DEMO.bal.USDT) + ' USDT.' : 'Увеличьте сумму и попробуйте снова.'), { replace });
+  if (!available('USDT',Number(q.amount))) {
+    return page('Оплата по QR',status('bad', Number(q.amount) > 0 ? 'Недостаточно USDT' : 'Слишком маленькая сумма',
+      Number(q.amount)>0 ? 'Нужно '+num(q.amount)+' USDT. Доступно '+num(DEMO.bal.USDT)+' USDT.' : 'Увеличьте сумму и попробуйте снова.'), {replace});
   }
-  const head = world ? num(q.fiat_amount, 0) + ' ' + q.currency : num(q.amount_rub) + ' ₽';
-  const who = world ? COUNTRIES[q.country][0] + ' ' + esc(q.merchant_name) : esc(q.merchant_name || 'Получатель по QR');
-  page('Подтвердите оплату', '<div class="ss-hero"><div class="lbl">' + who + '</div><div class="amt">' + head + '</div><div class="sub">спишется <b>' + num(q.amount) + ' USDT</b></div></div>'
-    + '<div class="ss-timer"><i></i>Курс держим <b>' + (world ? '2:00' : '0:30') + '</b></div>'
-    + card(kv('Получатель', esc(q.merchant_name || '—')) + (world ? kv('Страна', COUNTRIES[q.country][1]) : kv('Тип', 'QR СБП')) + kv('Курс', num(q.rate) + ' ' + (world ? q.currency : '₽') + ' за 1 USDT') + kv('Спишется', num(q.amount) + ' USDT', 'tot')).replace('ss-card', 'ss-card" style="margin-top:14px')
-    + (world ? note('Цена зафиксирована до оплаты. Комиссия уже внутри курса') : ''),
-    { replace, foot: '<button class="ss-btn" type="button" data-a="pay">Оплатить ' + num(q.amount) + ' USDT</button>',
-      mount: el => { stop = countdown(el, q.expires_at, () => { const b = el.querySelector('[data-a=pay]'); b.textContent = 'Обновить курс'; b.dataset.a = 'again'; }); }, close: () => stop && stop(),
-      on: { pay: async btn => { stop?.(); if (Date.now() >= Date.parse(q.expires_at)) { btn.dataset.a = 'again'; btn.textContent = 'Обновить курс'; return; } busy(btn, true); await payStatus(q, world); },
-            again: async btn => { busy(btn, true); const nq = world ? await WLAPI.qrWorldQuote('', Number(q.fiat_amount)) : await WLAPI.qrQuote(''); if (topScreen()?.contains(btn)) quote(nq, world, true); } } });
+  const total = num(q.amount)+' USDT';
+  page('Проверка оплаты', `
+    <div class="px-merchant">${pxFlag(world?q.country:'RU')}<span><b>${esc(q.merchant_name)}</b><small>${world?COUNTRIES[q.country][1]:'Россия · СБП'}</small></span></div>
+    <div class="px-quote">
+      <span>Сумма продавцу</span><strong>${pxLocal(q,world)}</strong>
+      <div class="ss-timer px-timer"><i></i><span>Курс действует ещё</span><b></b></div>
+    </div>
+    <div class="px-list">${pxField('Курс за 1 USDT',pxRate(q,world))}${pxField('К оплате',total)}</div>
+    <p class="px-caption">Платёж пройдёт только на демо-балансе.</p>`,
+    { replace, foot:`<button class="ss-btn" type="button" data-a="pay">Оплатить ${total}</button>`,
+      mount: el => {
+        stop=countdown(el,q.expires_at,()=>{
+          el.querySelector('.px-timer span').textContent='Курс истёк';
+          const b=el.querySelector('[data-a=pay]'); b.textContent='Обновить курс'; b.dataset.a='again';
+        });
+      },
+      close: () => stop?.(),
+      on: {
+        pay: async btn => {
+          stop?.();
+          if (Date.now() >= Date.parse(q.expires_at)) { btn.dataset.a='again'; btn.textContent='Обновить курс'; return; }
+          busy(btn,true); await payStatus(q,world);
+        },
+        again: async btn => {
+          busy(btn,true);
+          const nq=world ? await WLAPI.qrWorldQuote(DEMO_QR.world,Number(q.fiat_amount)) : await WLAPI.qrQuote(DEMO_QR.ru);
+          if(topScreen()?.contains(btn)) quote(nq,world,true);
+        }
+      } });
 }
 async function payStatus(q, world) {
-  const el = page('Оплата', status('wait', 'Платим', 'Резервируем ' + num(q.amount) + ' USDT и отправляем продавцу'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
-  await WLAPI.pay(q, world); if (el !== topScreen()) return window.WL_repaint?.();
-  el.querySelector('.ss-m').innerHTML = status('ok', 'Оплачено', (world ? num(q.fiat_amount, 0) + ' ' + q.currency : num(q.amount_rub) + ' ₽') + ' · ' + esc(q.merchant_name))
-    + card(kv('Списано', num(q.amount) + ' USDT') + kv('Курс', num(q.rate) + ' ' + (world ? q.currency : '₽') + ' за 1 USDT') + kv('Время', new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }))).replace('ss-card', 'ss-card" style="margin-top:22px');
-  haptic('ok');
+  const el=page('Оплата', '<div class="px-loading" role="status">Проводим демо-платёж…</div>',
+    { root:rootOf(),foot:'<button class="ss-btn" type="button" data-a="done" disabled>Готово</button>',on:{done:closeAll} });
+  try {
+    await WLAPI.pay(q,world);
+    if (el !== topScreen()) return window.WL_repaint?.();
+    el.querySelector('.ss-m').innerHTML=status('ok','Оплачено',pxLocal(q,world)+' · '+esc(q.merchant_name))+
+      `<div class="px-list">${pxField('Демо-списание',num(q.amount)+' USDT')}${pxField('Курс за 1 USDT',pxRate(q,world))}${pxField('Время',new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}</div>`;
+    haptic('ok');
+  } catch {
+    el.querySelector('.ss-m').innerHTML=status('bad','Оплата не прошла','Проверьте остаток на демо-балансе.');
+  } finally { el.querySelector('[data-a=done]').disabled=false; }
 }
 async function countries() {
-  const me = await WLAPI.me();
-  page('Страны для QR', card(me.qr_world_countries.map(c => row('<span class="ss-ico ss-flag">' + COUNTRIES[c][0] + '</span>', COUNTRIES[c][1], 'платите в ' + COUNTRIES[c][2], '')).join('')) + note('Курс и итоговая цена видны до оплаты. В отдельных странах и на малых суммах итог может быть выше, до 6%'));
+  const from=topScreen(),me=await WLAPI.me();
+  if (topScreen() !== from) return;
+  const codes=me.qr_world_countries.filter(k=>COUNTRIES[k]).sort((a,b)=>COUNTRIES[a][1].localeCompare(COUNTRIES[b][1],'ru'));
+  const normal=s=>s.trim().toLowerCase().replace(/ё/g,'е');
+  page('Страны и валюты', `
+    <div class="px-search">${sv('<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>')}
+      <input type="search" placeholder="Страна или код валюты" aria-label="Поиск стран и валют" autocomplete="off">
+      <button type="button" data-a="clear" aria-label="Очистить поиск" hidden>${I.x}</button>
+    </div>
+    <p class="px-found" role="status"></p>
+    <ul class="px-list"></ul>`,
+    {mount:el=>{
+      const i=el.querySelector('input'),clear=el.querySelector('[data-a=clear]'),list=el.querySelector('.px-list');
+      function draw(){
+        const val=normal(i.value),hits=codes.filter(k=>normal(COUNTRIES[k].slice(1).join(' ')+' '+k).includes(val));
+        clear.hidden=!i.value;
+        el.querySelector('.px-found').textContent=hits.length ? (val?'Найдено '+hits.length+' из '+codes.length:'Оплата за рубежом · '+codes.length+' стран') : 'Ничего не нашли. Попробуйте ввести название страны или код валюты, например VND.';
+        list.hidden=!hits.length;
+        list.innerHTML=hits.map(k=>`<li>${pxFlag(k)}<span>${COUNTRIES[k][1]}</span><b>${COUNTRIES[k][2]}</b></li>`).join('');
+      }
+      i.oninput=draw; draw();
+    },on:{clear:(b,e,el)=>{const i=el.querySelector('input');i.value='';i.oninput();i.focus();}}});
 }
+
 
 /* ---------- Карты ---------- */
 const PROD = { sg: ['Сингапур', 'Apple Pay и Google Pay'], us: ['США', 'без Apple Pay'] };
@@ -3424,7 +3931,7 @@ function cardsIntro() {
   sh.innerHTML = '<div role="dialog" aria-label="Новые карты"><button class="x" type="button" aria-label="Закрыть">✕</button>'
     + '<div class="ss-fan">' + vcard('d') + vcard('a') + vcard('l') + '</div>'
     + '<div class="ss-pays">' + PAYS + '</div>'
-    + '<h3>Карта, которой платишь везде</h3><p>Виртуальная карта в долларах для подписок, покупок онлайн и Apple Pay в магазинах. Выпуск обычно сразу</p>'
+    + '<h3>Виртуальная карта</h3><p>Сравните стоимость выпуска и комиссии. Для Apple Pay выберите Сингапур.</p>'
     + '<button class="ss-btn" type="button">Выбрать карту</button></div>';
   const close = hideOverlay;
   sh.addEventListener('click', e => { if (e.target === sh || e.target.closest('.x') || e.target.closest('.ss-btn')) { haptic(); close(); } });
@@ -3445,22 +3952,26 @@ async function cards() {
     + '<div class="ss-car" data-car>' + prods.map(slide).join('') + '</div><div class="ss-dots" data-dots>' + prods.map((p, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('') + '</div>'
     + '<div class="ss-chips" data-products style="justify-content:center">' + prods.map((p, i) => '<button class="ss-chip' + (i ? '' : ' on') + '" type="button" data-a="choose" data-idx="' + i + '">' + PROD[p.product][0] + '</button>').join('') + '</div>'
     + '<div class="ss-prod" data-prod></div>'
-    + card('<div class="ss-svch"><b>Платите в сервисах по всему миру</b><span>Подписки, приложения и покупки онлайн</span></div>' + orbit() + '<div class="ss-hint" style="padding:0 16px 16px;margin:0;text-align:center">Отдельные сервисы могут отклонять карту</div>').replace('ss-card', 'ss-card" style="margin-top:18px')
-    + sec('Условия') + '<div data-terms></div>'
-    + sec('Как это работает') + card([['1', 'Пополните кошелёк в USDT'], ['2', 'Пополните карту из баланса'], ['3', 'Платите онлайн и в магазинах']].map(r => '<div class="ss-chk"><b style="width:18px;color:var(--s-acc)">' + r[0] + '</b>' + r[1] + '</div>').join('').replace(/^/, '<div style="padding:6px 0">') + '</div>')
+    + '<div data-terms></div>'
+    + card('<div class="ss-svch"><b>Онлайн-покупки</b><span>Примеры сервисов и подписок</span></div>' + orbit() + '<div class="ss-hint" style="padding:0 16px 16px;margin:0;text-align:center">Отдельные сервисы могут отклонять карту</div>').replace('ss-card', 'ss-card" style="margin-top:18px')
     + sec('Частые вопросы') + card(FAQ.map(f => '<div class="ss-faq"><button type="button" data-a="faq">' + f[0] + '<i>+</i></button><div>' + f[1] + '</div></div>').join(''));
   const fill = el => {
     const prod = el.querySelector('[data-prod]'), terms = el.querySelector('[data-terms]'), go = el.querySelector('[data-a=go]');
     el.querySelector('[data-products]').style.display = kind === 'p' ? 'none' : 'flex';
     el.querySelectorAll('[data-idx]').forEach((btn, n) => { btn.classList.toggle('on', n === idx); btn.setAttribute('aria-pressed', String(n === idx)); });
     if (kind === 'p') {
-      prod.innerHTML = '<h3>Физическая карта</h3><p>Пластиковая карта появится позже. Пока выпустите виртуальную: она работает сразу</p><span class="ss-pill">' + I.clock + 'Скоро</span>';
+      prod.innerHTML = '<h3>Физическая карта</h3><p>В демо можно выбрать виртуальную карту.</p><span class="ss-pill">' + I.clock + 'Скоро</span>';
       terms.innerHTML = ''; go.disabled = true; go.textContent = 'Скоро'; return;
     }
     const p = prods[idx];
-    prod.innerHTML = '<h3>Карта ' + PROD[p.product][0] + '</h3><p>' + (p.apple_pay ? 'Для подписок, сервисов и покупок онлайн. Добавляется в Apple Pay и Google Pay' : 'Для подписок, сервисов и покупок онлайн') + '</p><span class="ss-pill">' + I.check + 'Мгновенный выпуск</span>';
-    terms.innerHTML = card('<div style="padding:6px 0">' + [['Выпуск', num(p.issue) + ' USDT, разово'], ['Пополнение', String(p.topup_fee_pct).replace('.', ',') + '% сверху'], ['Вывод с карты', p.product === 'sg' ? '2% от суммы' : 'нет'],
-      ['Apple Pay и Google Pay', p.apple_pay ? 'есть' : 'нет'], ['Первое пополнение', 'от $10, активирует карту']].map(t => '<div class="ss-chk">' + I.check + '<div>' + t[0] + ' <span>· ' + t[1] + '</span></div></div>').join('') + '</div>');
+    prod.innerHTML = '<h3>Условия карты</h3>';
+    terms.innerHTML = card([
+      ['Выпуск', num(p.issue) + ' USDT'],
+      ['Первое пополнение', 'от $10'],
+      ['Комиссия за пополнение', String(p.topup_fee_pct).replace('.', ',') + '%'],
+      ['Вывод с карты', p.product === 'sg' ? '2%' : 'Недоступен'],
+      ['Apple Pay и Google Pay', p.apple_pay ? 'Да' : 'Нет']
+    ].map(([label,value])=>kv(label,value)).join(''));
     const ok = p.status === 'available'; go.disabled = !ok; go.textContent = ok ? 'Выпустить карту · ' + num(p.issue) + ' USDT' : 'Скоро';
   };
   page('Выбор карты', body, {
@@ -3507,7 +4018,7 @@ function cardView(c, v) {
     + '<button class="ss-act" type="button" data-a="det"><i>' + I.eye + '</i>Реквизиты</button>'
     + '<button class="ss-act" type="button" data-a="frz"><i>' + I.snow + '</i>' + (c.status === 'frozen' ? 'Разморозить' : 'Заморозить') + '</button></div>'
     + sec('Операции по карте') + (ops.length ? card(ops.map(o => row(ico(o.type === 'topup' ? I.plus : o.type === 'withdraw' ? I.up : I.card), esc(o.merchant), new Date(o.at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), o.amount + ' $', '')).join('')) : '<div class="ss-empty" style="padding:24px">Покупок пока нет</div>')
-    + note('Коды подтверждения покупок (3-D Secure) и привязки к Apple Pay придут сообщением в этот бот'),
+    + note('В демо карта и её операции доступны до перезагрузки страницы.'),
     { root: v.root, replace: v.replace,
       on: { top: () => cardTop(c), wd: () => cardWd(c), det: btn => cardDet(c, btn),
             frz: async btn => { busy(btn, true); await WLAPI.freeze(c, c.status !== 'frozen'); if (!topScreen()?.contains(btn)) return window.WL_repaint?.(); haptic('ok'); toast(c.status === 'frozen' ? 'Карта заморожена' : 'Карта разморожена'); cardView(c, { replace: true }); } } });
@@ -3554,24 +4065,75 @@ async function cardDet(c, btn) {
 }
 
 /* ---------- История ---------- */
-const KIND = { all: 'Все', deposit: 'Пополнения', qr: 'Оплаты', card: 'Карта', withdraw: 'Выводы' };
+const KIND = { all: 'Все', deposit: 'Пополнения', withdraw: 'Выводы', qr: 'QR', card: 'Карты' };
+const rcGlyph = h => ({ deposit: I.down, withdraw: I.up, card: I.card, qr: I.qr })[h.kind] || I.clock;
+const rcAmount = h => (h.amount < 0 ? '−' : h.amount > 0 ? '+' : '') + num(Math.abs(h.amount), h.asset === 'USDT' ? 2 : 4);
+const rcShortTime = at => new Date(at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+const rcDate = at => {
+  const d = new Date(at);
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined });
+};
+const rcSearch = value => String(value).toLowerCase().replace(/ё/g, 'е').replace(/,/g, '.').replace(/\s/g, '');
+const rcIcon = h => '<span class="rc-icon" aria-hidden="true">' + rcGlyph(h) + '</span>';
+function rcRow(h) {
+  const sub = h.kind === 'qr' ? h.sub.replace(/^QR · /, '') : h.sub.replace(h.asset + ' · ', '');
+  return '<button class="rc-row" type="button" data-a="receipt" data-id="' + esc(h.id) + '">'
+    + rcIcon(h) + '<span class="rc-title"><b>' + esc(h.title) + '</b><small>' + rcShortTime(h.at) + ' · ' + esc(sub) + '</small></span>'
+    + '<span class="rc-value' + (h.amount > 0 ? ' rc-in' : '') + '"><b>' + rcAmount(h) + '</b><small>' + esc(h.asset) + '</small></span></button>';
+}
 async function history() {
-  const all = await WLAPI.history(); let f = 'all';
-  const draw = el => {
-    const items = all.filter(h => f === 'all' || h.kind === f), groups = {};
-    items.forEach(h => { const d = new Date(h.at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); (groups[d] = groups[d] || []).push(h); });
-    el.querySelector('[data-list]').innerHTML = items.length ? Object.entries(groups).map(([d, hs]) => sec(d) + card(hs.map(h => row(h.kind === 'deposit' ? ico(I.down) : h.kind === 'withdraw' ? ico(I.up) : h.kind === 'card' ? ico(I.card) : ico(I.qr), esc(h.title), esc(h.sub),
-      '<span style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount), h.asset==='USDT'?2:4) + '</span><small>' + h.asset + '</small>', 'h_' + h.id)).join(''))).join('') : '<div class="ss-empty">Здесь пока пусто</div>';
+  const from = topScreen(), all = await WLAPI.history();
+  if (topScreen() !== from) return;
+  let kind = 'all';
+  const searchable = all.map(h => rcSearch([h.title, h.sub, h.asset, rcAmount(h), rcDate(h.at), rcShortTime(h.at), ...Object.values(h.d || {})].join('|')));
+  const searchIcon = sv('<circle cx="10" cy="10" r="6.6"/><path d="m15 15 5.5 5.5"/>');
+  const tabs = Object.entries(KIND).map(([key, caption]) =>
+    '<button type="button" data-a="f" data-k="' + key + '" aria-pressed="' + (key === kind) + '">' + caption + '</button>').join('');
+  const el = page('История', '<div class="rc-log"><div class="rc-controls"><div class="rc-search">' + searchIcon
+    + '<input type="search" enterkeyhint="search" autocomplete="off" aria-label="Поиск операций" placeholder="Название, сумма или сеть">'
+    + '<button type="button" hidden data-a="clear" aria-label="Очистить поиск">' + I.x + '</button></div>'
+    + '<div class="rc-filters" role="group" aria-label="Тип операции">' + tabs + '</div></div>'
+    + '<div class="rc-results" data-list aria-live="polite"></div></div>', {
+    on: {
+      receipt: a => { const h = all.find(x => String(x.id) === a.dataset.id); if (h) histItem(h); },
+      f: a => { kind = a.dataset.k; input.blur(); draw(); },
+      clear: () => { input.value = ''; draw(); input.focus(); },
+      reset: () => { kind = 'all'; input.value = ''; draw(); }
+    }
+  });
+  const input = el.querySelector('.rc-search input');
+  const draw = () => {
+    const q = rcSearch(input.value);
+    el.querySelector('[data-a=clear]').hidden = !input.value;
+    el.querySelectorAll('[data-a=f]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.k === kind)));
+    const days = new Map();
+    all.forEach((h, i) => {
+      if ((kind !== 'all' && h.kind !== kind) || !searchable[i].includes(q)) return;
+      const date = rcDate(h.at);
+      if (!days.has(date)) days.set(date, []);
+      days.get(date).push(h);
+    });
+    el.querySelector('[data-list]').innerHTML = days.size ? Array.from(days, ([date, rows]) =>
+      '<section class="rc-day"><h3>' + date + '</h3><div class="rc-group">' + rows.map(rcRow).join('') + '</div></section>').join('')
+      : '<div class="rc-empty">' + (all.length ? 'Совпадений нет<button type="button" data-a="reset">Сбросить поиск и фильтры</button>' : 'Здесь появятся ваши операции') + '</div>';
+    el.querySelector('.ss-m').scrollTop = 0;
   };
-  const el = page('История', '<div class="ss-seg">' + Object.entries(KIND).map(([k, v]) => '<button class="ss-chip' + (k === 'all' ? ' on' : '') + '" type="button" data-a="f" data-k="' + k + '">' + v + '</button>').join('') + '</div><div data-list></div>',
-    { on: { f: (a, e, el) => { f = a.dataset.k; el.querySelectorAll('[data-a=f]').forEach(x => x.classList.toggle('on', x === a)); draw(el); } } });
-  draw(el);
-  el.addEventListener('click', e => { const a = e.target.closest('[data-a^="h_"]'); if (!a) return; const h = all.find(x => 'h_' + x.id === a.dataset.a); h && histItem(h); });
+  input.addEventListener('input', draw);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+  draw();
 }
 function histItem(h) {
-  page(h.title, '<div class="ss-hero"><div class="lbl">' + esc(h.sub) + '</div><div class="amt" style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount), h.asset==='USDT'?2:4) + ' ' + h.asset + '</div><div class="sub">' + new Date(h.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</div></div>'
-    + card(Object.entries(h.d || {}).map(([k, v]) => kv(k, esc(v))).join('') + kv('Статус', '<span class="ss-tag ok" style="margin:0">выполнено</span>')));
+  const date = new Date(h.at).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+  const fields = Object.entries(h.d || {}).map(([key, value]) => '<div><dt>' + esc(key) + '</dt><dd>' + esc(value) + '</dd></div>').join('');
+  page('Операция', '<article class="rc-paper"><header>' + rcIcon(h) + '<h3>' + esc(h.title) + '</h3>'
+    + '<div class="rc-total' + (h.amount > 0 ? ' rc-in' : '') + '">' + rcAmount(h) + ' <span>' + esc(h.asset) + '</span></div>'
+    + '<time>' + date + ' · ' + rcShortTime(h.at) + '</time></header>'
+    + '<dl><div><dt>Статус</dt><dd class="rc-in">' + I.check + ' Выполнено</dd></div>' + fields + '</dl>'
+    + '<footer>' + esc(h.sub) + '</footer></article>', {
+    foot:'<button class="ss-btn" data-a="done" type="button">Готово</button>', on:{ done:back }
+  });
 }
+
 
 /* ---------- Профиль ---------- */
 function profile() {
@@ -3579,7 +4141,8 @@ function profile() {
   const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Гость';
   page('Профиль', '<div class="ss-hero"><div class="ss-ico" data-av style="width:76px;height:76px;margin:0 auto;border-radius:50%;font-size:28px;overflow:hidden;padding:0">' + esc(name[0]) + '</div><div class="amt" style="font-size:24px;margin-top:12px">' + esc(name) + '</div><div class="sub">' + (u.username ? '@' + esc(u.username) : 'Telegram') + (WLAPI.mode === 'demo' ? ' · <span class="ss-demo">демо-данные</span>' : '') + '</div></div>'
     + card(row(ico(I.list), 'Настройки', 'Баланс, валюта и уведомления', '', 'settings'))
-    + sec('Помощь') + card(row(ico(I.help), 'Поддержка', 'ответим в Telegram', '', 'sup') + row(ico(I.doc), 'Условия и AML-политика', 'документы сервиса', '', 'docs'))
+    + card(row(ico(I.clock), 'История', 'Операции и чеки', '', 'history') + row(ico(I.globe), 'Страны для QR', 'Найти страну или валюту', '', 'countries'))
+    + note('Это демо. Поддержка и документы появятся после подключения партнёра.')
     ,
     { mount: el => { if (window.WL_avatar) window.WL_avatar(el.querySelector('[data-av]')); },
       on: { settings, sup: () => toast('Партнёр укажет свою поддержку'), docs: () => toast('Партнёр подставит свои документы') } });
@@ -3593,7 +4156,7 @@ function drawer() {
   const it = (a, icon, label) => '<button type="button" data-d="' + a + '"><span class="ic">' + icon + '</span><b>' + label + '</b><i>' + I.chev + '</i></button>';
   const el = document.createElement('div'); el.className = 'ss-dr';
   el.innerHTML = '<aside><button class="dr-me" type="button" data-d="profile"><span class="av" data-av>' + esc(name[0]) + '</span><span><b>' + esc(name) + '</b><small>' + (u.username ? '@' + esc(u.username) : 'Telegram') + '</small></span></button>'
-    + '<button class="dr-promo" type="button" data-d="cards"><span><small>' + esc(brand()) + '</small><b>Карта, которой платишь везде</b></span><img src="' + i3d('i-card') + '" alt=""></button>'
+    + '<button class="dr-promo" type="button" data-d="cards"><span><small>' + esc(brand()) + '</small><b>Виртуальная карта</b></span><img src="' + i3d('i-card') + '" alt=""></button>'
     + '<nav>' + (window.WL_goHome ? it('home', I.card.replace('rect', 'rect'), 'Главная') : '') + it('services', sv('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'), 'Сервисы')
     + it('history', I.clock, 'История') + it('settings', sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'), 'Настройки')
     + it('support', I.help, 'Поддержка') + it('docs', I.doc, 'Документы') + '</nav></aside>';
