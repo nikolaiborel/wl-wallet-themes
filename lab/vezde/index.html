@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru" style="--face:'Onest',system-ui,sans-serif"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color">
 <title>Vezde · Демо кошелька</title>
@@ -635,7 +635,7 @@ html[data-theme=den]{--s-bg:#f1f4f9!important;--mut:#606b80;--link:color-mix(in 
 .vezde .dock [data-do=qr] span{box-shadow:0 5px 16px color-mix(in srgb,var(--a) 25%,transparent)}
 @media(max-width:350px){.hero{padding:14px}.hero .rail{gap:7px}.hero .action{gap:4px}}
 
-</style></head><body class="vezde" style="--face:'Onest',system-ui,sans-serif">
+</style></head><body class="vezde">
 <div id="app"><div id="wallet"><div class="loading" aria-label="Загрузка кошелька"></div></div></div>
 <script>//---------------------------------------------------------------------
 //
@@ -3292,10 +3292,10 @@ function withdrawConfirm(p, est) {
       on: { go: async btn => { busy(btn, true); await WLAPI.createWithdrawal(p); if (topScreen()?.contains(btn)) withdrawStatus(p); else window.WL_repaint?.(); } } });
 }
 async function withdrawStatus(p) {
-  const el = page('Вывод', status('wait', 'Отправляем', num(p.amount, 2) + ' ' + p.asset + ' уходят в сеть ' + NET[p.network][1] + '. Обычно это занимает пару минут'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
+  const el = page('Вывод', status('wait', 'Отправляем', num(p.amount, p.asset==='USDT'?2:4) + ' ' + p.asset + ' уходят в сеть ' + NET[p.network][1] + '. Обычно это занимает пару минут'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
   const r = await WLAPI.withdrawalStatus();
   if (el !== topScreen()) return;
-  el.querySelector('.ss-m').innerHTML = status('ok', 'Отправлено', num(p.amount, 2) + ' ' + p.asset + ' ушли на ' + esc(short(p.address))) + card(kv('Транзакция', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(r.tx_hash) + '</span>')).replace('ss-card', 'ss-card" style="margin-top:22px');
+  el.querySelector('.ss-m').innerHTML = status('ok', 'Отправлено', num(p.amount, p.asset==='USDT'?2:4) + ' ' + p.asset + ' ушли на ' + esc(short(p.address))) + card(kv('Транзакция', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(r.tx_hash) + '</span>')).replace('ss-card', 'ss-card" style="margin-top:22px');
   haptic('ok');
 }
 
@@ -3504,8 +3504,9 @@ function cardTop(c) {
       mount: el => { const i = el.querySelector('[data-amt]'); i.addEventListener('input', () => calc(el)); setTimeout(() => i.focus(), 350); },
       on: { q: (a, e, el) => { el.querySelector('[data-amt]').value = a.dataset.v; calc(el); },
             go: async (btn, e, el) => { busy(btn, true); const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')); const r = await WLAPI.topUpCard(c, a); if (el !== topScreen()) return window.WL_repaint?.(); haptic('ok');
+              cardView(c, { root: rootOf() });
               page('Карта', status('ok', 'Пополнено', usd(a) + ' на карте •' + c.last4) + card(kv('Комиссия', num(r.fee) + ' USDT') + kv('Списано', num(r.total) + ' USDT', 'tot')).replace('ss-card', 'ss-card" style="margin-top:22px'),
-                { replace: true, foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: () => cardView(c, { root: rootOf() }) } }); } } });
+                { foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: back } }); } } });
   function calc(el) { const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')) || 0, fee = Math.ceil(a * p.topup_fee_pct) / 100;
     el.querySelector('[data-fee]').textContent = a ? num(fee) + ' USDT' : '—'; el.querySelector('[data-tot]').textContent = a ? num(a + fee) + ' USDT' : '—';
     el.querySelector('[data-a=go]').disabled = !(decimal(el) && a >= min && available('USDT', money(a + fee))); }
@@ -3518,7 +3519,8 @@ function cardWd(c) {
       mount: el => el.querySelector('[data-amt]').addEventListener('input', () => calc(el)),
       on: { all: (a, e, el) => { el.querySelector('[data-amt]').value = c.balance; calc(el); },
             go: async (btn, e, el) => { busy(btn, true); const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')); const r = await WLAPI.withdrawCard(c, a); if (el !== topScreen()) return window.WL_repaint?.(); haptic('ok');
-              page('Карта', status('ok', 'Выведено', num(r.total) + ' USDT вернулись на баланс'), { replace: true, foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: () => cardView(c, { root: rootOf() }) } }); } } });
+              cardView(c, { root: rootOf() });
+              page('Карта', status('ok', 'Выведено', num(r.total) + ' USDT вернулись на баланс'), { foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: back } }); } } });
   function calc(el) { const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')) || 0, fee = a < 1 ? 0 : Math.ceil(a * 2) / 100;
     el.querySelector('[data-fee]').textContent = a ? num(fee) + ' USDT' : '—'; el.querySelector('[data-tot]').textContent = a ? num(a - fee) + ' USDT' : '—';
     el.querySelector('[data-a=go]').disabled = !(decimal(el) && a > 0 && a <= Number(c.balance) && (a >= 1 || a === Number(c.balance))); }
@@ -3540,7 +3542,7 @@ async function history() {
     const items = all.filter(h => f === 'all' || h.kind === f), groups = {};
     items.forEach(h => { const d = new Date(h.at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); (groups[d] = groups[d] || []).push(h); });
     el.querySelector('[data-list]').innerHTML = items.length ? Object.entries(groups).map(([d, hs]) => sec(d) + card(hs.map(h => row(h.kind === 'deposit' ? ico(I.down) : h.kind === 'withdraw' ? ico(I.up) : h.kind === 'card' ? ico(I.card) : ico(I.qr), esc(h.title), esc(h.sub),
-      '<span style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount)) + '</span><small>' + h.asset + '</small>', 'h_' + h.id)).join(''))).join('') : '<div class="ss-empty">Здесь пока пусто</div>';
+      '<span style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount), h.asset==='USDT'?2:4) + '</span><small>' + h.asset + '</small>', 'h_' + h.id)).join(''))).join('') : '<div class="ss-empty">Здесь пока пусто</div>';
   };
   const el = page('История', '<div class="ss-seg">' + Object.entries(KIND).map(([k, v]) => '<button class="ss-chip' + (k === 'all' ? ' on' : '') + '" type="button" data-a="f" data-k="' + k + '">' + v + '</button>').join('') + '</div><div data-list></div>',
     { on: { f: (a, e, el) => { f = a.dataset.k; el.querySelectorAll('[data-a=f]').forEach(x => x.classList.toggle('on', x === a)); draw(el); } } });
@@ -3548,7 +3550,7 @@ async function history() {
   el.addEventListener('click', e => { const a = e.target.closest('[data-a^="h_"]'); if (!a) return; const h = all.find(x => 'h_' + x.id === a.dataset.a); h && histItem(h); });
 }
 function histItem(h) {
-  page(h.title, '<div class="ss-hero"><div class="lbl">' + esc(h.sub) + '</div><div class="amt" style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount)) + ' ' + h.asset + '</div><div class="sub">' + new Date(h.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</div></div>'
+  page(h.title, '<div class="ss-hero"><div class="lbl">' + esc(h.sub) + '</div><div class="amt" style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount), h.asset==='USDT'?2:4) + ' ' + h.asset + '</div><div class="sub">' + new Date(h.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</div></div>'
     + card(Object.entries(h.d || {}).map(([k, v]) => kv(k, esc(v))).join('') + kv('Статус', '<span class="ss-tag ok" style="margin:0">выполнено</span>')));
 }
 
@@ -3697,7 +3699,7 @@ function assets(d,title='Активы'){
 const date=at=>new Date(at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
 function entry(h){
  const i=({deposit:'incoming',card:'cards',qr:'qr',withdraw:'withdraw'})[h.kind];
- return `<button class="entry ${h.kind}" data-do="transaction" data-id="${esc(h.id)}"><span class="type">${icon(i)}</span><span class="space"><b>${esc(h.title)}</b><small>${date(h.at)} · ${hidden ? ({qr:'Оплата по QR',deposit:'Пополнение',withdraw:'Вывод',card:'Карта'})[h.kind] : esc(h.sub.split(' · ').at(-1))}</small></span><span class="value"><b>${mask((h.amount<0?'−':'+')+fmt(Math.abs(h.amount)))}</b><small>${h.asset}</small></span></button>`;
+ return `<button class="entry ${h.kind}" data-do="transaction" data-id="${esc(h.id)}"><span class="type">${icon(i)}</span><span class="space"><b>${esc(h.title)}</b><small>${date(h.at)} · ${hidden ? ({qr:'Оплата по QR',deposit:'Пополнение',withdraw:'Вывод',card:'Карта'})[h.kind] : esc(h.sub.split(' · ').at(-1))}</small></span><span class="value"><b>${mask((h.amount<0?'−':'+')+fmt(Math.abs(h.amount), h.asset==='USDT'?2:4))}</b><small>${h.asset}</small></span></button>`;
 }
 const historyBlock=(d,count=3)=>`<section class="recent"><div class="heading"><h2>Операции</h2><button data-do="history">Все ${icon('next')}</button></div><div class="list">${d.hist.slice(0,count).map(entry).join('')||'<p>Здесь появятся ваши операции</p>'}</div></section>`;
 const screen=(head,content,foot='')=>`<div class="feed">${head}${content}</div>${foot}`;
