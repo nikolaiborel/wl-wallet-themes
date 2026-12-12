@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>White label - темы кошелька</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+#app{min-height:100%}
+#app > div{max-width:560px;margin:0 auto}
+.wl-s{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:wl-f .18s ease-out}
+.wl-x{background:#fff;color:#16130f;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;box-sizing:border-box;font:400 15px/1.35 system-ui,-apple-system,sans-serif;animation:wl-u .22s cubic-bezier(.2,.8,.2,1)}
+.wl-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 4px}
+.wl-h h3{font:600 19px/1.2 system-ui,-apple-system,sans-serif;margin:0}
+.wl-c{width:36px;height:36px;border-radius:18px;border:0;background:#f1efe9;color:#16130f;font-size:16px}
+.wl-p{font-size:13px;color:#6f6a62;margin:0 4px 10px}
+.wl-it{display:flex;gap:12px;align-items:center;width:100%;padding:11px 10px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left}
+.wl-it:hover{background:#f5f3ee} .wl-it.on{background:#f1ede4}
+.wl-it i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #c9c4b8;box-sizing:border-box}
+.wl-it.on i{border:6px solid #16130f}
+.wl-it em{flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.wl-it b{display:block;font-weight:600} .wl-it small{display:block;font-size:12.5px;color:#6f6a62;margin-top:1px}
+.wl-sec{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#6f6a62;margin:14px 6px 8px}
+.wl-sw{display:flex;gap:12px;padding:0 6px}
+.wl-sw button{width:40px;height:40px;border-radius:20px;border:3px solid #fff;box-shadow:0 0 0 1px #bdb8ad;padding:0}
+.wl-sw button.on{box-shadow:0 0 0 2px #16130f}
+.wl-tip{position:fixed;z-index:40;top:74px;right:12px;background:#16130f;color:#fff;font:500 13px/1.3 system-ui,-apple-system,sans-serif;padding:9px 12px;border-radius:12px;max-width:220px;animation:wl-f .3s ease-out}
+.wl-tip:before{content:"";position:absolute;top:-6px;right:24px;border:6px solid transparent;border-top:0;border-bottom-color:#16130f}
+@keyframes wl-f{from{opacity:0}} @keyframes wl-u{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.wl-s,.wl-x,.wl-tip{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-noch"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #0B0B0F; color: #F4F4F6; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 36px; height: 36px; border-radius: 10px; background: #1C1C24; color: #8C8C99; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div style="font-size: 17px; font-weight: 600">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #17171D; color: #F4F4F6; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 0 24px">
+    <div style="font-size: 14px; color: #9A9AA6">Общий баланс</div>
+    <div style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px">$1 246.83</div>
+    <div style="font-size: 15px; color: #9A9AA6">≈ 100 993 ₽</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <button style="height: 76px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500">
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      Пополнить
+    </button>
+    <button style="height: 76px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500">
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>
+      Вывести
+    </button>
+    <button style="height: 76px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500">
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></span>
+      Обменять
+    </button>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 12px">
+    <div style="font-size: 20px; font-weight: 600">Криптовалюты</div>
+    <div style="font-size: 13px; color: #9A9AA6">Всего: $1 246.83</div>
+  </div>
+  <div style="background: #17171D; border-radius: 20px; padding: 4px 16px">
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; height: 64px">
+        <div aria-hidden="true" style="width: 40px; height: 40px; border-radius: 20px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">{{c.glyph}}</div>
+        <div style="flex-grow: 1">
+          <div style="font-size: 16px; font-weight: 600">{{c.sym}}</div>
+          <div style="font-size: 13px; color: #9A9AA6">{{c.price}}</div>
+        </div>
+        <div style="text-align: right">
+          <div style="font-size: 16px; font-weight: 600">{{c.amount}}</div>
+          <div style="font-size: 13px; color: #9A9AA6">{{c.usd}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 16px">
+    <div style="font-size: 26px; font-weight: 700">Оплата по QR</div>
+    <div style="font-size: 15px; color: #9A9AA6; margin-top: 6px">Покупки по QR-коду СБП с баланса USDT</div>
+  </div>
+  <div style="height: 196px; border-radius: 24px; background: #17171D; display: flex; align-items: center; justify-content: center">
+    <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <path d="M4 34V12a8 8 0 0 1 8-8h22M116 4h22a8 8 0 0 1 8 8v22M146 116v22a8 8 0 0 1-8 8h-22M34 146H12a8 8 0 0 1-8-8v-22" stroke="{{accent}}" stroke-width="5" stroke-linecap="round"></path>
+      <g stroke="#F4F4F6" stroke-width="5" stroke-linejoin="round"><rect x="36" y="36" width="28" height="28" rx="4"></rect><rect x="86" y="36" width="28" height="28" rx="4"></rect><rect x="36" y="86" width="28" height="28" rx="4"></rect></g>
+      <path d="M86 86h10v10M114 86v28H86M100 100v14" stroke="#F4F4F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <div style="background: #17171D; border-radius: 20px; padding: 6px 16px; margin-top: 14px">
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 9px; background: #262631; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">1</div>
+      <div><div style="font-size: 15px; font-weight: 600">Отсканируйте код</div><div style="font-size: 13px; color: #9A9AA6; margin-top: 2px">Камерой или из фото с QR</div></div>
+    </div>
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 9px; background: #262631; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">2</div>
+      <div><div style="font-size: 15px; font-weight: 600">Проверьте сумму</div><div style="font-size: 13px; color: #9A9AA6; margin-top: 2px">USDT спишется по курсу на экране</div></div>
+    </div>
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 9px; background: #262631; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</div>
+      <div><div style="font-size: 15px; font-weight: 600">Готово</div><div style="font-size: 13px; color: #9A9AA6; margin-top: 2px">Статус придёт сюда и в бот</div></div>
+    </div>
+  </div>
+  <button style="width: 100%; height: 54px; margin-top: 16px; border: 0; border-radius: 16px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 600">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 16px">
+    <div style="font-size: 26px; font-weight: 700">Сервисы</div>
+    <div style="font-size: 15px; color: #9A9AA6; margin-top: 6px">Чеки, переводы, Telegram</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <button style="height: 112px; border: 0; border-radius: 20px; background: {{accent}}; color: #FFFFFF; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M14 7v10" stroke-dasharray="2 2"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">Чеки</span><span style="display: block; font-size: 13px; opacity: 0.85">деньги ссылкой</span></span>
+    </button>
+    <button style="height: 112px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">Оплата по QR</span><span style="display: block; font-size: 13px; color: #9A9AA6">СБП с баланса USDT</span></span>
+    </button>
+    <button style="height: 112px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">Перевод</span><span style="display: block; font-size: 13px; color: #9A9AA6">по @нику</span></span>
+    </button>
+    <button style="height: 112px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">Stars</span><span style="display: block; font-size: 13px; color: #9A9AA6">себе или другу</span></span>
+    </button>
+    <button style="height: 112px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5z"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">Premium</span><span style="display: block; font-size: 13px; color: #9A9AA6">на 3, 6 или 12 мес.</span></span>
+    </button>
+    <button style="height: 112px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M12 8v5M12 16v.5"></path></svg>
+      <span><span style="display: block; font-size: 16px; font-weight: 600">AML-проверка</span><span style="display: block; font-size: 13px; color: #9A9AA6">адрес до сделки</span></span>
+    </button>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="padding: 10px 20px 22px">
+  <div style="height: 68px; border-radius: 34px; background: #17171D; display: flex; align-items: center; justify-content: space-around">
+    <button onClick="{{ goWallet }}" style="width: 96px; height: 56px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg>
+      Кошелёк
+    </button>
+    <button onClick="{{ goQr }}" aria-label="Оплата по QR" style="width: 60px; height: 60px; border-radius: 30px; border: {{qrRing}}; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    </button>
+    <button onClick="{{ goServices }}" style="width: 96px; height: 56px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+      Сервисы
+    </button>
+  </div>
+</div>
+
+</div></template>
+<template id="tpl-den"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #F4F4F1; color: #111114; font-family: 'Golos Text', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 36px; height: 36px; border-radius: 8px; background: #E6E6E0; color: #55555C; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div style="font-size: 17px; font-weight: 600">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2E2DC; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 20px; margin-top: 12px">
+    <div style="font-size: 13px; color: #6B6B73; text-transform: uppercase; letter-spacing: 0.8px">Общий баланс</div>
+    <div style="font-size: 42px; font-weight: 600; letter-spacing: -1px; margin-top: 6px">$1 246.83</div>
+    <div style="font-size: 15px; color: #6B6B73; margin-top: 2px">≈ 100 993 ₽</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px">
+      <button style="height: 48px; border: 0; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 500">Пополнить</button>
+      <button style="height: 48px; border: 1px solid #D6D6CF; border-radius: 12px; background: #FFFFFF; color: #111114; font-size: 14px; font-weight: 500">Вывести</button>
+      <button style="height: 48px; border: 1px solid #D6D6CF; border-radius: 12px; background: #FFFFFF; color: #111114; font-size: 14px; font-weight: 500">Обменять</button>
+    </div>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 10px">
+    <div style="font-size: 20px; font-weight: 600">Активы</div>
+    <div style="font-size: 13px; color: #6B6B73">Всего: $1 246.83</div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 0 16px">
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; height: 66px; border-bottom: {{c.line}}">
+        <div aria-hidden="true" style="width: 38px; height: 38px; border-radius: 19px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px">{{c.glyph}}</div>
+        <div style="flex-grow: 1">
+          <div style="font-size: 16px; font-weight: 600">{{c.sym}}</div>
+          <div style="font-size: 13px; color: #6B6B73">{{c.price}}</div>
+        </div>
+        <div style="text-align: right">
+          <div style="font-size: 16px; font-weight: 600">{{c.amount}}</div>
+          <div style="font-size: 13px; color: #6B6B73">{{c.usd}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 16px">
+    <div style="font-size: 26px; font-weight: 600">Оплата по QR</div>
+    <div style="font-size: 15px; color: #6B6B73; margin-top: 6px">Покупки по QR-коду СБП с баланса USDT</div>
+  </div>
+  <div style="height: 196px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E2DC; display: flex; align-items: center; justify-content: center">
+    <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <path d="M4 34V12a8 8 0 0 1 8-8h22M116 4h22a8 8 0 0 1 8 8v22M146 116v22a8 8 0 0 1-8 8h-22M34 146H12a8 8 0 0 1-8-8v-22" stroke="{{accent}}" stroke-width="4" stroke-linecap="round"></path>
+      <g stroke="#111114" stroke-width="4" stroke-linejoin="round"><rect x="36" y="36" width="28" height="28" rx="3"></rect><rect x="86" y="36" width="28" height="28" rx="3"></rect><rect x="36" y="86" width="28" height="28" rx="3"></rect></g>
+      <path d="M86 86h10v10M114 86v28H86M100 100v14" stroke="#111114" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 6px 16px; margin-top: 14px">
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start; border-bottom: 1px solid #EDEDE8">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; border: 1px solid #D6D6CF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box">1</div>
+      <div><div style="font-size: 15px; font-weight: 600">Отсканируйте код</div><div style="font-size: 13px; color: #6B6B73; margin-top: 2px">Камерой или из фото с QR</div></div>
+    </div>
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start; border-bottom: 1px solid #EDEDE8">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; border: 1px solid #D6D6CF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box">2</div>
+      <div><div style="font-size: 15px; font-weight: 600">Проверьте сумму</div><div style="font-size: 13px; color: #6B6B73; margin-top: 2px">USDT спишется по курсу на экране</div></div>
+    </div>
+    <div style="display: flex; gap: 14px; padding: 12px 0; align-items: flex-start">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; border: 1px solid #D6D6CF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box">3</div>
+      <div><div style="font-size: 15px; font-weight: 600">Готово</div><div style="font-size: 13px; color: #6B6B73; margin-top: 2px">Статус придёт сюда и в бот</div></div>
+    </div>
+  </div>
+  <button style="width: 100%; height: 54px; margin-top: 16px; border: 0; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 500">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 16px">
+    <div style="font-size: 26px; font-weight: 600">Сервисы</div>
+    <div style="font-size: 15px; color: #6B6B73; margin-top: 6px">Чеки, переводы, Telegram</div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 0 16px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <button style="width: 100%; height: 68px; border: 0; border-bottom: {{s.line}}; background: transparent; color: #111114; padding: 0; display: flex; align-items: center; gap: 14px; text-align: left">
+        <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #F1F1EC; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{s.mark}}</span>
+        <span style="flex-grow: 1"><span style="display: block; font-size: 16px; font-weight: 600">{{s.title}}</span><span style="display: block; font-size: 13px; color: #6B6B73">{{s.sub}}</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="background: #FFFFFF; border-top: 1px solid #E2E2DC; padding: 8px 12px 24px; display: flex; justify-content: space-around">
+  <button onClick="{{ goWallet }}" style="width: 100px; height: 56px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg>
+    Кошелёк
+  </button>
+  <button onClick="{{ goQr }}" style="width: 100px; height: 56px; border: 0; background: transparent; color: {{qrColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    Оплата QR
+  </button>
+  <button onClick="{{ goServices }}" style="width: 100px; height: 56px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+    Сервисы
+  </button>
+</div>
+
+</div></template>
+<template id="tpl-terminal"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #0A0F0D; color: #D8F3E4; font-family: 'JetBrains Mono', ui-monospace, monospace; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid #1E2A24">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 32px; height: 32px; border-radius: 4px; border: 1px solid #2A3A32; color: #7E9A8B; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div style="font-size: 15px; font-weight: 700">ваш_wallet<span style="color: {{accent}}">_</span></div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; font-size: 11px; color: #7E9A8B">
+    <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}"></span>
+    online
+    <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 4px; border: 1px solid #2A3A32; background: #0F1713; color: #D8F3E4; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+    </button>
+  </div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="padding: 22px 0 18px">
+    <div style="font-size: 12px; color: #7E9A8B">&gt; общий_баланс</div>
+    <div style="font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-top: 8px">$1 246.83</div>
+    <div style="font-size: 13px; color: #7E9A8B; margin-top: 4px">≈ 100 993 RUB</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 46px; border: 0; border-radius: 4px; background: {{accent}}; color: #06140C; font-size: 13px; font-weight: 700">+ ВВОД</button>
+    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">↑ ВЫВОД</button>
+    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">⇄ ОБМЕН</button>
+  </div>
+  <div style="margin-top: 26px; border: 1px solid #1E2A24; border-radius: 6px; overflow: hidden">
+    <div style="display: grid; grid-template-columns: 1.1fr 1.2fr 0.9fr 1.2fr; padding: 10px 12px; font-size: 11px; color: #7E9A8B; background: #0F1713; border-bottom: 1px solid #1E2A24">
+      <span>ТИКЕР</span><span>ЦЕНА</span><span style="text-align: right">КОЛ</span><span style="text-align: right">USD</span>
+    </div>
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: grid; grid-template-columns: 1.1fr 1.2fr 0.9fr 1.2fr; align-items: center; height: 52px; padding: 0 12px; font-size: 13px; border-bottom: {{c.line}}">
+        <span style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{c.bg}}"></span>{{c.sym}}</span>
+        <span style="color: #A9C4B6">{{c.price}}</span>
+        <span style="text-align: right">{{c.amount}}</span>
+        <span style="text-align: right; color: {{c.usdColor}}">{{c.usd}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size: 11px; color: #7E9A8B; margin-top: 10px">котировка обмена держится 30 с</div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 22px 0 16px">
+    <div style="font-size: 12px; color: #7E9A8B">&gt; оплата_qr</div>
+    <div style="font-size: 24px; font-weight: 700; margin-top: 8px">Оплата по QR</div>
+    <div style="font-size: 13px; color: #A9C4B6; margin-top: 6px">QR-код СБП, списание с USDT</div>
+  </div>
+  <div style="height: 196px; border-radius: 6px; border: 1px dashed {{accent}}; background: #0F1713; display: flex; align-items: center; justify-content: center">
+    <svg width="130" height="130" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <g stroke="#D8F3E4" stroke-width="5"><rect x="20" y="20" width="40" height="40"></rect><rect x="90" y="20" width="40" height="40"></rect><rect x="20" y="90" width="40" height="40"></rect></g>
+      <path d="M90 90h14v14M130 90v40H90M110 110v20" stroke="#D8F3E4" stroke-width="5"></path>
+      <path d="M0 75h150" stroke="{{accent}}" stroke-width="2"></path>
+    </svg>
+  </div>
+  <div style="margin-top: 16px; font-size: 13px; line-height: 1.6">
+    <div style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #1E2A24"><span style="color: {{accent}}">01</span><span>Наведите камеру на QR или выберите фото</span></div>
+    <div style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #1E2A24"><span style="color: {{accent}}">02</span><span>Проверьте сумму, USDT спишется по курсу на экране</span></div>
+    <div style="display: flex; gap: 12px; padding: 8px 0"><span style="color: {{accent}}">03</span><span>Статус придёт на экран и в бот</span></div>
+  </div>
+  <button style="width: 100%; height: 52px; margin-top: 16px; border: 0; border-radius: 4px; background: {{accent}}; color: #06140C; font-size: 14px; font-weight: 700">СКАНИРОВАТЬ QR</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 22px 0 16px">
+    <div style="font-size: 12px; color: #7E9A8B">&gt; сервисы</div>
+    <div style="font-size: 24px; font-weight: 700; margin-top: 8px">Сервисы</div>
+  </div>
+  <div style="border: 1px solid #1E2A24; border-radius: 6px; overflow: hidden">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <button style="width: 100%; height: 64px; border: 0; border-bottom: {{s.line}}; background: #0A0F0D; color: #D8F3E4; padding: 0 14px; display: flex; align-items: center; gap: 14px; text-align: left">
+        <span style="font-size: 12px; color: {{accent}}">{{s.num}}</span>
+        <span style="flex-grow: 1"><span style="display: block; font-size: 14px; font-weight: 700">{{s.title}}</span><span style="display: block; font-size: 12px; color: #7E9A8B; margin-top: 2px">{{s.sub}}</span></span>
+        <span aria-hidden="true" style="font-size: 14px; color: #7E9A8B">→</span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="border-top: 1px solid #1E2A24; padding: 10px 16px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+  <button onClick="{{ goWallet }}" style="height: 48px; border: {{walletBorder}}; border-radius: 4px; background: transparent; color: {{walletColor}}; font-size: 12px; font-weight: 700">[ кошелёк ]</button>
+  <button onClick="{{ goQr }}" style="height: 48px; border: {{qrBorder}}; border-radius: 4px; background: transparent; color: {{qrColor}}; font-size: 12px; font-weight: 700">[ qr ]</button>
+  <button onClick="{{ goServices }}" style="height: 48px; border: {{servicesBorder}}; border-radius: 4px; background: transparent; color: {{servicesColor}}; font-size: 12px; font-weight: 700">[ сервисы ]</button>
+</div>
+
+</div></template>
+<template id="tpl-tropiki"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #F3ECE0; color: #1F2A2A; font-family: Onest, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 38px; height: 38px; border-radius: 19px; background: #E7DCCB; color: #5E6B68; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div style="font-size: 18px; font-weight: 700">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFF9F0; color: #1F2A2A; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="position: relative; overflow: hidden; margin-top: 10px; border-radius: 28px; background: {{accent}}; color: #FFFFFF; padding: 24px; height: 176px; box-sizing: border-box">
+    <div aria-hidden="true" style="position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 75px; background: #E8643C"></div>
+    <div aria-hidden="true" style="position: absolute; right: -10px; bottom: -70px; width: 220px; height: 120px; border-radius: 110px 110px 0 0; border: 2px solid rgba(255,255,255,0.35); border-bottom: 0"></div>
+    <div style="position: relative; font-size: 14px; font-weight: 500">Общий баланс</div>
+    <div style="position: relative; font-size: 44px; font-weight: 800; letter-spacing: -1.5px; margin-top: 8px">$1 246.83</div>
+    <div style="position: relative; font-size: 15px; margin-top: 4px">≈ 100 993 ₽</div>
+  </div>
+  <div style="display: flex; justify-content: space-around; padding: 18px 0 6px">
+    <button style="border: 0; background: transparent; color: #1F2A2A; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">
+      <span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      Пополнить
+    </button>
+    <button style="border: 0; background: transparent; color: #1F2A2A; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">
+      <span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>
+      Вывести
+    </button>
+    <button style="border: 0; background: transparent; color: #1F2A2A; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">
+      <span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></span>
+      Обменять
+    </button>
+  </div>
+  <div style="font-size: 20px; font-weight: 700; margin: 18px 0 12px">Мои монеты</div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="background: #FFF9F0; border-radius: 24px; padding: 16px; height: 112px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">{{c.glyph}}</div>
+          <div style="font-size: 15px; font-weight: 700">{{c.sym}}</div>
+        </div>
+        <div>
+          <div style="font-size: 18px; font-weight: 700">{{c.usd}}</div>
+          <div style="font-size: 12px; color: #5E6B68">{{c.amount}} · {{c.price}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 14px">
+    <div style="font-size: 28px; font-weight: 800; line-height: 1.15">Платите по QR<br>в поездке</div>
+    <div style="font-size: 15px; color: #5E6B68; margin-top: 8px">С баланса USDT, по курсу на экране, за секунды</div>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    <span style="padding: 8px 14px; border-radius: 20px; background: #FFF9F0; font-size: 14px; font-weight: 600">Россия · СБП</span>
+    <span style="padding: 8px 14px; border-radius: 20px; background: #FFF9F0; font-size: 14px; font-weight: 600">Вьетнам</span>
+    <span style="padding: 8px 14px; border-radius: 20px; background: #FFF9F0; font-size: 14px; font-weight: 600">Китай</span>
+  </div>
+  <div style="position: relative; overflow: hidden; height: 210px; margin-top: 16px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center">
+    <div aria-hidden="true" style="position: absolute; left: -40px; bottom: -40px; width: 120px; height: 120px; border-radius: 60px; background: #F6D7C3"></div>
+    <svg width="140" height="140" viewBox="0 0 150 150" fill="none" aria-hidden="true" style="position: relative">
+      <path d="M4 34V16a12 12 0 0 1 12-12h18M116 4h18a12 12 0 0 1 12 12v18M146 116v18a12 12 0 0 1-12 12h-18M34 146H16a12 12 0 0 1-12-12v-18" stroke="{{accent}}" stroke-width="6" stroke-linecap="round"></path>
+      <g stroke="#1F2A2A" stroke-width="5" stroke-linejoin="round"><rect x="36" y="36" width="28" height="28" rx="7"></rect><rect x="86" y="36" width="28" height="28" rx="7"></rect><rect x="36" y="86" width="28" height="28" rx="7"></rect></g>
+      <path d="M86 86h10v10M114 86v28H86M100 100v14" stroke="#1F2A2A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <div style="font-size: 14px; color: #5E6B68; margin-top: 14px; line-height: 1.5">Отсканируйте код, проверьте сумму и нажмите «Оплатить». Статус придёт на экран и в бот</div>
+  <button style="width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 28px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 700">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 12px 0 16px">
+    <div style="font-size: 28px; font-weight: 800">Сервисы</div>
+    <div style="font-size: 15px; color: #5E6B68; margin-top: 6px">Всё, что нужно в дороге и дома</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <button style="height: 118px; border: 0; border-radius: 24px; background: {{s.bg}}; color: #1F2A2A; padding: 16px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+        <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 18px; background: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{s.mark}}</span>
+        <span><span style="display: block; font-size: 16px; font-weight: 700">{{s.title}}</span><span style="display: block; font-size: 13px; color: #4A5653">{{s.sub}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="padding: 10px 20px 22px">
+  <div style="height: 64px; border-radius: 32px; background: #FFF9F0; padding: 6px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <button onClick="{{ goWallet }}" style="border: 0; border-radius: 26px; background: {{walletBg}}; color: {{walletColor}}; font-size: 14px; font-weight: 700">Кошелёк</button>
+    <button onClick="{{ goQr }}" style="border: 0; border-radius: 26px; background: {{qrBg}}; color: {{qrColor}}; font-size: 14px; font-weight: 700">QR</button>
+    <button onClick="{{ goServices }}" style="border: 0; border-radius: 26px; background: {{servicesBg}}; color: {{servicesColor}}; font-size: 14px; font-weight: 700">Сервисы</button>
+  </div>
+</div>
+
+</div></template>
+<template id="tpl-privat"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #0E0D0B; color: #EFE9DC; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div data-picture-slot="contain" style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #3A3326; color: #9C9484; font-size: 9px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">лого</div>
+    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; letter-spacing: 0.3px">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3A3326; background: transparent; color: {{accent}}; display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 24px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="text-align: center; padding: 30px 0 26px">
+    <div style="font-size: 12px; color: #9C9484; text-transform: uppercase; letter-spacing: 2.4px">Общий баланс</div>
+    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 50px; font-weight: 400; margin-top: 12px; color: {{accent}}">$1 246.83</div>
+    <div style="font-size: 14px; color: #9C9484; margin-top: 6px">≈ 100 993 ₽</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #2B261C; border-bottom: 1px solid #2B261C">
+    <button style="height: 64px; border: 0; background: transparent; color: #EFE9DC; font-size: 13px; font-weight: 600; letter-spacing: 0.6px">Пополнить</button>
+    <button style="height: 64px; border: 0; border-left: 1px solid #2B261C; border-right: 1px solid #2B261C; background: transparent; color: #EFE9DC; font-size: 13px; font-weight: 600; letter-spacing: 0.6px">Вывести</button>
+    <button style="height: 64px; border: 0; background: transparent; color: #EFE9DC; font-size: 13px; font-weight: 600; letter-spacing: 0.6px">Обменять</button>
+  </div>
+  <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin: 30px 0 8px">Активы</div>
+  <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+    <div style="display: flex; align-items: center; gap: 14px; height: 64px; border-bottom: 1px solid #221E16">
+      <div aria-hidden="true" style="width: 38px; height: 38px; border-radius: 19px; border: 1px solid {{accent}}; color: {{accent}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; box-sizing: border-box">{{c.glyph}}</div>
+      <div style="flex-grow: 1">
+        <div style="font-size: 15px; font-weight: 600">{{c.sym}}</div>
+        <div style="font-size: 13px; color: #9C9484">{{c.price}}</div>
+      </div>
+      <div style="text-align: right">
+        <div style="font-size: 15px; font-weight: 600">{{c.amount}}</div>
+        <div style="font-size: 13px; color: #9C9484">{{c.usd}}</div>
+      </div>
+    </div>
+  </sc-for>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="text-align: center; padding: 26px 0 22px">
+    <div style="font-size: 12px; color: #9C9484; text-transform: uppercase; letter-spacing: 2.4px">Оплата</div>
+    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 32px; margin-top: 10px">По QR-коду</div>
+    <div style="font-size: 14px; color: #9C9484; margin-top: 8px">Покупки по QR СБП с баланса USDT</div>
+  </div>
+  <div style="height: 210px; border: 1px solid #2B261C; border-radius: 14px; display: flex; align-items: center; justify-content: center">
+    <svg width="130" height="130" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <path d="M2 30V2h28M120 2h28v28M148 120v28h-28M30 148H2v-28" stroke="{{accent}}" stroke-width="2"></path>
+      <g stroke="#EFE9DC" stroke-width="3"><rect x="34" y="34" width="30" height="30"></rect><rect x="86" y="34" width="30" height="30"></rect><rect x="34" y="86" width="30" height="30"></rect></g>
+      <path d="M86 86h12v12M116 86v30H86M101 101v15" stroke="#EFE9DC" stroke-width="3"></path>
+    </svg>
+  </div>
+  <div style="margin-top: 18px">
+    <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #221E16"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: {{accent}}; width: 18px">I</span><span style="font-size: 14px; line-height: 1.5">Отсканируйте код или выберите фото</span></div>
+    <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #221E16"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: {{accent}}; width: 18px">II</span><span style="font-size: 14px; line-height: 1.5">Проверьте сумму и подтвердите</span></div>
+    <div style="display: flex; gap: 16px; padding: 12px 0"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: {{accent}}; width: 18px">III</span><span style="font-size: 14px; line-height: 1.5">Статус придёт на экран и в бот</span></div>
+  </div>
+  <button style="width: 100%; height: 54px; margin-top: 16px; border: 0; border-radius: 27px; background: {{accent}}; color: #17150F; font-size: 15px; font-weight: 700; letter-spacing: 0.6px">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="text-align: center; padding: 26px 0 22px">
+    <div style="font-size: 12px; color: #9C9484; text-transform: uppercase; letter-spacing: 2.4px">Сервисы</div>
+    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 32px; margin-top: 10px">Всё в одном месте</div>
+  </div>
+  <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+    <button style="width: 100%; height: 72px; border: 0; border-bottom: 1px solid #221E16; background: transparent; color: #EFE9DC; padding: 0; display: flex; align-items: center; gap: 16px; text-align: left">
+      <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: {{accent}}; width: 28px">{{s.num}}</span>
+      <span style="flex-grow: 1"><span style="display: block; font-size: 16px; font-weight: 600">{{s.title}}</span><span style="display: block; font-size: 13px; color: #9C9484; margin-top: 2px">{{s.sub}}</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9C9484" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </sc-for>
+</sc-if>
+
+</div>
+
+<div style="border-top: 1px solid #2B261C; padding: 6px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <button onClick="{{ goWallet }}" style="height: 56px; border: 0; background: transparent; color: {{walletColor}}; font-size: 13px; font-weight: 600; letter-spacing: 0.6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">Кошелёк<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 2px; background: {{walletDot}}"></span></button>
+  <button onClick="{{ goQr }}" style="height: 56px; border: 0; background: transparent; color: {{qrColor}}; font-size: 13px; font-weight: 600; letter-spacing: 0.6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">Оплата QR<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 2px; background: {{qrDot}}"></span></button>
+  <button onClick="{{ goServices }}" style="height: 56px; border: 0; background: transparent; color: {{servicesColor}}; font-size: 13px; font-weight: 600; letter-spacing: 0.6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">Сервисы<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 2px; background: {{servicesDot}}"></span></button>
+</div>
+
+</div></template>
+<template id="tpl-plakat"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: {{accent}}; color: #111111; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 38px; height: 38px; border-radius: 10px; border: 2px solid #111111; background: #FFFFFF; color: #3D3D3D; font-size: 9px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">лого</div>
+    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="margin-top: 12px; background: #FFFFFF; border: 2px solid #111111; border-radius: 18px; box-shadow: 5px 5px 0 #111111; padding: 20px">
+    <div style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px">Общий баланс</div>
+    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 38px; font-weight: 800; letter-spacing: -1px; margin-top: 8px">$1 246.83</div>
+    <div style="display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 700">≈ 100 993 ₽</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px">
+    <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 800">Пополнить</button>
+    <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 800; box-shadow: 3px 3px 0 #111111">Вывести</button>
+    <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 800; box-shadow: 3px 3px 0 #111111">Обменять</button>
+  </div>
+  <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; margin: 26px 0 12px">Монеты</div>
+  <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 18px; overflow: hidden">
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 14px; border-bottom: {{c.line}}">
+        <div aria-hidden="true" style="width: 38px; height: 38px; border-radius: 19px; border: 2px solid #111111; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; box-sizing: border-box">{{c.glyph}}</div>
+        <div style="flex-grow: 1">
+          <div style="font-size: 16px; font-weight: 800">{{c.sym}}</div>
+          <div style="font-size: 13px; font-weight: 600; color: #3D3D3D">{{c.price}}</div>
+        </div>
+        <div style="text-align: right">
+          <div style="font-size: 16px; font-weight: 800">{{c.amount}}</div>
+          <div style="font-size: 13px; font-weight: 600; color: #3D3D3D">{{c.usd}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 14px 0 16px">
+    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1.1">Плати<br>по QR</div>
+    <div style="font-size: 15px; font-weight: 600; margin-top: 10px">QR-код СБП, списание с USDT</div>
+  </div>
+  <div style="height: 200px; background: #FFFFFF; border: 2px solid #111111; border-radius: 18px; box-shadow: 5px 5px 0 #111111; display: flex; align-items: center; justify-content: center">
+    <svg width="140" height="140" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <g stroke="#111111" stroke-width="8" stroke-linejoin="round"><rect x="16" y="16" width="44" height="44" rx="6"></rect><rect x="90" y="16" width="44" height="44" rx="6"></rect><rect x="16" y="90" width="44" height="44" rx="6"></rect></g>
+      <path d="M90 90h16v16M134 90v44H90M112 112v22" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px">
+    <div style="display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: Unbounded, system-ui, sans-serif; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 15px; font-weight: 700">Наведи камеру на QR</span></div>
+    <div style="display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: Unbounded, system-ui, sans-serif; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 15px; font-weight: 700">Проверь сумму и жми «Оплатить»</span></div>
+    <div style="display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: Unbounded, system-ui, sans-serif; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 15px; font-weight: 700">Статус придёт на экран и в бот</span></div>
+  </div>
+  <button style="width: 100%; height: 56px; margin-top: 20px; border: 2px solid #111111; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: Unbounded, system-ui, sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase">Сканировать</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 14px 0 16px">
+    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 30px; font-weight: 800; text-transform: uppercase">Сервисы</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <button style="height: 116px; border: 2px solid #111111; border-radius: 18px; background: {{s.bg}}; color: {{s.fg}}; box-shadow: 4px 4px 0 #111111; padding: 14px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-family: Unbounded, system-ui, sans-serif; font-size: 22px; font-weight: 800">{{s.mark}}</span>
+        <span><span style="display: block; font-size: 16px; font-weight: 800">{{s.title}}</span><span style="display: block; font-size: 13px; font-weight: 600">{{s.sub}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="padding: 10px 20px 22px">
+  <div style="height: 64px; border-radius: 18px; background: #111111; padding: 6px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <button onClick="{{ goWallet }}" style="border: 0; border-radius: 13px; background: {{walletBg}}; color: {{walletColor}}; font-size: 14px; font-weight: 800">Кошелёк</button>
+    <button onClick="{{ goQr }}" style="border: 0; border-radius: 13px; background: {{qrBg}}; color: {{qrColor}}; font-size: 14px; font-weight: 800">QR</button>
+    <button onClick="{{ goServices }}" style="border: 0; border-radius: 13px; background: {{servicesBg}}; color: {{servicesColor}}; font-size: 14px; font-weight: 800">Сервисы</button>
+  </div>
+</div>
+
+</div></template>
+<template id="tpl-tush"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 36px; height: 36px; border: 1.5px solid #111111; color: #444444; font-size: 9px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">лого</div>
+    <div style="font-size: 17px; font-weight: 700; letter-spacing: 0.2px">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="padding: 10px 0 14px">
+    <div style="font-size: 30px; font-weight: 700; line-height: 1.1">Кошелёк</div>
+    <div style="font-size: 12px; color: #444444; margin-top: 4px">всё для расчётов криптой</div>
+  </div>
+  <div style="border: 2px solid #111111; border-radius: 18px; overflow: hidden">
+    <div style="height: 124px; border-bottom: 1.5px solid #111111; display: flex; align-items: flex-end; justify-content: center">
+      <svg width="300" height="118" viewBox="0 0 300 118" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="226" cy="50" r="40" fill="{{accent}}" stroke="none"></circle>
+        <rect x="70" y="14" width="92" height="36" rx="6" fill="#FFFFFF" transform="rotate(-9 116 32)"></rect>
+        <path d="M84 30h30M84 38h18" transform="rotate(-9 116 32)"></path>
+        <rect x="46" y="42" width="128" height="72" rx="10" fill="#FFFFFF"></rect>
+        <path d="M46 60h128"></path>
+        <rect x="132" y="68" width="42" height="24" rx="6" fill="#FFFFFF"></rect>
+        <circle cx="145" cy="80" r="3"></circle>
+        <path d="M58 100h40"></path>
+        <ellipse cx="226" cy="104" rx="28" ry="8" fill="#FFFFFF"></ellipse>
+        <path d="M198 104v-10M254 104v-10"></path>
+        <ellipse cx="226" cy="94" rx="28" ry="8" fill="#FFFFFF"></ellipse>
+        <path d="M198 94v-10M254 94v-10"></path>
+        <ellipse cx="226" cy="84" rx="28" ry="8" fill="#FFFFFF"></ellipse>
+        <path d="M220 81h12M226 81v7"></path>
+        <path d="M16 116h268"></path>
+        <path d="M268 20l6-6M276 30h8M262 12v-8"></path>
+      </svg>
+    </div>
+    <div style="padding: 14px 16px 16px">
+      <div style="font-size: 12px; color: #444444">Общий баланс</div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; letter-spacing: -1px; margin-top: 2px">$1 246.83</div>
+      <div style="display: inline-block; margin-top: 6px; padding: 2px 8px; background: {{accent}}; font-size: 14px; font-weight: 500">≈ 100 993 ₽</div>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+    <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 700">Пополнить</button>
+    <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700">Вывести</button>
+    <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700">Обменять</button>
+  </div>
+  <div style="margin-top: 14px">
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; height: 54px; border-bottom: 1.5px solid #111111">
+        <div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; box-sizing: border-box">{{c.glyph}}</div>
+        <div style="flex-grow: 1"><div style="font-size: 15px; font-weight: 700">{{c.sym}}</div><div style="font-size: 12px; color: #444444">{{c.price}}</div></div>
+        <div style="text-align: right"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600">{{c.amount}}</div><div style="font-size: 12px; color: #444444">{{c.usd}}</div></div>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 10px 0 14px">
+    <div style="font-size: 30px; font-weight: 700; line-height: 1.1">Оплата по QR</div>
+    <div style="font-size: 12px; color: #444444; margin-top: 4px">QR-код СБП, с баланса USDT</div>
+  </div>
+  <div style="height: 230px; display: flex; align-items: center; justify-content: center">
+    <svg width="300" height="224" viewBox="0 0 300 224" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="150" cy="104" r="88" fill="{{accent}}" stroke="none"></circle>
+      <path d="M40 210h220"></path>
+      <path d="M196 70h52v118l-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-4-3z" fill="#FFFFFF"></path>
+      <path d="M206 86h32M206 98h22M206 124h32M206 136h18"></path>
+      <rect x="96" y="40" width="88" height="160" rx="14" fill="#FFFFFF" transform="rotate(-6 140 120)"></rect>
+      <g transform="rotate(-6 140 120)">
+        <rect x="114" y="78" width="22" height="22"></rect><rect x="144" y="78" width="22" height="22"></rect><rect x="114" y="108" width="22" height="22"></rect>
+        <path d="M144 108h8v8M166 108v22h-22M155 119v11"></path>
+        <path d="M126 52h28"></path>
+        <rect x="112" y="152" width="56" height="20" rx="4" fill="#111111"></rect>
+      </g>
+      <path d="M58 92c-14 4-22 16-20 30M48 72c-26 8-38 32-32 58"></path>
+    </svg>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px">
+    <div style="background: #111111; color: #FFFFFF; padding: 11px 14px; font-size: 14px; font-weight: 700; display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace">1</span>Отсканируйте код или фото</div>
+    <div style="background: #111111; color: #FFFFFF; padding: 11px 14px; font-size: 14px; font-weight: 700; display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace">2</span>Проверьте сумму, USDT по курсу</div>
+    <div style="background: #111111; color: #FFFFFF; padding: 11px 14px; font-size: 14px; font-weight: 700; display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace">3</span>Статус придёт сюда и в бот</div>
+  </div>
+  <button style="width: 100%; height: 54px; margin-top: 14px; border: 2px solid #111111; border-radius: 0; background: {{accent}}; color: #111111; font-size: 16px; font-weight: 700">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding: 10px 0 14px">
+    <div style="font-size: 30px; font-weight: 700; line-height: 1.1">Сервисы</div>
+    <div style="font-size: 12px; color: #444444; margin-top: 4px">чеки, переводы, Telegram</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <button style="height: 128px; border: 1.5px solid #111111; border-radius: 16px; background: #FFFFFF; color: #111111; padding: 14px; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 22px; background: {{accent}}; border: 1.5px solid #111111; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{s.mark}}</span>
+        <span><span style="display: block; font-size: 16px; font-weight: 700">{{s.title}}</span><span style="display: block; font-size: 12px; color: #444444; margin-top: 2px">{{s.sub}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="border-top: 1.5px solid #111111; padding: 8px 12px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <button onClick="{{ goWallet }}" style="height: 56px; border: 0; background: transparent; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg>
+    <span style="padding: 0 6px; background: {{walletMark}}">Кошелёк</span>
+  </button>
+  <button onClick="{{ goQr }}" style="height: 56px; border: 0; background: transparent; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    <span style="padding: 0 6px; background: {{qrMark}}">Оплата QR</span>
+  </button>
+  <button onClick="{{ goServices }}" style="height: 56px; border: 0; background: transparent; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+    <span style="padding: 0 6px; background: {{servicesMark}}">Сервисы</span>
+  </button>
+</div>
+
+</div></template>
+<template id="tpl-siyanie"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #ECEDF0; color: #121216; font-family: Montserrat, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 10px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 40px; height: 40px; border-radius: 20px; background: #FFFFFF; color: #5F6068; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div>
+      <div style="font-size: 15px; font-weight: 700">Ваш Wallet</div>
+      <div style="font-size: 12px; font-weight: 500; color: #5F6068">кошелёк в Telegram</div>
+    </div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; color: #121216; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 16px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 18px; margin-top: 6px">
+    <div style="font-size: 13px; font-weight: 500; color: #5F6068">Общий баланс</div>
+    <div style="font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-top: 4px">$1 246.83</div>
+    <div style="font-size: 14px; font-weight: 500; color: #5F6068; margin-top: 2px">≈ 100 993 ₽</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
+    <div style="grid-row: span 2; background: #FFFFFF; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+      <div style="align-self: flex-start; font-size: 13px; font-weight: 600">Состав</div>
+      <div aria-hidden="true" style="width: 118px; height: 118px; border-radius: 59px; background: radial-gradient(circle at 34% 28%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 40%), conic-gradient(from 200deg, #FF4F1F, #FF2E93, #8B5CFF, #2EC5FF, #FFB03A, #FF4F1F); box-shadow: 0 16px 36px rgba(139, 92, 255, 0.35)"></div>
+      <div style="display: flex; gap: 10px; font-size: 12px; font-weight: 600"><span>USDT 80%</span><span style="color: #5F6068">TRX 20%</span></div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 16px">
+      <div style="font-size: 12px; font-weight: 600; color: #5F6068">USDT</div>
+      <div style="font-size: 22px; font-weight: 700; margin-top: 4px">1 000</div>
+      <div style="font-size: 12px; font-weight: 500; color: #5F6068">$1 000.00</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 16px">
+      <div style="font-size: 12px; font-weight: 600; color: #5F6068">TRX</div>
+      <div style="font-size: 22px; font-weight: 700; margin-top: 4px">750</div>
+      <div style="font-size: 12px; font-weight: 500; color: #5F6068">$246.83</div>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
+    <button style="height: 72px; border: 0; border-radius: 22px; background: #FFFFFF; color: #121216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Пополнить
+    </button>
+    <button style="height: 72px; border: 0; border-radius: 22px; background: #FFFFFF; color: #121216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+      Вывести
+    </button>
+    <button style="height: 72px; border: 0; border-radius: 22px; background: #FFFFFF; color: #121216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg>
+      Обменять
+    </button>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 0 16px; height: 56px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 13px; font-weight: 600">BNB, ETH и ещё 3 монеты</span>
+    <span style="font-size: 13px; font-weight: 600; color: #5F6068">$0.00</span>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="position: relative; overflow: hidden; background: #FFFFFF; border-radius: 26px; height: 310px; margin-top: 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 20px 22px; box-sizing: border-box">
+    <div aria-hidden="true" style="position: absolute; top: 30px; left: 50%; margin-left: -90px; width: 180px; height: 180px; border-radius: 90px; background: conic-gradient(from 200deg, #FF4F1F, #FF2E93, #8B5CFF, #2EC5FF, #FFB03A, #FF4F1F); filter: blur(22px); opacity: 0.75"></div>
+    <div style="position: absolute; top: 62px; left: 50%; margin-left: -58px; width: 116px; height: 116px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(18, 18, 22, 0.12)">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#121216" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    </div>
+    <div style="position: relative; font-size: 24px; font-weight: 700">Оплата по QR</div>
+    <div style="position: relative; font-size: 14px; font-weight: 500; color: #5F6068; margin-top: 4px">СБП с баланса USDT</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+    <div style="background: #FFFFFF; border-radius: 18px; height: 50px; padding: 0 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 13px; background: #ECEDF0; display: flex; align-items: center; justify-content: center; font-size: 12px">1</span>Отсканируйте код или фото</div>
+    <div style="background: #FFFFFF; border-radius: 18px; height: 50px; padding: 0 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 13px; background: #ECEDF0; display: flex; align-items: center; justify-content: center; font-size: 12px">2</span>Проверьте сумму</div>
+    <div style="background: #FFFFFF; border-radius: 18px; height: 50px; padding: 0 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 13px; background: #ECEDF0; display: flex; align-items: center; justify-content: center; font-size: 12px">3</span>Статус придёт сюда и в бот</div>
+  </div>
+  <button style="width: 100%; height: 56px; margin-top: 14px; border: 0; border-radius: 18px; background: #121216; color: #FFFFFF; font-size: 15px; font-weight: 700">Отсканировать QR-код</button>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="font-size: 28px; font-weight: 700; padding: 6px 4px 14px">Сервисы</div>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 16px">
+    <div style="font-size: 14px; font-weight: 700; margin-bottom: 14px">Быстро</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+        <button style="border: 0; background: transparent; color: #121216; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600">
+          <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 26px; background: {{q.bg}}; color: {{q.fg}}; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{q.mark}}</span>
+          {{q.title}}
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 16px; margin-top: 12px">
+    <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px">Оплаты и бизнес</div>
+    <sc-for list="{{ biz }}" as="b" hint-placeholder-count="4">
+      <button style="width: 100%; height: 58px; border: 0; background: transparent; color: #121216; padding: 0; display: flex; align-items: center; gap: 12px; text-align: left">
+        <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #F2F3F5; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{b.mark}}</span>
+        <span style="flex-grow: 1"><span style="display: block; font-size: 14px; font-weight: 600">{{b.title}}</span><span style="display: block; font-size: 12px; font-weight: 500; color: #5F6068">{{b.sub}}</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="padding: 10px 60px 22px">
+  <div style="height: 64px; border-radius: 32px; background: #FFFFFF; padding: 8px; box-sizing: border-box; display: flex; justify-content: space-between; box-shadow: 0 8px 24px rgba(18, 18, 22, 0.08)">
+    <button onClick="{{ goWallet }}" aria-label="Кошелёк" style="width: 72px; height: 48px; border: 0; border-radius: 24px; background: {{walletBg}}; color: {{walletColor}}; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg>
+    </button>
+    <button onClick="{{ goQr }}" aria-label="Оплата по QR" style="width: 72px; height: 48px; border: 0; border-radius: 24px; background: {{qrBg}}; color: {{qrColor}}; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    </button>
+    <button onClick="{{ goServices }}" aria-label="Сервисы" style="width: 72px; height: 48px; border: 0; border-radius: 24px; background: {{servicesBg}}; color: {{servicesColor}}; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+    </button>
+  </div>
+</div>
+
+</div></template>
+<template id="tpl-rynok"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: radial-gradient(130% 70% at 50% 0%, #3B4A40 0%, #1A1F1C 55%, #121513 100%); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div data-picture-slot="contain" style="width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #C9D2CC; font-size: 9px; display: flex; align-items: center; justify-content: center">лого</div>
+    <div style="font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600">Ваш Wallet</div>
+  </div>
+  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  </button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; padding: 0 16px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+
+<sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
+  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 20px 18px 18px">
+    <div style="font-size: 13px; color: #5C635F">Общий баланс</div>
+    <div style="font-family: Lora, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.5px; margin-top: 4px">$1 246.83</div>
+    <div style="font-size: 13px; font-weight: 500; color: {{accent}}; margin-top: 2px">≈ 100 993 ₽</div>
+    <svg width="100%" height="110" viewBox="0 0 320 110" preserveAspectRatio="none" fill="none" aria-hidden="true" style="display: block; margin-top: 12px">
+      <path d="M0 92 L18 86 L34 90 L52 78 L70 82 L88 70 L104 74 L122 60 L140 66 L156 52 L174 58 L190 40 L208 48 L224 34 L242 42 L258 26 L276 32 L294 18 L310 22 L320 14" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round"></path>
+      <circle cx="320" cy="14" r="4" fill="{{accent}}"></circle>
+    </svg>
+    <div style="display: flex; gap: 6px; margin-top: 10px">
+      <span style="padding: 5px 12px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; font-size: 12px; font-weight: 600">День</span>
+      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Неделя</span>
+      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Месяц</span>
+      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Год</span>
+    </div>
+    <div style="font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 600; margin: 18px 0 4px">Активы</div>
+    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; height: 48px; margin: {{c.margin}}; padding: {{c.pad}}; background: {{c.bg}}; border-radius: 14px; box-shadow: {{c.shadow}}">
+        <div aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{c.dot}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{c.glyph}}</div>
+        <div style="flex-grow: 1; font-size: 14px; font-weight: 600">{{c.sym}}</div>
+        <div style="font-size: 14px; color: #3A403C">{{c.amount}}</div>
+        <div style="min-width: 78px; text-align: center; padding: 4px 8px; border-radius: 8px; background: {{c.badgeBg}}; color: {{c.badgeFg}}; font-size: 12px; font-weight: 600">{{c.usd}}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; height: 52px; margin-top: 14px; border-radius: 26px; overflow: hidden">
+    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Пополнить</button>
+    <div aria-hidden="true" style="width: 2px; background: #121513"></div>
+    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Обменять</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+  <div style="font-family: Lora, Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1.15; text-align: center; padding: 6px 10px 18px">Платите по QR<br>с баланса USDT</div>
+  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 18px">
+    <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #DDE1DE">
+      <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: #141816; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">QR</span>
+      <span style="font-size: 14px; font-weight: 600">СБП · любой магазин</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 14px 0 10px"><span style="color: #5C635F">Шаг 1</span><span>Отсканируйте код</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; height: 52px; margin: 0 -30px; padding: 0 30px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); font-size: 15px; font-weight: 600"><span>Шаг 2</span><span>Сверьте сумму</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 14px 0 6px"><span style="color: #5C635F">Шаг 3</span><span>Статус придёт в бот</span></div>
+    <div style="font-size: 12px; color: #5C635F; margin-top: 10px; line-height: 1.5">USDT спишется по курсу, который вы видите на экране перед оплатой</div>
+    <div style="margin-top: 18px; height: 120px; border-radius: 18px; background: #141816; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+      <button style="border: 0; background: {{accent}}; color: #FFFFFF; height: 48px; padding: 0 28px; border-radius: 24px; font-size: 15px; font-weight: 600">Сканировать QR</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <div style="font-family: Lora, Georgia, serif; font-size: 30px; font-weight: 500; padding: 6px 4px 16px">Сервисы</div>
+  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 14px 18px 18px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; height: 56px; margin: {{s.margin}}; padding: {{s.pad}}; background: {{s.bg}}; border-radius: 14px; box-shadow: {{s.shadow}}">
+        <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: #141816; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{s.mark}}</span>
+        <span style="flex-grow: 1"><span style="display: block; font-size: 15px; font-weight: 600">{{s.title}}</span><span style="display: block; font-size: 12px; color: #5C635F">{{s.sub}}</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </div>
+    </sc-for>
+    <div style="font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 600; margin: 18px 0 10px">Telegram и защита</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 20px">★</span><span><span style="display: block; font-size: 14px; font-weight: 600">Stars</span><span style="display: block; font-size: 11px; color: #5C635F">себе или другу</span></span></button>
+      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 16px; font-weight: 700">P</span><span><span style="display: block; font-size: 14px; font-weight: 600">Premium</span><span style="display: block; font-size: 11px; color: #5C635F">3, 6, 12 мес.</span></span></button>
+      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 12px; font-weight: 700">AML</span><span><span style="display: block; font-size: 14px; font-weight: 600">Проверка</span><span style="display: block; font-size: 11px; color: #5C635F">адрес до сделки</span></span></button>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+
+<div style="padding: 12px 16px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <button onClick="{{ goWallet }}" style="height: 56px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"></path><path d="M15 7h5v5"></path></svg>
+    Кошелёк
+  </button>
+  <button onClick="{{ goQr }}" style="height: 56px; border: 0; background: transparent; color: {{qrColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    Оплата QR
+  </button>
+  <button onClick="{{ goServices }}" style="height: 56px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+    Сервисы
+  </button>
+</div>
+
+</div></template>
+<script>
+class DCLogic {
+  constructor(props, rerender) { this.props = props; this.state = {}; this._r = rerender; }
+  setState(p) { Object.assign(this.state, p); this._r(); }
+}
+const CLASSES = [
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const on = '#FFFFFF', off = '#8C8C99';
+    return {
+      accent: this.props.accent ?? '#2563EB',
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletColor: screen === 'wallet' ? on : off,
+      servicesColor: screen === 'services' ? on : off,
+      qrRing: screen === 'qr' ? '3px solid #FFFFFF' : '3px solid transparent',
+      coins: [
+        { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+        { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', price: '$0.3291', amount: '750', usd: '$246.83' },
+        { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#1A1A1A', price: '$744.60', amount: '0', usd: '$0.00' },
+        { sym: 'ETH', glyph: 'Ξ', bg: '#627EEA', fg: '#FFFFFF', price: '$2 348', amount: '0', usd: '$0.00' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#111114';
+    const off = '#6B6B73';
+    const line = '1px solid #EDEDE8';
+    const coins = [
+      { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+      { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', price: '$0.3291', amount: '750', usd: '$246.83' },
+      { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#1A1A1A', price: '$744.60', amount: '0', usd: '$0.00' },
+      { sym: 'ETH', glyph: 'Ξ', bg: '#627EEA', fg: '#FFFFFF', price: '$2 348', amount: '0', usd: '$0.00' }
+    ];
+    const services = [
+      { mark: 'Ч', title: 'Чеки', sub: 'деньги ссылкой' },
+      { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
+      { mark: '@', title: 'Перевод', sub: 'по @нику, бесплатно' },
+      { mark: '★', title: 'Stars', sub: 'себе или другу' },
+      { mark: 'P', title: 'Premium', sub: 'на 3, 6 или 12 месяцев' },
+      { mark: 'AML', title: 'AML-проверка', sub: 'адрес до сделки' }
+    ];
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletColor: screen === 'wallet' ? accent : off,
+      qrColor: screen === 'qr' ? accent : off,
+      servicesColor: screen === 'services' ? accent : off,
+      coins: coins.map((c, i) => ({ ...c, line: i < coins.length - 1 ? line : '0' })),
+      services: services.map((s, i) => ({ ...s, line: i < services.length - 1 ? line : '0' }))
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#39E58C';
+    const line = '1px solid #1E2A24';
+    const tab = (id) => ({
+      color: screen === id ? accent : '#7E9A8B',
+      border: screen === id ? '1px solid ' + accent : '1px solid #1E2A24'
+    });
+    const coins = [
+      { sym: 'USDT', bg: '#26A17B', price: '1.00', amount: '1000', usd: '1000.00' },
+      { sym: 'TRX', bg: '#EB0029', price: '0.3291', amount: '750', usd: '246.83' },
+      { sym: 'BNB', bg: '#F3BA2F', price: '744.60', amount: '0', usd: '0.00' },
+      { sym: 'ETH', bg: '#627EEA', price: '2348', amount: '0', usd: '0.00' }
+    ];
+    const services = [
+      { num: '01', title: 'Чеки', sub: 'деньги ссылкой' },
+      { num: '02', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
+      { num: '03', title: 'Перевод по @нику', sub: 'внутри бесплатно' },
+      { num: '04', title: 'Stars', sub: 'себе или другу' },
+      { num: '05', title: 'Premium', sub: '3, 6 или 12 месяцев' },
+      { num: '06', title: 'AML-проверка', sub: 'адрес до сделки' }
+    ];
+    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletColor: w.color, walletBorder: w.border,
+      qrColor: q.color, qrBorder: q.border,
+      servicesColor: s.color, servicesBorder: s.border,
+      coins: coins.map((c, i) => ({ ...c, line: i < coins.length - 1 ? line : '0', usdColor: c.usd === '0.00' ? '#7E9A8B' : accent })),
+      services: services.map((x, i) => ({ ...x, line: i < services.length - 1 ? line : '0' }))
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#0E7C7B';
+    const tab = (id) => screen === id ? { bg: accent, color: '#FFFFFF' } : { bg: 'transparent', color: '#4A5653' };
+    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletBg: w.bg, walletColor: w.color,
+      qrBg: q.bg, qrColor: q.color,
+      servicesBg: s.bg, servicesColor: s.color,
+      coins: [
+        { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+        { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', price: '$0.3291', amount: '750', usd: '$246.83' },
+        { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#1A1A1A', price: '$744.60', amount: '0', usd: '$0.00' },
+        { sym: 'ETH', glyph: 'Ξ', bg: '#627EEA', fg: '#FFFFFF', price: '$2 348', amount: '0', usd: '$0.00' }
+      ],
+      services: [
+        { mark: 'Ч', title: 'Чеки', sub: 'деньги ссылкой', bg: '#F6D7C3' },
+        { mark: 'QR', title: 'Оплата по QR', sub: 'Россия, Вьетнам, Китай', bg: '#CDE7E2' },
+        { mark: '@', title: 'Перевод', sub: 'по @нику', bg: '#FFF9F0' },
+        { mark: '★', title: 'Stars', sub: 'себе или другу', bg: '#F5E3A8' },
+        { mark: 'P', title: 'Premium', sub: '3, 6 или 12 мес.', bg: '#E2D9F0' },
+        { mark: 'AML', title: 'AML-проверка', sub: 'адрес до сделки', bg: '#FFF9F0' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#C9A96E';
+    const tab = (id) => screen === id ? { color: accent, dot: accent } : { color: '#9C9484', dot: 'transparent' };
+    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletColor: w.color, walletDot: w.dot,
+      qrColor: q.color, qrDot: q.dot,
+      servicesColor: s.color, servicesDot: s.dot,
+      coins: [
+        { sym: 'USDT', glyph: '₮', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+        { sym: 'TRX', glyph: 'T', price: '$0.3291', amount: '750', usd: '$246.83' },
+        { sym: 'BNB', glyph: 'B', price: '$744.60', amount: '0', usd: '$0.00' },
+        { sym: 'ETH', glyph: 'Ξ', price: '$2 348', amount: '0', usd: '$0.00' }
+      ],
+      services: [
+        { num: '1', title: 'Чеки', sub: 'деньги одной ссылкой' },
+        { num: '2', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
+        { num: '3', title: 'Перевод по @нику', sub: 'мгновенно и бесплатно' },
+        { num: '4', title: 'Telegram Stars', sub: 'себе или другу' },
+        { num: '5', title: 'Telegram Premium', sub: 'на 3, 6 или 12 месяцев' },
+        { num: '6', title: 'AML-проверка', sub: 'адрес до сделки' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#FFE14D';
+    const tab = (id) => screen === id ? { bg: accent, color: '#111111' } : { bg: 'transparent', color: '#FFFFFF' };
+    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    const line = '2px solid #111111';
+    const coins = [
+      { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+      { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', price: '$0.3291', amount: '750', usd: '$246.83' },
+      { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#111111', price: '$744.60', amount: '0', usd: '$0.00' },
+      { sym: 'ETH', glyph: 'Ξ', bg: '#627EEA', fg: '#FFFFFF', price: '$2 348', amount: '0', usd: '$0.00' }
+    ];
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletBg: w.bg, walletColor: w.color,
+      qrBg: q.bg, qrColor: q.color,
+      servicesBg: s.bg, servicesColor: s.color,
+      coins: coins.map((c, i) => ({ ...c, line: i < coins.length - 1 ? line : '0' })),
+      services: [
+        { mark: 'Ч', title: 'Чеки', sub: 'деньги ссылкой', bg: '#111111', fg: '#FFFFFF' },
+        { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с USDT', bg: '#FFFFFF', fg: '#111111' },
+        { mark: '@', title: 'Перевод', sub: 'по @нику', bg: '#FFFFFF', fg: '#111111' },
+        { mark: '★', title: 'Stars', sub: 'себе или другу', bg: '#FF8FB1', fg: '#111111' },
+        { mark: 'P', title: 'Premium', sub: '3, 6 или 12 мес.', bg: '#7CC4FF', fg: '#111111' },
+        { mark: 'AML', title: 'Проверка', sub: 'адрес до сделки', bg: '#FFFFFF', fg: '#111111' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#E4FF3A';
+    const mark = (id) => screen === id ? accent : 'transparent';
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletMark: mark('wallet'),
+      qrMark: mark('qr'),
+      servicesMark: mark('services'),
+      coins: [
+        { sym: 'USDT', glyph: '₮', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+        { sym: 'TRX', glyph: 'T', price: '$0.3291', amount: '750', usd: '$246.83' },
+        { sym: 'BNB', glyph: 'B', price: '$744.60', amount: '0', usd: '$0.00' },
+        { sym: 'ETH', glyph: 'Ξ', price: '$2 348', amount: '0', usd: '$0.00' }
+      ],
+      services: [
+        { mark: 'Ч', title: 'Чеки', sub: 'деньги ссылкой' },
+        { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
+        { mark: '@', title: 'Перевод', sub: 'по @нику, бесплатно' },
+        { mark: '★', title: 'Stars', sub: 'себе или другу' },
+        { mark: 'P', title: 'Premium', sub: '3, 6 или 12 месяцев' },
+        { mark: 'AML', title: 'AML-проверка', sub: 'адрес до сделки' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#FF4F1F';
+    const tab = (id) => screen === id ? { bg: '#121216', color: '#FFFFFF' } : { bg: 'transparent', color: '#5F6068' };
+    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletBg: w.bg, walletColor: w.color,
+      qrBg: q.bg, qrColor: q.color,
+      servicesBg: s.bg, servicesColor: s.color,
+      quick: [
+        { mark: 'Ч', title: 'Чеки', bg: accent, fg: '#FFFFFF' },
+        { mark: '@', title: 'Перевод', bg: '#2EC5FF', fg: '#121216' },
+        { mark: '★', title: 'Stars', bg: '#FFB03A', fg: '#121216' },
+        { mark: 'P', title: 'Premium', bg: '#8B5CFF', fg: '#FFFFFF' }
+      ],
+      biz: [
+        { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
+        { mark: 'AML', title: 'AML-проверка', sub: 'адрес до сделки' },
+        { mark: 'МЧ', title: 'Мультичек', sub: 'раздача многим сразу' },
+        { mark: 'ОР', title: 'Организация', sub: 'приём платежей' }
+      ]
+    };
+  }
+}
+
+ return Component; })(),
+(function(){ 
+class Component extends DCLogic {
+  renderVals() {
+    const screen = (this.state && this.state.screen) || 'wallet';
+    const go = (s) => () => this.setState({ screen: s });
+    const accent = this.props.accent ?? '#1E8A56';
+    const lift = (on) => on
+      ? { margin: '4px -28px', pad: '0 28px', bg: '#FFFFFF', shadow: '0 10px 30px rgba(0,0,0,0.18)' }
+      : { margin: '0', pad: '0', bg: 'transparent', shadow: 'none' };
+    const coins = [
+      { sym: 'USDT', glyph: '₮', dot: '#26A17B', fg: '#FFFFFF', amount: '1 000', usd: '$1 000.00', has: true },
+      { sym: 'TRX', glyph: 'T', dot: '#EB0029', fg: '#FFFFFF', amount: '750', usd: '$246.83', has: true },
+      { sym: 'BNB', glyph: 'B', dot: '#F3BA2F', fg: '#141816', amount: '0', usd: '$0.00', has: false },
+      { sym: 'ETH', glyph: 'Ξ', dot: '#627EEA', fg: '#FFFFFF', amount: '0', usd: '$0.00', has: false }
+    ];
+    const services = [
+      { mark: 'Ч', title: 'Чеки', sub: 'деньги одной ссылкой' },
+      { mark: '@', title: 'Перевод по @нику', sub: 'мгновенно, без комиссии' },
+      { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с баланса USDT' }
+    ];
+    const col = (id) => screen === id ? '#FFFFFF' : '#9AA39D';
+    return {
+      accent,
+      isWallet: screen === 'wallet',
+      isQr: screen === 'qr',
+      isServices: screen === 'services',
+      goWallet: go('wallet'),
+      goQr: go('qr'),
+      goServices: go('services'),
+      walletColor: col('wallet'),
+      qrColor: col('qr'),
+      servicesColor: col('services'),
+      coins: coins.map((c, i) => ({ ...c, ...lift(i === 0), badgeBg: c.has ? accent : '#E3E6E4', badgeFg: c.has ? '#FFFFFF' : '#3A403C' })),
+      services: services.map((s, i) => ({ ...s, ...lift(i === 0) }))
+    };
+  }
+}
+
+ return Component; })()
+];
+const META = [{"id": "noch", "title": "Ночь", "sub": "базовая, ближе всех к GoSwap", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"]}, {"id": "den", "title": "День", "sub": "светлая, банковская", "bg": "#F4F4F1", "accent": "#111114", "options": ["#111114", "#0A6E52", "#1D4ED8", "#B91C1C"]}, {"id": "terminal", "title": "Терминал", "sub": "крипто и трейдинг-сообщества", "bg": "#0A0F0D", "accent": "#39E58C", "options": ["#39E58C", "#F5C542", "#4CC9F0", "#FF7A45"]}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"]}, {"id": "privat", "title": "Приват", "sub": "VIP и OTC-обменники", "bg": "#0E0D0B", "accent": "#C9A96E", "options": ["#C9A96E", "#B8B8C0", "#D4A5A5", "#8FB7A3"]}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"]}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"]}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"]}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"]}];
+
+function look(scope, path) {
+  path = path.trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  let v = scope;
+  for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+  return v;
+}
+const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+const interp = (s, scope) => s.replace(HOLE, (_, p) => { const v = look(scope, p); return v == null ? '' : v; });
+const whole = s => { const m = s.match(/^\{\{\s*([^}]+?)\s*\}\}$/); return m ? m[1] : null; };
+function walk(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') { if (look(scope, whole(node.getAttribute('value')))) node.childNodes.forEach(c => walk(c, scope, out)); return; }
+  if (tag === 'sc-for') {
+    const list = look(scope, whole(node.getAttribute('list'))) || [], as = node.getAttribute('as');
+    list.forEach((item, i) => { const s = Object.assign(Object.create(scope), { [as]: item, $index: i }); node.childNodes.forEach(c => walk(c, s, out)); });
+    return;
+  }
+  const el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, tag) : document.createElement(tag);
+  for (const a of node.attributes) {
+    if (a.name.startsWith('hint-')) continue;
+    if (a.name.startsWith('on')) { const fn = look(scope, whole(a.value)); if (typeof fn === 'function') el.addEventListener(a.name.slice(2), fn); continue; }
+    el.setAttribute(a.name, interp(a.value, scope));
+  }
+  node.childNodes.forEach(c => walk(c, scope, el));
+  out.appendChild(el);
+}
+
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const app = document.getElementById('app');
+const comps = {};
+let cur = Math.max(0, META.findIndex(m => m.id === (new URLSearchParams(location.search).get('t') || store.get('wl-theme'))));
+const accentOf = i => store.get('wl-accent-' + META[i].id) || META[i].accent;
+const bgOf = i => META[i].bg || accentOf(i);
+
+function paint() {
+  const m = META[cur];
+  if (!comps[m.id]) comps[m.id] = new CLASSES[cur]({ accent: accentOf(cur) }, paint);
+  const c = comps[m.id];
+  c.props.accent = accentOf(cur);
+  const frag = document.createDocumentFragment();
+  document.getElementById('tpl-' + m.id).content.childNodes.forEach(n => walk(n, c.renderVals(), frag));
+  app.replaceChildren(frag);
+  app.querySelector('[data-ver]')?.addEventListener('click', openSheet);
+  document.documentElement.style.background = document.body.style.background = bgOf(cur);
+  const tg = window.Telegram?.WebApp;
+  try { tg?.setHeaderColor(bgOf(cur)); tg?.setBackgroundColor(bgOf(cur)); tg?.setBottomBarColor?.(bgOf(cur)); } catch (e) {}
+}
+
+function setTheme(i) { cur = i; store.set('wl-theme', META[i].id); const u = new URL(location.href); u.searchParams.set('t', META[i].id); history.replaceState(null, '', u); paint(); }
+function setAccent(c) { store.set('wl-accent-' + META[cur].id, c); paint(); }
+function haptic() { try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch (e) {} }
+
+function openSheet() {
+  document.querySelector('.wl-tip')?.remove(); store.set('wl-tip', '1');
+  const s = document.createElement('div'); s.className = 'wl-s';
+  const draw = () => {
+    s.innerHTML = '<div class="wl-x" role="dialog" aria-label="Дизайн"><div class="wl-h"><h3>Дизайн</h3><button class="wl-c" type="button" aria-label="Закрыть">✕</button></div>'
+      + '<p class="wl-p">9 тем на одном каркасе. Выбор запоминается</p>'
+      + META.map((m, i) => '<button class="wl-it' + (i === cur ? ' on' : '') + '" type="button" data-i="' + i + '"><i></i><span style="flex:1"><b>' + (i + 1) + '. ' + m.title + '</b><small>' + m.sub + '</small></span><em style="background:' + bgOf(i) + '"></em></button>').join('')
+      + '<div class="wl-sec">Цвет бренда · ' + META[cur].title + '</div><div class="wl-sw">'
+      + META[cur].options.map(c => '<button type="button" aria-label="Цвет ' + c + '" data-c="' + c + '" class="' + (c.toLowerCase() === accentOf(cur).toLowerCase() ? 'on' : '') + '" style="background:' + c + '"></button>').join('')
+      + '</div></div>';
+  };
+  draw();
+  s.addEventListener('click', e => {
+    if (e.target === s || e.target.closest('.wl-c')) { s.remove(); return; }
+    const it = e.target.closest('[data-i]'); if (it) { haptic(); setTheme(+it.dataset.i); draw(); return; }
+    const sw = e.target.closest('[data-c]'); if (sw) { haptic(); setAccent(sw.dataset.c); draw(); }
+  });
+  document.body.appendChild(s);
+}
+
+function fitVh() { const h = window.Telegram?.WebApp?.viewportStableHeight; document.documentElement.style.setProperty('--vh', h ? h + 'px' : window.innerHeight + 'px'); }
+fitVh(); addEventListener('resize', fitVh);
+paint();
+if (!store.get('wl-tip')) {
+  const t = document.createElement('div'); t.className = 'wl-tip'; t.textContent = 'Жми сюда, чтобы сменить дизайн и цвет';
+  document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
+}
+/* Telegram SDK - после показа страницы, не перед ней */
+addEventListener('load', () => {
+  const sc = document.createElement('script'); sc.src = 'https://telegram.org/js/telegram-web-app.js';
+  sc.onload = () => { const tg = window.Telegram?.WebApp; if (!tg) return; tg.ready(); tg.expand(); tg.onEvent('viewportChanged', fitVh); fitVh(); paint(); };
+  document.head.appendChild(sc);
+});
+</script>
+</body>
+</html>
