@@ -41,6 +41,99 @@ button{font:inherit;cursor:pointer}
 .wl-tip:before{content:"";position:absolute;top:-6px;right:24px;border:6px solid transparent;border-top:0;border-bottom-color:#16130f}
 @keyframes wl-f{from{opacity:0}} @keyframes wl-u{from{transform:translateY(40px);opacity:.4}}
 @media (prefers-reduced-motion:reduce){.wl-s,.wl-x,.wl-tip{animation:none}}
+
+.sp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);overflow:hidden;transition:opacity .3s ease,transform .3s ease}
+.sp.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.sp *{box-sizing:border-box}
+.sp .k{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:500 11px/1 system-ui,sans-serif;letter-spacing:.08em;opacity:.45;animation:sp-in .4s .5s both}
+@keyframes sp-in{from{opacity:0}}
+@keyframes sp-up{from{opacity:0;transform:translateY(14px)}}
+@keyframes sp-spin{to{transform:rotate(360deg)}}
+@keyframes sp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* 1 Ночь: кольцо света вокруг знака */
+.sp-noch .m{width:92px;height:92px;border-radius:50%;position:relative;display:grid;place-items:center}
+.sp-noch .m:before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.45;animation:sp-glow 1.2s ease-in-out infinite alternate}
+.sp-noch .m i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,var(--a) 85%,#fff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:sp-spin .9s linear infinite}
+.sp-noch .m b{position:relative;width:66px;height:66px;border-radius:50%;background:#15151c;color:#fff;display:grid;place-items:center;font:700 28px/1 Inter,system-ui,sans-serif}
+.sp-noch p{margin:0;color:#fff;font:600 18px/1 Inter,system-ui,sans-serif;animation:sp-up .5s .2s both}
+.sp-noch .k{color:#fff}
+@keyframes sp-glow{from{transform:scale(.85);opacity:.25}to{transform:scale(1.1);opacity:.55}}
+
+/* 2 День: слово выезжает, тонкая полоса заполняется */
+.sp-den .w{overflow:hidden;padding:2px 0}
+.sp-den .w span{display:block;color:#111114;font:600 30px/1.1 'Golos Text',system-ui,sans-serif;letter-spacing:-.02em;animation:sp-rise .6s cubic-bezier(.2,.8,.2,1) both}
+.sp-den .bar{width:132px;height:3px;border-radius:2px;background:rgba(0,0,0,.08);overflow:hidden}
+.sp-den .bar i{display:block;height:100%;background:var(--a);transform-origin:0 50%;animation:sp-fill 1.1s cubic-bezier(.4,0,.2,1) both}
+.sp-den .k{color:#111114}
+@keyframes sp-rise{from{transform:translateY(105%)}}
+@keyframes sp-fill{from{transform:scaleX(0)}}
+
+/* 3 Терминал: загрузка строками */
+.sp-terminal .t{width:272px;font:500 13px/1.75 'JetBrains Mono',ui-monospace,monospace;color:#8FA89A}
+.sp-terminal .t p{margin:0;white-space:pre;clip-path:inset(0 100% 0 0);animation:sp-type .22s steps(18) var(--d) forwards}
+.sp-terminal .t b{color:var(--a);font-weight:700}
+.sp-terminal .t .r{color:var(--a)}
+.sp-terminal .t .c{display:inline-block;width:8px;height:15px;background:var(--a);vertical-align:-2px;margin-left:4px;animation:sp-blink .5s steps(1) infinite}
+.sp-terminal .k{color:var(--a);font-family:'JetBrains Mono',monospace}
+@keyframes sp-type{to{clip-path:inset(0 0 0 0)}}
+@keyframes sp-blink{50%{opacity:0}}
+
+/* 4 Тропики: солнце встаёт над волнами */
+.sp-tropiki svg{width:132px;height:132px;filter:drop-shadow(0 10px 24px rgba(31,42,40,.12))}
+.sp-tropiki .sun{fill:#F0A35E;animation:sp-sun .9s cubic-bezier(.2,.8,.2,1) both}
+.sp-tropiki .wv{fill:var(--a);animation:sp-wave 1.6s linear infinite}
+.sp-tropiki .wv2{opacity:.45;animation-duration:2.3s;animation-direction:reverse}
+.sp-tropiki p{margin:0;color:#1F2A28;font:800 26px/1 Onest,system-ui,sans-serif;letter-spacing:-.02em;animation:sp-up .5s .3s both}
+.sp-tropiki .k{color:#1F2A28}
+@keyframes sp-sun{from{transform:translateY(40px)}}
+@keyframes sp-wave{to{transform:translateX(-80px)}}
+
+/* 5 Приват: золото, буквы сходятся */
+.sp-privat small{color:var(--a);font:600 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.6em;padding-left:.6em;animation:sp-in .6s .1s both}
+.sp-privat p{margin:0;color:#EDE6D6;font:500 34px/1 'Playfair Display',Georgia,serif;animation:sp-ls 1s cubic-bezier(.2,.8,.2,1) both}
+.sp-privat i{display:block;height:1px;width:150px;background:linear-gradient(90deg,transparent,var(--a),transparent);transform-origin:50% 50%;animation:sp-line .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.sp-privat .k{color:var(--a)}
+@keyframes sp-ls{from{letter-spacing:.45em;opacity:0;filter:blur(4px)}}
+@keyframes sp-line{from{transform:scaleX(0)}}
+
+/* 6 Плакат: блоки впечатываются */
+.sp-plakat{gap:10px}
+.sp-plakat b{display:block;background:#111;color:var(--a);font:800 50px/1 Unbounded,system-ui,sans-serif;padding:8px 16px 10px;transform:rotate(var(--r));animation:sp-slam .42s cubic-bezier(.3,1.5,.5,1) var(--d) both}
+.sp-plakat b.s{background:transparent;color:#111;border:2.5px solid #111;font:700 13px/1 Unbounded,system-ui,sans-serif;letter-spacing:.3em;padding:9px 12px 9px 16px}
+.sp-plakat .k{color:#111;opacity:.6}
+@keyframes sp-slam{from{transform:scale(2.4) rotate(calc(var(--r) * 3));opacity:0}}
+
+/* 7 Тушь: кошелёк рисуется линией, маркер подчёркивает */
+.sp-tush svg{width:150px;height:112px;overflow:visible}
+.sp-tush svg path,.sp-tush svg circle{fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw .7s cubic-bezier(.5,0,.3,1) var(--d,0s) forwards}
+.sp-tush svg .hi{stroke:none;fill:var(--a);stroke-dasharray:none;animation:sp-in .3s .75s both}
+.sp-tush p{margin:0;color:#111;font:700 26px/1.2 'IBM Plex Sans',system-ui,sans-serif}
+.sp-tush p span{background:linear-gradient(var(--a),var(--a)) no-repeat 0 78%/0% 46%;animation:sp-mark .45s .55s cubic-bezier(.4,0,.2,1) forwards;padding:0 3px}
+.sp-tush .k{color:#111;font-family:'IBM Plex Mono',monospace}
+@keyframes sp-mark{to{background-size:100% 46%}}
+
+/* 8 Сияние: светящийся шар на серебре */
+.sp-siyanie{background:radial-gradient(120% 80% at 50% 30%,#fff,var(--bg) 60%,#d9dbe1)}
+.sp-siyanie .o{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#d6d8de);box-shadow:inset 0 2px 0 #fff,0 18px 40px rgba(30,35,50,.18)}
+.sp-siyanie .o:before{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--a);filter:blur(22px);animation:sp-pulse 1s ease-in-out infinite alternate}
+.sp-siyanie .o i{position:relative;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,var(--a) 42%,color-mix(in srgb,var(--a) 70%,#000) 100%);animation:sp-pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.sp-siyanie p{margin:0;color:#1C1D22;font:700 19px/1 Montserrat,system-ui,sans-serif;letter-spacing:.01em;animation:sp-up .5s .25s both}
+.sp-siyanie .k{color:#1C1D22}
+@keyframes sp-pulse{from{transform:scale(.8);opacity:.55}to{transform:scale(1.25);opacity:.95}}
+@keyframes sp-pop{from{transform:scale(.4);opacity:0}}
+
+/* 9 Рынок: мягкий свет, график рисуется */
+.sp-rynok{background:radial-gradient(90% 60% at 50% 38%,color-mix(in srgb,var(--a) 28%,var(--bg)),var(--bg) 70%)}
+.sp-rynok svg{width:220px;height:96px;overflow:visible}
+.sp-rynok .ln{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px var(--a));animation:sp-draw .85s cubic-bezier(.5,0,.3,1) forwards}
+.sp-rynok .ar{fill:var(--a);opacity:.16;animation:sp-in .4s .6s both}
+.sp-rynok .dt{fill:#F4F1EA;stroke:var(--a);stroke-width:3;transform-origin:212px 12px;animation:sp-pop .35s .8s both}
+.sp-rynok p{margin:0;color:#F4F1EA;font:600 30px/1 Lora,Georgia,serif;animation:sp-up .5s .2s both}
+.sp-rynok .k{color:#F4F1EA;font-family:Inter,system-ui,sans-serif}
+
+@media (prefers-reduced-motion:reduce){.sp *,.sp *:before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
@@ -1346,6 +1439,7 @@ class Component extends DCLogic {
  return Component; })()
 ];
 const META = [{"id": "noch", "title": "Ночь", "sub": "базовая, ближе всех к GoSwap", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"]}, {"id": "den", "title": "День", "sub": "светлая, банковская", "bg": "#F4F4F1", "accent": "#111114", "options": ["#111114", "#0A6E52", "#1D4ED8", "#B91C1C"]}, {"id": "terminal", "title": "Терминал", "sub": "крипто и трейдинг-сообщества", "bg": "#0A0F0D", "accent": "#39E58C", "options": ["#39E58C", "#F5C542", "#4CC9F0", "#FF7A45"]}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"]}, {"id": "privat", "title": "Приват", "sub": "VIP и OTC-обменники", "bg": "#0E0D0B", "accent": "#C9A96E", "options": ["#C9A96E", "#B8B8C0", "#D4A5A5", "#8FB7A3"]}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"]}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"]}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"]}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"]}];
+const SPL = {"noch": "<div class=\"m\"><i></i><b>W</b></div><p>Ваш Wallet</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div class=\"w\"><span>Ваш Wallet</span></div><div class=\"bar\"><i></i></div>", "terminal": "<div class=\"t\"><p style=\"--d:0s\">&gt; wallet --boot</p><p style=\"--d:.2s\">&gt; keys ......... <b>ok</b></p><p style=\"--d:.4s\">&gt; tron node .... <b>ok</b></p><p style=\"--d:.6s\">&gt; rates ........ <b>ok</b></p><p style=\"--d:.8s\" class=\"r\">&gt; ready<span class=\"c\"></span></p></div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Ваш Wallet</p>", "privat": "<small>PRIVATE</small><p>Ваш Wallet</p><i></i>", "plakat": "<b style=\"--r:-5deg;--d:0s\">ВАШ</b><b style=\"--r:3deg;--d:.13s\">WALLET</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<svg viewBox=\"0 0 150 112\" aria-hidden=\"true\"><circle class=\"hi\" cx=\"104\" cy=\"65\" r=\"10\"/><path pathLength=\"1\" d=\"M18 36 C17 30 21 27 27 27 L122 28 C128 28 131 31 131 37 L132 92 C132 98 128 101 122 101 L27 100 C21 100 17 97 17 91 Z\"/><path pathLength=\"1\" style=\"--d:.3s\" d=\"M98 54 L132 54 L132 76 L98 76 C92 76 89 72 89 65 C89 58 92 54 98 54 Z\"/><circle pathLength=\"1\" style=\"--d:.5s\" cx=\"101\" cy=\"65\" r=\"3.5\"/><path pathLength=\"1\" style=\"--d:.15s\" d=\"M27 27 L96 9 C101 8 104 10 105 14 L108 27\"/></svg><p><span>Ваш Wallet</span></p><div class=\"k\">РИСУЕМ КОШЕЛЁК</div>", "siyanie": "<div class=\"o\"><i></i></div><p>Ваш Wallet</p>", "rynok": "<svg viewBox=\"0 0 220 96\" aria-hidden=\"true\"><path class=\"ar\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12 L212 96 L4 96 Z\"/><path class=\"ln\" pathLength=\"1\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12\"/><circle class=\"dt\" cx=\"212\" cy=\"12\" r=\"6\"/></svg><p>Ваш Wallet</p><div class=\"k\">ОТКРЫВАЕМ</div>"};
 
 function look(scope, path) {
   path = path.trim();
@@ -1380,6 +1474,7 @@ function walk(node, scope, out) {
 
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const app = document.getElementById('app');
+const QS = new URLSearchParams(location.search);
 const comps = {};
 let cur = Math.max(0, META.findIndex(m => m.id === (new URLSearchParams(location.search).get('t') || store.get('wl-theme'))));
 const accentOf = i => store.get('wl-accent-' + META[i].id) || META[i].accent;
@@ -1387,7 +1482,7 @@ const bgOf = i => META[i].bg || accentOf(i);
 
 function paint() {
   const m = META[cur];
-  if (!comps[m.id]) comps[m.id] = new CLASSES[cur]({ accent: accentOf(cur) }, paint);
+  if (!comps[m.id]) { comps[m.id] = new CLASSES[cur]({ accent: accentOf(cur) }, paint); const scr = QS.get('scr'); if (scr) comps[m.id].state.screen = scr; }
   const c = comps[m.id];
   c.props.accent = accentOf(cur);
   const frag = document.createDocumentFragment();
@@ -1397,6 +1492,22 @@ function paint() {
   document.documentElement.style.background = document.body.style.background = bgOf(cur);
   const tg = window.Telegram?.WebApp;
   try { tg?.setHeaderColor(bgOf(cur)); tg?.setBackgroundColor(bgOf(cur)); tg?.setBottomBarColor?.(bgOf(cur)); } catch (e) {}
+}
+
+/* заставка темы: при запуске и при смене темы, тап пропускает */
+let spEl = null, spT = 0;
+function splash(i, ms) {
+  if (QS.get('s') === '0') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) ms = 450;
+  spEl?.remove(); clearTimeout(spT);
+  const el = spEl = document.createElement('div');
+  el.className = 'sp sp-' + META[i].id;
+  el.style.setProperty('--a', accentOf(i)); el.style.setProperty('--bg', bgOf(i));
+  el.innerHTML = SPL[META[i].id];
+  const hide = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 320); };
+  el.addEventListener('click', hide);
+  document.body.appendChild(el);
+  spT = setTimeout(hide, ms);
 }
 
 function setTheme(i) { cur = i; store.set('wl-theme', META[i].id); const u = new URL(location.href); u.searchParams.set('t', META[i].id); history.replaceState(null, '', u); paint(); }
@@ -1417,7 +1528,7 @@ function openSheet() {
   draw();
   s.addEventListener('click', e => {
     if (e.target === s || e.target.closest('.wl-c')) { s.remove(); return; }
-    const it = e.target.closest('[data-i]'); if (it) { haptic(); setTheme(+it.dataset.i); draw(); return; }
+    const it = e.target.closest('[data-i]'); if (it) { haptic(); if (+it.dataset.i === cur) { s.remove(); return; } s.remove(); splash(+it.dataset.i, 1000); setTheme(+it.dataset.i); return; }
     const sw = e.target.closest('[data-c]'); if (sw) { haptic(); setAccent(sw.dataset.c); draw(); }
   });
   document.body.appendChild(s);
@@ -1425,11 +1536,12 @@ function openSheet() {
 
 function fitVh() { const h = window.Telegram?.WebApp?.viewportStableHeight; document.documentElement.style.setProperty('--vh', h ? h + 'px' : window.innerHeight + 'px'); }
 fitVh(); addEventListener('resize', fitVh);
+splash(cur, 1300);
 paint();
-if (!store.get('wl-tip')) {
+if (!store.get('wl-tip')) setTimeout(() => {
   const t = document.createElement('div'); t.className = 'wl-tip'; t.textContent = 'Жми сюда, чтобы сменить дизайн и цвет';
   document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
-}
+}, QS.get('s') === '0' ? 0 : 1400);
 /* Telegram SDK - после показа страницы, не перед ней */
 addEventListener('load', () => {
   const sc = document.createElement('script'); sc.src = 'https://telegram.org/js/telegram-web-app.js';
