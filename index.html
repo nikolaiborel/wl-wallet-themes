@@ -125,6 +125,149 @@ button{font:inherit;cursor:pointer}
 
 @media (prefers-reduced-motion:reduce){.sp *,.sp *:before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
+/* Общие экраны разделов. Всё оформление из токенов темы --s-* (app/tokens.py) */
+.ss{position:fixed;inset:0;z-index:30;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--s-bg);color:var(--s-fg);font:400 15px/1.4 var(--s-font);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);-webkit-font-smoothing:antialiased}
+.ss.in{transform:none}
+.ss.out{transform:translateX(104%)}
+.ss *{box-sizing:border-box}
+:where(.ss) button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ss-h{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 8px}
+.ss-h h2{margin:0;text-align:center;font:var(--s-dw) 17px/1.2 var(--s-disp);text-transform:var(--s-up);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-back{width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center}
+.ss-back svg{width:22px;height:22px}
+.ss-m{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
+.ss-f{flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:var(--s-bg)}
+.ss svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.ss-sec{margin:20px 4px 8px;font:600 12px/1 var(--s-font);letter-spacing:.07em;text-transform:uppercase;color:var(--s-mut)}
+.ss-sec:first-child{margin-top:8px}
+.ss-card{background:var(--s-card);color:var(--s-cfg);border:var(--s-bd);border-radius:var(--s-r);box-shadow:var(--s-sh);overflow:hidden}
+.ss-card + .ss-card{margin-top:12px}
+.ss-pad{padding:16px}
+.ss-mut{color:var(--s-cmut)}
+.ss-pmut{color:var(--s-mut)}
+
+.ss-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:0;background:transparent;text-align:left;min-height:62px}
+.ss-row + .ss-row{border-top:1px solid var(--s-line)}
+button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
+.ss-row .t{flex:1;min-width:0}
+.ss-row .t b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-row .t small{display:block;font-size:12.5px;color:var(--s-cmut);margin-top:2px}
+.ss-row .v{text-align:right;font-weight:600;white-space:nowrap}
+.ss-row .v small{display:block;font-weight:400;font-size:12px;color:var(--s-cmut)}
+.ss-row .chev{width:16px;height:16px;color:var(--s-cmut);flex:none}
+.ss-row.off{opacity:.5}
+.ss-ico{flex:none;width:40px;height:40px;border-radius:calc(var(--s-r) * .6 + 4px);display:grid;place-items:center;background:var(--s-ico);color:var(--s-ico-fg);font:700 14px/1 var(--s-font);border:var(--s-bd)}
+.ss-ico svg{width:20px;height:20px}
+.ss-ico.coin{border-radius:50%;border:0;color:#fff;font-size:15px}
+.ss-tag{display:inline-block;font:600 11px/1 var(--s-font);padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--s-cfg) 8%,transparent);color:var(--s-cmut);margin-left:6px;vertical-align:1px;text-transform:none}
+.ss-tag.ok{background:color-mix(in srgb,#1FA463 16%,transparent);color:#1C8B55}
+.ss-tag.warn{background:color-mix(in srgb,#E0A100 18%,transparent);color:#A87400}
+.ss-tag.bad{background:color-mix(in srgb,#E5484D 15%,transparent);color:#D23B40}
+
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ss-tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border:var(--s-bd);border-radius:var(--s-r);background:var(--s-card);color:var(--s-cfg);box-shadow:var(--s-sh);text-align:left;min-height:118px}
+.ss-tile b{font-weight:600;font-size:15px;display:block}
+.ss-tile small{font-size:12.5px;color:var(--s-cmut);display:block;margin-top:2px}
+
+.ss-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border:var(--s-btn-bd);border-radius:var(--s-br);background:var(--s-btn-bg);color:var(--s-btn-fg) !important;font-weight:700 !important;font-size:16px !important;text-transform:var(--s-up);box-shadow:var(--s-btn-sh);transition:transform .12s ease,opacity .2s}
+.ss-btn:active{transform:scale(.98)}
+.ss-btn[disabled]{opacity:.45;pointer-events:none}
+.ss-btn.ghost{background:transparent;color:var(--s-fg) !important;border:var(--s-fbd);box-shadow:none}
+.ss-btn.sm{height:42px;font-size:14px !important;width:auto;padding:0 16px}
+.ss-btn + .ss-btn{margin-top:10px}
+.ss-btn svg{width:20px;height:20px;flex:none}
+.ss-btn .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ss-spin .7s linear infinite}
+@keyframes ss-spin{to{transform:rotate(360deg)}}
+
+.ss-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.ss-act{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0;border:0;background:transparent;font-size:12.5px;font-weight:500;color:var(--s-fg)}
+.ss-act i{width:52px;height:52px;border-radius:calc(var(--s-r) * .7 + 4px);display:grid;place-items:center;background:var(--s-card);color:var(--s-cfg);border:var(--s-bd);box-shadow:var(--s-sh)}
+.ss-act i svg{width:22px;height:22px}
+.ss-act[disabled]{opacity:.4}
+
+.ss-field{display:block;margin-top:12px}
+.ss-field > span{display:block;font-size:13px;color:var(--s-mut);margin:0 4px 6px}
+.ss-in{display:flex;align-items:center;gap:8px;background:var(--s-field);color:var(--s-ffg);border:var(--s-fbd);padding:0 14px;min-height:54px}
+.ss-in{border-radius:min(var(--s-br),18px)}
+.ss-in input,.ss-in textarea{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:500 16px/1.3 var(--s-font);padding:14px 0;resize:none}
+.ss-in input::placeholder,.ss-in textarea::placeholder{color:color-mix(in srgb,var(--s-ffg) 40%,transparent)}
+.ss-in .suf{font-weight:600;opacity:.6}
+.ss-in button{border:0;background:transparent;font-weight:600;font-size:13px;color:var(--s-acc);padding:6px 0;text-transform:var(--s-up)}
+.ss-in.big input{font:var(--s-dw) 30px/1.2 var(--s-disp);padding:12px 0}
+.ss-hint{font-size:12.5px;color:var(--s-mut);margin:6px 4px 0}
+.ss-hint.bad{color:#E5484D}
+
+.ss-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ss-chip{height:36px;padding:0 14px;border-radius:999px;border:var(--s-fbd);background:var(--s-field);color:var(--s-ffg);font-weight:600;font-size:13.5px}
+.ss-chip.on{background:var(--s-btn-bg);color:var(--s-btn-fg);border:var(--s-btn-bd)}
+.ss-seg{display:flex;gap:6px;overflow-x:auto;margin:4px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.ss-seg::-webkit-scrollbar{display:none}
+.ss-seg .ss-chip{flex:none}
+
+.ss-hero{text-align:center;padding:18px 8px 8px}
+.ss-hero .lbl{font-size:13px;color:var(--s-mut)}
+.ss-hero .amt{font:var(--s-dw) 40px/1.1 var(--s-disp);letter-spacing:-.02em;margin-top:6px;word-break:break-all}
+.ss-hero .sub{font-size:14px;color:var(--s-mut);margin-top:6px}
+
+.ss-kv{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14.5px}
+.ss-kv + .ss-kv{border-top:1px solid var(--s-line)}
+.ss-kv span{color:var(--s-cmut);flex:none}
+.ss-kv b{font-weight:600;text-align:right;word-break:break-all}
+.ss-kv.tot b{font-size:17px}
+
+.ss-note{display:flex;gap:10px;padding:12px 14px;border-radius:min(var(--s-r),16px);background:color-mix(in srgb,var(--s-fg) 6%,transparent);color:var(--s-fg);font-size:13px;line-height:1.45;margin-top:12px}
+.ss-note svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--s-mut)}
+.ss-note.warn{background:color-mix(in srgb,#E0A100 14%,transparent)}
+.ss-note.warn svg{color:#C28800}
+
+.ss-addr{font:500 15px/1.45 ui-monospace,'JetBrains Mono',monospace;word-break:break-all;text-align:center;padding:4px 8px 0}
+.ss-qr{width:208px;height:208px;margin:6px auto 4px;padding:12px;background:#fff;border-radius:min(var(--s-r),18px);border:var(--s-bd)}
+.ss-qr svg{width:100%;height:100%;display:block;stroke:none}
+.ss-copy{display:flex;gap:10px;margin-top:14px}
+.ss-copy .ss-btn{margin:0}
+
+.ss-timer{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;font:600 14px/1 var(--s-font);color:var(--s-mut)}
+.ss-timer i{width:8px;height:8px;border-radius:50%;background:var(--s-acc);animation:ss-pulse 1.2s ease-in-out infinite}
+.ss-timer.end i{animation:none;background:#E5484D}
+@keyframes ss-pulse{50%{opacity:.25}}
+
+.ss-st{text-align:center;padding:36px 12px 8px}
+.ss-st .ic{width:84px;height:84px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--s-acc) 16%,transparent);color:var(--s-acc)}
+.ss-st .ic svg{width:40px;height:40px;stroke-width:2.2}
+.ss-st.ok .ic{background:color-mix(in srgb,#1FA463 16%,transparent);color:#1FA463}
+.ss-st.bad .ic{background:color-mix(in srgb,#E5484D 14%,transparent);color:#E5484D}
+.ss-st.wait .ic svg{animation:ss-spin 1.1s linear infinite}
+.ss-st h3{margin:18px 0 6px;font:var(--s-dw) 24px/1.2 var(--s-disp);text-transform:var(--s-up)}
+.ss-st p{margin:0;color:var(--s-mut);font-size:14.5px}
+
+.ss-cardv{position:relative;aspect-ratio:1.586;border-radius:18px;padding:18px 20px;color:#fff;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--s-acc) 88%,#000),color-mix(in srgb,var(--s-acc) 45%,#000));box-shadow:0 18px 40px color-mix(in srgb,var(--s-acc) 30%,transparent);display:flex;flex-direction:column;justify-content:space-between}
+.ss-cardv:before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent)}
+.ss-cardv .top{display:flex;justify-content:space-between;align-items:center;font:700 15px/1 var(--s-font);position:relative}
+.ss-cardv .top small{font:600 10px/1 var(--s-font);letter-spacing:.14em;opacity:.8}
+.ss-cardv .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f3d98b,#b99543);position:relative}
+.ss-cardv .num{font:500 19px/1 ui-monospace,'JetBrains Mono',monospace;letter-spacing:.12em;position:relative}
+.ss-cardv .bot{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.ss-cardv .bot b{font:var(--s-dw) 24px/1 var(--s-disp)}
+.ss-cardv .bot small{display:block;font-size:11px;opacity:.75;margin-bottom:4px}
+.ss-cardv.frozen{filter:grayscale(.85) brightness(.9)}
+.ss-cardv.frozen:after{content:"❄ Заморожена";position:absolute;right:16px;top:54px;font:700 13px/1 var(--s-font);background:rgba(0,0,0,.45);padding:8px 12px;border-radius:999px}
+.ss-cardv.sm{aspect-ratio:auto;height:118px;padding:14px 16px;border-radius:14px}
+.ss-cardv.sm .num{font-size:14px}
+.ss-cardv.sm .bot b{font-size:18px}
+.ss-cardv.sm.frozen:after{top:auto;bottom:14px;right:auto;left:50%;transform:translateX(-50%)}
+
+.ss-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font:500 14px/1.3 system-ui,sans-serif;animation:ss-t 1.8s ease both;pointer-events:none;white-space:nowrap}
+@keyframes ss-t{0%{opacity:0;transform:translate(-50%,8px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.ss-scan{position:relative;aspect-ratio:1;max-width:300px;margin:8px auto 0;border-radius:24px;background:radial-gradient(circle at 50% 40%,#2a2d33,#0d0e10);overflow:hidden}
+.ss-scan:before,.ss-scan:after{content:"";position:absolute;inset:18%;border:3px solid #fff;border-radius:18px;-webkit-mask:linear-gradient(#000 0 0) top/100% 26% no-repeat,linear-gradient(#000 0 0) bottom/100% 26% no-repeat;mask:linear-gradient(#000 0 0) top/100% 26% no-repeat,linear-gradient(#000 0 0) bottom/100% 26% no-repeat}
+.ss-scan i{position:absolute;left:20%;right:20%;height:2px;background:var(--s-acc);box-shadow:0 0 14px var(--s-acc);animation:ss-line 2s ease-in-out infinite alternate}
+@keyframes ss-line{from{top:22%}to{top:76%}}
+.ss-flag{font-size:22px;line-height:1}
+.ss-empty{text-align:center;color:var(--s-mut);padding:40px 16px;font-size:14px}
+.ss-demo{display:inline-block;font:600 10px/1 var(--s-font);letter-spacing:.08em;padding:4px 6px;border-radius:5px;background:color-mix(in srgb,var(--s-fg) 10%,transparent);color:var(--s-mut);text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.ss{transition:none}.ss-scan i,.ss-timer i{animation:none}}
+
 </style>
 </head>
 <body>
@@ -159,8 +302,8 @@ button{font:inherit;cursor:pointer}
       Вывести
     </button>
     <button style="height: 76px; border: 0; border-radius: 20px; background: #17171D; color: #F4F4F6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500">
-      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></span>
-      Обменять
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg></span>
+      Карты
     </button>
   </div>
   <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 12px">
@@ -287,7 +430,7 @@ button{font:inherit;cursor:pointer}
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px">
       <button style="height: 48px; border: 0; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 500">Пополнить</button>
       <button style="height: 48px; border: 1px solid #D6D6CF; border-radius: 12px; background: #FFFFFF; color: #111114; font-size: 14px; font-weight: 500">Вывести</button>
-      <button style="height: 48px; border: 1px solid #D6D6CF; border-radius: 12px; background: #FFFFFF; color: #111114; font-size: 14px; font-weight: 500">Обменять</button>
+      <button style="height: 48px; border: 1px solid #D6D6CF; border-radius: 12px; background: #FFFFFF; color: #111114; font-size: 14px; font-weight: 500">Карты</button>
     </div>
   </div>
   <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 10px">
@@ -401,7 +544,7 @@ button{font:inherit;cursor:pointer}
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
     <button style="height: 46px; border: 0; border-radius: 4px; background: {{accent}}; color: #06140C; font-size: 13px; font-weight: 700">+ ВВОД</button>
     <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">↑ ВЫВОД</button>
-    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">⇄ ОБМЕН</button>
+    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">▭ КАРТЫ</button>
   </div>
   <div style="margin-top: 26px; border: 1px solid #1E2A24; border-radius: 6px; overflow: hidden">
     <div style="display: grid; grid-template-columns: 1.1fr 1.2fr 0.9fr 1.2fr; padding: 10px 12px; font-size: 11px; color: #7E9A8B; background: #0F1713; border-bottom: 1px solid #1E2A24">
@@ -497,8 +640,8 @@ button{font:inherit;cursor:pointer}
       Вывести
     </button>
     <button style="border: 0; background: transparent; color: #1F2A2A; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">
-      <span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></span>
-      Обменять
+      <span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF9F0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg></span>
+      Карты
     </button>
   </div>
   <div style="font-size: 20px; font-weight: 700; margin: 18px 0 12px">Мои монеты</div>
@@ -589,7 +732,7 @@ button{font:inherit;cursor:pointer}
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px">
     <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 800">Пополнить</button>
     <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 800; box-shadow: 3px 3px 0 #111111">Вывести</button>
-    <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 800; box-shadow: 3px 3px 0 #111111">Обменять</button>
+    <button style="height: 52px; border: 2px solid #111111; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 800; box-shadow: 3px 3px 0 #111111">Карты</button>
   </div>
   <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; margin: 26px 0 12px">Монеты</div>
   <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 18px; overflow: hidden">
@@ -702,7 +845,7 @@ button{font:inherit;cursor:pointer}
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
     <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 700">Пополнить</button>
     <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700">Вывести</button>
-    <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700">Обменять</button>
+    <button style="height: 48px; border: 2px solid #111111; border-radius: 0; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700">Карты</button>
   </div>
   <div style="margin-top: 14px">
     <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
@@ -827,8 +970,8 @@ button{font:inherit;cursor:pointer}
       Вывести
     </button>
     <button style="height: 72px; border: 0; border-radius: 22px; background: #FFFFFF; color: #121216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg>
-      Обменять
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg>
+      Карты
     </button>
   </div>
   <div style="background: #FFFFFF; border-radius: 22px; padding: 0 16px; height: 56px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between">
@@ -938,7 +1081,7 @@ button{font:inherit;cursor:pointer}
   <div style="display: flex; height: 52px; margin-top: 14px; border-radius: 26px; overflow: hidden">
     <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Пополнить</button>
     <div aria-hidden="true" style="width: 2px; background: #121513"></div>
-    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Обменять</button>
+    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Карты</button>
   </div>
 </sc-if>
 
@@ -998,6 +1141,2762 @@ button{font:inherit;cursor:pointer}
 
 </div></template>
 <script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* Разделы кошелька white label: общие экраны для всех тем, оформление из токенов темы (--s-*).
+   Данные идут через WLAPI. Сейчас режим demo: ответы в форме документации GoSwap (goswap.site/api).
+   Живой режим = те же методы, но запросы на сервер партнёра (ключ API живёт только там).
+   Вход: window.WL_open('services' | 'deposit' | 'withdraw' | 'qr' | 'cards' | 'history' | 'profile' | 'countries') */
+(function () {
+'use strict';
+const tg = () => window.Telegram && window.Telegram.WebApp;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = (n, d = 2) => Number(n).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/ | /g, ' ');
+const usd = n => '$' + num(n);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const short = a => a.length > 18 ? a.slice(0, 8) + '…' + a.slice(-6) : a;
+const haptic = t => { try { t === 'ok' ? tg().HapticFeedback.notificationOccurred('success') : tg().HapticFeedback.impactOccurred('light'); } catch (e) {} };
+
+/* ---------- иконки ---------- */
+const sv = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const I = {
+  back: sv('<path d="M15 5l-7 7 7 7"/>'), chev: sv('<path d="M9 5l7 7-7 7"/>'),
+  down: sv('<path d="M12 4v13M6 11l6 6 6-6M5 20h14"/>'), up: sv('<path d="M12 20V7M6 13l6-6 6 6M5 4h14"/>'),
+  qr: sv('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>'),
+  globe: sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>'),
+  card: sv('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>'),
+  clock: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  user: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+  copy: sv('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  share: sv('<path d="M12 15V4M7 9l5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7"/>'), x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  load: sv('<path d="M12 3a9 9 0 1 0 9 9"/>'), info: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'),
+  warn: sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),
+  snow: sv('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>'),
+  eye: sv('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  plus: sv('<path d="M12 5v14M5 12h14"/>'), list: sv('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+  help: sv('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17h.01"/>'),
+  doc: sv('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
+  paint: sv('<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>'), ru: sv('<path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/>'),
+};
+
+/* ---------- справочники (по документации и getMe партнёра) ---------- */
+const COUNTRIES = { VN: ['🇻🇳', 'Вьетнам', 'VND'], TH: ['🇹🇭', 'Таиланд', 'THB'], ID: ['🇮🇩', 'Индонезия', 'IDR'], PH: ['🇵🇭', 'Филиппины', 'PHP'],
+  BR: ['🇧🇷', 'Бразилия', 'BRL'], AR: ['🇦🇷', 'Аргентина', 'ARS'], CO: ['🇨🇴', 'Колумбия', 'COP'], PE: ['🇵🇪', 'Перу', 'PEN'], BO: ['🇧🇴', 'Боливия', 'BOB'],
+  PY: ['🇵🇾', 'Парагвай', 'PYG'], VE: ['🇻🇪', 'Венесуэла', 'VES'], KE: ['🇰🇪', 'Кения', 'KES'], TZ: ['🇹🇿', 'Танзания', 'TZS'], UG: ['🇺🇬', 'Уганда', 'UGX'],
+  ZA: ['🇿🇦', 'ЮАР', 'ZAR'], NG: ['🇳🇬', 'Нигерия', 'NGN'], GH: ['🇬🇭', 'Гана', 'GHS'], ZM: ['🇿🇲', 'Замбия', 'ZMW'], KG: ['🇰🇬', 'Киргизия', 'KGS'] };
+const COIN = { USDT: ['₮', '#26A17B'], TRX: ['T', '#EB0029'], BNB: ['B', '#F3BA2F'], ETH: ['Ξ', '#627EEA'], SOL: ['S', '#9945FF'], BTC: ['₿', '#F7931A'], GRAM: ['G', '#2AABEE'] };
+const NET = { TRON: ['TRON', 'TRC-20'], BSC: ['BNB Smart Chain', 'BEP-20'], ETH: ['Ethereum', 'ERC-20'], TON: ['TON', 'Jetton'], SOL: ['Solana', 'SPL'], BTC: ['Bitcoin', 'BTC'] };
+const coinIco = a => { const c = COIN[a] || [a[0], '#777']; return '<span class="ss-ico coin" style="background:' + c[1] + '">' + c[0] + '</span>'; };
+
+/* ---------- данные ---------- */
+const now = () => new Date().toISOString();
+const later = s => new Date(Date.now() + s * 1000).toISOString();
+const rid = () => Math.random().toString(36).slice(2, 10);
+const DEMO = {
+  me: { b2b_partner: true, can_withdraw: true, can_pay_qr: true, can_pay_qr_world: true, can_issue_cards: true,
+        qr_world_countries: ['VN', 'PH', 'ID', 'TH', 'BR', 'AR', 'CO', 'PE', 'BO', 'PY', 'KE', 'TZ', 'UG', 'ZA', 'NG', 'GH', 'ZM', 'KG', 'VE'],
+        card_products: [{ product: 'sg', status: 'available', issue: '7.00', topup_fee_pct: '1.2', apple_pay: true },
+                        { product: 'us', status: 'available', issue: '10.50', topup_fee_pct: '1.5', apple_pay: false }] },
+  bal: { USDT: 1000, TRX: 750 },
+  rates: { USDT: 1, TRX: 0.26975, BNB: 449.345, ETH: 1462.205, SOL: 57.965, BTC: 47589.955, GRAM: 0.7655 },
+  withdraw: { USDT: ['TRON', 'BSC', 'ETH', 'TON', 'SOL'], TRX: ['TRON'], BNB: ['BSC'], ETH: ['ETH'], SOL: ['SOL'], BTC: ['BTC'], GRAM: ['TON'] },
+  wfee: { TRON: 5, BSC: 1.5, ETH: 4, TON: 0.5, SOL: 0.5, BTC: 0.0001 },
+  cards: [],
+  hist: [
+    { id: 'h1', kind: 'deposit', title: 'Пополнение', sub: 'USDT · BNB Smart Chain', amount: 50, asset: 'USDT', at: '2026-12-10T12:03:11Z', d: { 'Сеть': 'BNB Smart Chain', 'Хеш': '0x5c1f…a91e', 'Зачислено': '50 USDT' } },
+    { id: 'h2', kind: 'qr', title: 'PHO 24', sub: 'QR · Вьетнам · 150 000 VND', amount: -6.02, asset: 'USDT', at: '2026-12-11T09:41:00Z', d: { 'Сумма продавцу': '150 000 VND', 'Курс': '24 916,94 VND за 1 USDT', 'Страна': 'Вьетнам' } },
+    { id: 'h3', kind: 'qr', title: 'ООО «Ромашка»', sub: 'QR СБП · 700 ₽', amount: -9.13, asset: 'USDT', at: '2026-12-11T18:20:00Z', d: { 'Сумма': '700,00 ₽', 'Курс': '76,67 ₽ за 1 USDT' } },
+    { id: 'h4', kind: 'withdraw', title: 'Вывод', sub: 'USDT · TRON · TQ9x…4f2a', amount: -105, asset: 'USDT', at: '2026-12-12T08:00:00Z', d: { 'Получатель': 'TQ9x…4f2a', 'Получит': '100 USDT', 'Комиссия сети': '5 USDT' } },
+  ],
+};
+const ms = (a, b) => wait(a + Math.random() * (b - a));
+const WLAPI = {
+  mode: 'demo',
+  async me() { await ms(80, 160); return DEMO.me; },
+  async balances() { await ms(80, 160); return Object.entries(DEMO.bal).map(([asset, amount]) => ({ asset, amount, usd: amount * (DEMO.rates[asset] || 0) })); },
+  async clientAddress(network) { await ms(400, 700); // getClientAddress
+    const a = { BSC: '0xD2AC4DEC8f0b5e1A3c6F2b97E45d0C1a2B3c4D5e', ETH: '0xD2AC4DEC8f0b5e1A3c6F2b97E45d0C1a2B3c4D5e', TON: 'UQB3k9yZ0xR4mG7tH2vP8sL1nC5wJ6eD9aF0bQ2cX7uY4iK1', SOL: '7Hk3QwZp9VxR2mL5tN8bC4yF6jD1aE3sG0uW9iO2pK5r', BTC: 'bc1q9h6tqx3k8vz2m5w4n7r0yl3p6f8c2d5s9a1e4u' }[network];
+    return { address: a, network, client_ref: 'tg-demo', min_deposit: network === 'BTC' ? '0.0001' : '1' }; },
+  async exactDeposit(amount) { await ms(500, 800); // createExactDeposit (TRON)
+    const tail = (Math.floor(Math.random() * 9000) + 1000) / 1e4;
+    return { claim_id: 5123, network: 'TRON', asset: 'USDT', address: 'TXk4w9mR2pZ7sQ1vN8cB5yL3hD6jF0aG2e', amount: (Number(amount) + tail * 0.1).toFixed(4), requested: String(amount), expires_at: later(25 * 60) }; },
+  async estimateWithdrawal(p) { await ms(300, 600); const fee = DEMO.wfee[p.network] || 1; return { ...p, fee: String(fee), total: String(Number(p.amount) + (p.asset === 'USDT' ? fee : 0)) }; },
+  async createWithdrawal(p) { await ms(600, 900); const fee = DEMO.wfee[p.network] || 1; DEMO.bal[p.asset] -= Number(p.amount) + (p.asset === 'USDT' ? fee : 0);
+    DEMO.hist.unshift({ id: rid(), kind: 'withdraw', title: 'Вывод', sub: p.asset + ' · ' + NET[p.network][0] + ' · ' + short(p.address), amount: -(Number(p.amount) + fee), asset: p.asset, at: now(), d: { 'Получатель': short(p.address), 'Получит': p.amount + ' ' + p.asset, 'Комиссия сети': fee + ' ' + p.asset } });
+    return { withdrawal_id: rid(), status: 'processing', ...p, fee: String(fee) }; },
+  async withdrawalStatus() { await ms(1600, 2200); return { status: 'completed', tx_hash: '0x9f2c' + rid() + '…' }; },
+  async qrQuote(qr) { await ms(500, 800); return { quote_id: 'q' + rid(), amount_rub: '700.00', merchant_name: 'ООО «Ромашка»', payment_type: 'nspk', amount: '9.13', asset: 'USDT', rate: '76.67', expires_at: later(30) }; },
+  async qrWorldQuote(qr, amount) { await ms(500, 800); const rate = 24916.94; return { quote_id: 'a' + rid(), country: 'VN', currency: 'VND', fiat_amount: String(amount), merchant_name: 'PHO 24', amount: (amount / rate).toFixed(2), asset: 'USDT', rate: String(rate), expires_at: later(120) }; },
+  async pay(q, world) { await ms(700, 1000); DEMO.bal.USDT -= Number(q.amount);
+    DEMO.hist.unshift(world ? { id: rid(), kind: 'qr', title: q.merchant_name, sub: 'QR · ' + COUNTRIES[q.country][1] + ' · ' + num(q.fiat_amount, 0) + ' ' + q.currency, amount: -q.amount, asset: 'USDT', at: now(), d: { 'Сумма продавцу': num(q.fiat_amount, 0) + ' ' + q.currency, 'Курс': num(q.rate) + ' ' + q.currency + ' за 1 USDT' } }
+                            : { id: rid(), kind: 'qr', title: q.merchant_name, sub: 'QR СБП · ' + num(q.amount_rub, 0) + ' ₽', amount: -q.amount, asset: 'USDT', at: now(), d: { 'Сумма': num(q.amount_rub) + ' ₽', 'Курс': num(q.rate) + ' ₽ за 1 USDT' } });
+    await ms(900, 1300); return { status: 'completed' }; },
+  async cards() { await ms(100, 200); return DEMO.cards; },
+  async issueCard(product) { await ms(900, 1300); const p = DEMO.me.card_products.find(x => x.product === product);
+    const c = { card_id: 12, client_ref: 'tg-demo', product, apple_pay: p.apple_pay, last4: '4242', status: 'inactive', balance: '0.00', ops: [] };
+    DEMO.cards = [c]; DEMO.bal.USDT -= Number(p.issue);
+    DEMO.hist.unshift({ id: rid(), kind: 'card', title: 'Выпуск карты', sub: 'Карта •4242', amount: -Number(p.issue), asset: 'USDT', at: now(), d: { 'Карта': (product === 'sg' ? 'Сингапур' : 'США') + ' •4242' } });
+    return { status: 'completed', card: c }; },
+  async topUpCard(c, amount) { await ms(900, 1300); const p = DEMO.me.card_products.find(x => x.product === c.product); const fee = Math.ceil(amount * p.topup_fee_pct) / 100;
+    c.balance = (Number(c.balance) + Number(amount)).toFixed(2); c.status = c.status === 'inactive' ? 'active' : c.status; DEMO.bal.USDT -= amount + fee;
+    c.ops.unshift({ type: 'topup', merchant: 'Пополнение', amount: '+' + num(amount), at: now() });
+    DEMO.hist.unshift({ id: rid(), kind: 'card', title: 'Пополнение карты', sub: 'Карта •' + c.last4, amount: -(amount + fee), asset: 'USDT', at: now(), d: { 'На карту': usd(amount), 'Комиссия': num(fee) + ' USDT' } });
+    return { status: 'completed', fee: fee.toFixed(2), total: (amount + fee).toFixed(2) }; },
+  async withdrawCard(c, amount) { await ms(900, 1300); const fee = amount < 1 ? 0 : Math.ceil(amount * 2) / 100; c.balance = (Number(c.balance) - amount).toFixed(2); DEMO.bal.USDT += amount - fee;
+    c.ops.unshift({ type: 'withdraw', merchant: 'Вывод на баланс', amount: '−' + num(amount), at: now() });
+    DEMO.hist.unshift({ id: rid(), kind: 'card', title: 'Вывод с карты', sub: 'Карта •' + c.last4, amount: amount - fee, asset: 'USDT', at: now(), d: { 'С карты': usd(amount), 'Комиссия 2%': num(fee) + ' USDT' } });
+    return { status: 'completed', fee: fee.toFixed(2), total: (amount - fee).toFixed(2) }; },
+  async freeze(c, on) { await ms(500, 800); c.status = on ? 'frozen' : (Number(c.balance) > 0 ? 'active' : 'inactive'); return c; },
+  async cardDetails(c) { await ms(500, 800); return { card_id: c.card_id, url: null, expires_at: later(60) }; },
+  async history() { await ms(100, 200); return DEMO.hist.slice().sort((a, b) => new Date(b.at) - new Date(a.at)); },
+};
+window.WLAPI = WLAPI;
+
+/* ---------- стек экранов ---------- */
+const stack = [];
+let host;
+function page(title, body, o = {}) {
+  host = host || document.body;
+  const el = document.createElement('div');
+  el.className = 'ss';
+  el.innerHTML = '<header class="ss-h"><button class="ss-back" type="button" aria-label="Назад">' + I.back + '</button><h2>' + esc(title) + '</h2><span>' + (o.right || '') + '</span></header>'
+    + '<main class="ss-m">' + body + '</main>' + (o.foot ? '<footer class="ss-f">' + o.foot + '</footer>' : '');
+  el.querySelector('.ss-back').addEventListener('click', back);
+  el.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a && o.on && o.on[a.dataset.a]) { haptic(); o.on[a.dataset.a](a, e, el); } });
+  if (o.replace) { const p = stack.pop(); if (p) { p.o.close && p.o.close(); p.el.remove(); } }
+  if (o.root != null) while (stack.length > o.root) { const p = stack.pop(); p.o.close && p.o.close(); p.el.remove(); }
+  host.appendChild(el); stack.push({ el, o });
+  if (o.replace || o.root != null) el.classList.add('in'); else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+  o.mount && o.mount(el);
+  syncBack();
+  return el;
+}
+function back() {
+  const p = stack.pop(); if (!p) return;
+  p.o.close && p.o.close();
+  p.el.classList.remove('in'); p.el.classList.add('out'); setTimeout(() => p.el.remove(), 320);
+  syncBack();
+}
+function closeAll() { while (stack.length) back(); }
+const rootOf = () => (stack[0] && stack[0].o.hub ? 1 : 0); // экраны результата возвращают к «Сервисам» или на главную
+let tgBackBound = false;
+function syncBack() {
+  const t = tg(); if (!t || !t.BackButton) return;
+  if (!tgBackBound) { t.BackButton.onClick(back); tgBackBound = true; }
+  stack.length ? t.BackButton.show() : t.BackButton.hide();
+}
+function toast(text) { const t = document.createElement('div'); t.className = 'ss-toast'; t.textContent = text; document.body.appendChild(t); setTimeout(() => t.remove(), 1900); }
+function copy(text, what) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast((what || 'Скопировано') + ' ✓'), () => toast('Не удалось скопировать')); haptic(); }
+function busy(btn, on, label) { if (!btn) return; if (on) { btn.dataset.l = btn.innerHTML; btn.innerHTML = '<span class="spin"></span>' + (label || ''); btn.disabled = true; } else { btn.innerHTML = btn.dataset.l || btn.innerHTML; btn.disabled = false; } }
+function qrSvg(text) {
+  if (!window.qrcode) return '';
+  const q = window.qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+  return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#111"/></svg>';
+}
+function countdown(el, iso, onEnd) {
+  const box = el.querySelector('.ss-timer'); if (!box) return () => {};
+  const tick = () => { const s = Math.max(0, Math.round((new Date(iso) - Date.now()) / 1000));
+    box.querySelector('b').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    if (!s) { clearInterval(t); box.classList.add('end'); onEnd && onEnd(); } };
+  const t = setInterval(tick, 1000); tick(); return () => clearInterval(t);
+}
+const row = (ico, title, sub, val, act, extra = '') => '<button class="ss-row ' + extra + '" type="button"' + (act ? ' data-a="' + act + '"' : '') + '>' + ico + '<span class="t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (val ? '<span class="v">' + val + '</span>' : '') + (act ? '<span class="chev">' + I.chev + '</span>' : '') + '</button>';
+const kv = (k, v, cls = '') => '<div class="ss-kv ' + cls + '"><span>' + k + '</span><b>' + v + '</b></div>';
+const ico = (svg, extra = '') => '<span class="ss-ico" ' + extra + '>' + svg + '</span>';
+const status = (kind, title, text) => '<div class="ss-st ' + kind + '"><div class="ic">' + (kind === 'ok' ? I.check : kind === 'bad' ? I.x : I.load) + '</div><h3>' + title + '</h3><p>' + text + '</p></div>';
+const note = (text, warn) => '<div class="ss-note ' + (warn ? 'warn' : '') + '">' + (warn ? I.warn : I.info) + '<div>' + text + '</div></div>';
+const sec = t => '<div class="ss-sec">' + t + '</div>';
+const card = (html, pad) => '<div class="ss-card' + (pad ? ' ss-pad' : '') + '">' + html + '</div>';
+
+/* ---------- Сервисы: все разделы API ---------- */
+async function services() {
+  const me = await WLAPI.me();
+  const tiles = [
+    ['deposit', I.down, 'Пополнить', 'USDT в 5 сетях, BTC'],
+    ['withdraw', I.up, 'Вывести', 'на любой адрес в сети', !me.can_withdraw],
+    ['qr', I.qr, 'Оплата по QR', 'за рубежом и в России', !(me.can_pay_qr_world || me.can_pay_qr)],
+    ['cards', I.card, 'Карта', 'виртуальная, в долларах', !me.can_issue_cards],
+  ].map(t => '<button class="ss-tile" type="button" data-a="' + t[0] + '"' + (t[4] ? ' disabled style="opacity:.45"' : '') + '>' + ico(t[1]) + '<span><b>' + t[2] + '</b><small>' + t[3] + '</small></span></button>').join('');
+  page('Сервисы', '<div class="ss-grid">' + tiles + '</div>'
+    + sec('Оплата по QR') + card(
+        row(ico(I.globe), 'QR за рубежом', me.qr_world_countries.length + ' стран, в местной валюте', me.can_pay_qr_world ? '' : '<span class="ss-tag">скоро</span>', 'qr')
+      + row(ico(I.ru), 'QR СБП в России', 'магазины и сайты, в рублях', me.can_pay_qr ? '' : '<span class="ss-tag">скоро</span>', 'qr')
+      + row(ico(I.list), 'Страны для QR', me.qr_world_countries.slice(0, 4).map(c => COUNTRIES[c][0]).join(' ') + ' и ещё ' + (me.qr_world_countries.length - 4), '', 'countries'))
+    + sec('Ещё') + card(
+        row(ico(I.clock), 'История', 'все операции и чеки', '', 'history')
+      + row(ico(I.user), 'Профиль', 'поддержка, документы, тема', '', 'profile')),
+    { hub: true, on: { deposit, withdraw, qr: () => qr(), cards, countries, history, profile } });
+}
+
+/* ---------- Пополнить ---------- */
+function deposit() {
+  const nets = ['TRON', 'BSC', 'ETH', 'TON', 'SOL'];
+  page('Пополнить', sec('USDT') + card(nets.map(n => row(coinIco('USDT'), NET[n][0], NET[n][1] + (n === 'TRON' ? ' · на точную сумму' : ' · постоянный адрес'), n === 'TRON' ? '<span class="ss-tag">25 мин</span>' : '', 'n_' + n)).join(''))
+    + sec('Bitcoin') + card(row(coinIco('BTC'), 'Bitcoin', 'BTC · зачисление после 3 подтверждений', '', 'n_BTC'))
+    + note('Пополнение приходит на ваш баланс автоматически, обычно за пару минут. Комиссии за пополнение нет'),
+    { on: Object.fromEntries([...nets, 'BTC'].map(n => ['n_' + n, () => n === 'TRON' ? depositTron() : depositAddr(n)])) });
+}
+async function depositAddr(net) {
+  const asset = net === 'BTC' ? 'BTC' : 'USDT';
+  const el = page(NET[net][0], '<div class="ss-st wait" style="padding-top:80px"><div class="ic">' + I.load + '</div><p style="margin-top:14px">Готовим адрес…</p></div>');
+  const r = await WLAPI.clientAddress(net);
+  el.querySelector('.ss-m').innerHTML = card('<div class="ss-pad" style="text-align:center"><div class="ss-qr">' + qrSvg(r.address) + '</div>'
+      + '<div class="ss-mut" style="font-size:13px;margin-top:8px">Ваш адрес ' + asset + ' · ' + NET[net][1] + '</div><div class="ss-addr">' + esc(r.address) + '</div></div>')
+    + '<div class="ss-copy"><button class="ss-btn" type="button" data-a="copy">' + I.copy + 'Скопировать</button><button class="ss-btn ghost" type="button" data-a="share" style="width:64px;flex:none">' + I.share + '</button></div>'
+    + card(kv('Сеть', NET[net][0] + ' (' + NET[net][1] + ')') + kv('Минимум', r.min_deposit + ' ' + asset) + kv('Комиссия', '0 ' + asset)).replace('ss-card', 'ss-card" style="margin-top:14px')
+    + note('Отправляйте только <b>' + asset + '</b> в сети <b>' + NET[net][1] + '</b>. Перевод меньше ' + r.min_deposit + ' ' + asset + ' или в другой сети не зачислится', true)
+    + note('Адрес постоянный: его можно сохранить и пополнять в любое время');
+  const on = { copy: () => copy(r.address, 'Адрес скопирован'), share: () => { if (navigator.share) navigator.share({ text: r.address }).catch(() => {}); else copy(r.address, 'Адрес скопирован'); } };
+  el.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a && on[a.dataset.a]) on[a.dataset.a](); });
+}
+function depositTron() {
+  const el = page('TRON · USDT', '<div class="ss-hero"><div class="lbl">Сколько хотите внести</div></div>'
+    + '<label class="ss-field"><div class="ss-in big"><input inputmode="decimal" placeholder="0" data-amt><span class="suf">USDT</span></div></label>'
+    + '<div class="ss-chips">' + [10, 50, 100, 500].map(v => '<button class="ss-chip" type="button" data-a="q" data-v="' + v + '">' + v + '</button>').join('') + '</div>'
+    + note('В сети TRON мы выдаём адрес под конкретную сумму. Переведите ровно её, с копейками, в течение 25 минут'),
+    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Получить реквизиты</button>',
+      mount: el => { const i = el.querySelector('[data-amt]'), b = el.querySelector('[data-a=go]'); i.addEventListener('input', () => { b.disabled = !(Number(i.value.replace(',', '.')) >= 1); }); setTimeout(() => i.focus(), 350); },
+      on: { q: (a, e, el) => { const i = el.querySelector('[data-amt]'); i.value = a.dataset.v; i.dispatchEvent(new Event('input')); },
+            go: async (b, e, el) => { busy(b, true); const r = await WLAPI.exactDeposit(Number(el.querySelector('[data-amt]').value.replace(',', '.'))); busy(b, false); tronPay(r); } } });
+}
+function tronPay(r) {
+  let stop;
+  page('Переведите USDT', '<div class="ss-hero"><div class="lbl">Ровно эта сумма</div><div class="amt">' + esc(r.amount) + ' <span style="font-size:.5em">USDT</span></div><div class="sub">вы просили ' + esc(r.requested) + ', знаки после запятой помогают узнать ваш перевод</div></div>'
+    + '<div class="ss-timer"><i></i>Осталось <b>25:00</b></div>'
+    + card('<div class="ss-pad" style="text-align:center"><div class="ss-qr" style="width:176px;height:176px">' + qrSvg(r.address) + '</div><div class="ss-mut" style="font-size:13px;margin-top:6px">Адрес TRON (TRC-20)</div><div class="ss-addr">' + esc(r.address) + '</div></div>').replace('ss-card', 'ss-card" style="margin-top:14px')
+    + '<div class="ss-copy"><button class="ss-btn" type="button" data-a="ca">' + I.copy + 'Адрес</button><button class="ss-btn ghost" type="button" data-a="cs">' + I.copy + 'Сумму</button></div>'
+    + note('Другая сумма, другой адрес или перевод после срока сами не зачислятся: их разбирает поддержка по хешу транзакции', true),
+    { replace: true, mount: el => { stop = countdown(el, r.expires_at, () => { el.querySelector('.ss-timer').innerHTML = '<i></i>Время вышло, запросите новые реквизиты'; }); }, close: () => stop && stop(),
+      on: { ca: () => copy(r.address, 'Адрес скопирован'), cs: () => copy(r.amount, 'Сумма скопирована') } });
+}
+
+/* ---------- Вывести ---------- */
+async function withdraw() {
+  const bal = (await WLAPI.balances()).filter(b => DEMO.withdraw[b.asset] && b.amount > 0);
+  page('Вывести', sec('Что выводим') + (bal.length ? card(bal.map(b => row(coinIco(b.asset), b.asset, 'доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4), usd(b.usd), 'a_' + b.asset)).join('')) : '<div class="ss-empty">На балансе пока пусто</div>')
+    + note('Вывод уходит в блокчейн. Отменить его после подтверждения нельзя, поэтому адрес проверяем дважды'),
+    { on: Object.fromEntries(bal.map(b => ['a_' + b.asset, () => withdrawForm(b)])) });
+}
+function withdrawForm(b) {
+  const nets = DEMO.withdraw[b.asset]; let net = nets[0];
+  const memo = n => n === 'TON' || n === 'SOL';
+  const el = page('Вывести ' + b.asset, sec('Сеть') + '<div class="ss-seg">' + nets.map((n, i) => '<button class="ss-chip' + (i ? '' : ' on') + '" type="button" data-a="net" data-n="' + n + '">' + NET[n][1] + '</button>').join('') + '</div>'
+    + '<label class="ss-field"><span>Адрес получателя</span><div class="ss-in"><textarea rows="1" placeholder="Вставьте адрес" data-addr></textarea><button type="button" data-a="paste">Вставить</button></div></label>'
+    + '<label class="ss-field" data-memo style="display:none"><span>Комментарий (memo), если просит биржа</span><div class="ss-in"><input placeholder="необязательно" data-m></div></label>'
+    + '<label class="ss-field"><span>Сумма</span><div class="ss-in"><input inputmode="decimal" placeholder="0" data-amt><span class="suf">' + b.asset + '</span><button type="button" data-a="max">Макс</button></div></label>'
+    + '<div class="ss-hint" data-h>Доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset + '</div>'
+    + card(kv('Комиссия сети', '<span data-fee>—</span>') + kv('Спишется с баланса', '<span data-tot>—</span>', 'tot')).replace('ss-card', 'ss-card" style="margin-top:16px'),
+    { foot: '<button class="ss-btn" type="button" data-a="next" disabled>Продолжить</button>',
+      mount: el => { el.addEventListener('input', () => recalc(el)); },
+      on: { net: (a, e, el) => { net = a.dataset.n; el.querySelectorAll('[data-a=net]').forEach(x => x.classList.toggle('on', x === a)); el.querySelector('[data-memo]').style.display = memo(net) ? '' : 'none'; recalc(el); },
+            paste: async (a, e, el) => { try { el.querySelector('[data-addr]').value = await navigator.clipboard.readText(); recalc(el); } catch (_) { toast('Разрешите доступ к буферу или вставьте вручную'); } },
+            max: (a, e, el) => { const f = b.asset === 'USDT' ? (DEMO.wfee[net] || 0) : 0; el.querySelector('[data-amt]').value = Math.max(0, b.amount - f).toFixed(b.asset === 'USDT' ? 2 : 4); recalc(el); },
+            next: async (btn, e, el) => { busy(btn, true); const p = { asset: b.asset, network: net, address: el.querySelector('[data-addr]').value.trim(), amount: el.querySelector('[data-amt]').value.replace(',', '.'), memo: el.querySelector('[data-m]').value.trim() || null };
+              const est = await WLAPI.estimateWithdrawal(p); busy(btn, false); withdrawConfirm(p, est); } } });
+  let tmr;
+  function recalc(el) {
+    clearTimeout(tmr);
+    const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')), addr = el.querySelector('[data-addr]').value.trim();
+    const fee = DEMO.wfee[net] || 0, tot = a + (b.asset === 'USDT' ? fee : 0), h = el.querySelector('[data-h]');
+    el.querySelector('[data-fee]').textContent = a ? '~' + num(fee, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset : '—';
+    el.querySelector('[data-tot]').textContent = a ? num(tot, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset : '—';
+    const over = tot > b.amount; h.classList.toggle('bad', over); h.textContent = over ? 'Не хватает: доступно ' + num(b.amount) + ' ' + b.asset : 'Доступно ' + num(b.amount, b.asset === 'USDT' ? 2 : 4) + ' ' + b.asset;
+    el.querySelector('[data-a=next]').disabled = !(a > 0 && addr.length > 20 && !over);
+  }
+}
+function withdrawConfirm(p, est) {
+  page('Проверьте вывод', '<div class="ss-hero"><div class="lbl">Получатель получит</div><div class="amt">' + num(p.amount, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset + '</div></div>'
+    + card(kv('Сеть', NET[p.network][0] + ' (' + NET[p.network][1] + ')') + kv('Адрес', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(p.address) + '</span>') + (p.memo ? kv('Memo', esc(p.memo)) : '') + kv('Комиссия сети', num(est.fee, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset) + kv('Спишется', num(est.total, p.asset === 'USDT' ? 2 : 4) + ' ' + p.asset, 'tot'))
+    + note('После подтверждения вывод нельзя отменить. Если перевод не уйдёт, деньги вернутся на баланс сами', true),
+    { foot: '<button class="ss-btn" type="button" data-a="go">Подтвердить вывод</button>',
+      on: { go: async btn => { busy(btn, true); await WLAPI.createWithdrawal(p); withdrawStatus(p); } } });
+}
+async function withdrawStatus(p) {
+  const el = page('Вывод', status('wait', 'Отправляем', num(p.amount, 2) + ' ' + p.asset + ' уходят в сеть ' + NET[p.network][1] + '. Обычно это занимает пару минут'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
+  const r = await WLAPI.withdrawalStatus();
+  if (!el.isConnected) return;
+  el.querySelector('.ss-m').innerHTML = status('ok', 'Отправлено', num(p.amount, 2) + ' ' + p.asset + ' ушли на ' + esc(short(p.address))) + card(kv('Транзакция', '<span style="font-family:ui-monospace,monospace;font-size:13px">' + esc(r.tx_hash) + '</span>')).replace('ss-card', 'ss-card" style="margin-top:22px');
+  haptic('ok');
+}
+
+/* ---------- Оплата по QR ---------- */
+const DEMO_QR = { world: '00020101021238570010A000000727012700069704220113PHO24SAIGON0208QRIBFTTA5303704540058025VN5906PHO 246006HCMC6304A1B2', ru: 'https://qr.nspk.ru/AS10003P3RH0LJ2A9ROO038L6NT5RU1M?type=02&bank=100000000111&sum=70000&cur=RUB&crc=AB75' };
+function qrKind(s) { s = (s || '').trim(); if (/^https?:\/\/qr\.nspk\.ru\//i.test(s) || /^ST0001[0-9]\|/.test(s)) return 'ru'; if (/^0002\d{2}01/.test(s)) return 'world'; return null; }
+async function qr(raw) {
+  const me = await WLAPI.me();
+  if (raw) return routeQr(raw, me);
+  const t = tg();
+  if (t && t.showScanQrPopup && t.isVersionAtLeast && t.isVersionAtLeast('6.4')) {
+    t.showScanQrPopup({ text: 'Наведите камеру на QR-код продавца' }, data => { if (qrKind(data)) { t.closeScanQrPopup(); routeQr(data, me); return true; } return false; });
+    return;
+  }
+  page('Оплата по QR', '<div class="ss-scan"><i></i></div><p class="ss-pmut" style="text-align:center;margin:14px 0 4px">Наведите камеру на QR-код продавца</p>'
+    + sec('Попробовать на примере') + card(
+        row('<span class="ss-ico ss-flag">🇻🇳</span>', 'Кафе во Вьетнаме', 'QR без суммы: введёте в донгах', '', 'w', me.can_pay_qr_world ? '' : 'off')
+      + row('<span class="ss-ico ss-flag">🇷🇺</span>', 'Магазин в России', 'QR СБП на 700 ₽', me.can_pay_qr ? '' : '<span class="ss-tag">скоро</span>', 'r', me.can_pay_qr ? '' : 'off'))
+    + note('В Telegram здесь откроется камера. Страна и валюта определяются по самому QR'),
+    { on: { w: () => routeQr(DEMO_QR.world, me), r: () => routeQr(DEMO_QR.ru, me) } });
+}
+function routeQr(s, me) {
+  const k = qrKind(s);
+  if (k === 'ru' && !me.can_pay_qr) return page('Оплата по QR', status('bad', 'Пока недоступно', 'Оплата QR СБП ещё не подключена. Скоро появится'));
+  if (k === 'world' && !me.can_pay_qr_world) return page('Оплата по QR', status('bad', 'Пока недоступно', 'Оплата QR за рубежом ещё не подключена'));
+  if (!k) return page('Оплата по QR', status('bad', 'Не узнали QR', 'Это не платёжный QR-код. Попробуйте другой'));
+  k === 'ru' ? quoteRu(s) : worldAmount(s);
+}
+function worldAmount(s) {
+  const c = COUNTRIES.VN;
+  page('Сумма к оплате', '<div class="ss-hero"><div class="lbl">' + c[0] + ' PHO 24 · ' + c[1] + '</div></div>'
+    + '<label class="ss-field"><div class="ss-in big"><input inputmode="numeric" placeholder="0" data-amt><span class="suf">' + c[2] + '</span></div></label>'
+    + '<div class="ss-hint">В этом QR нет суммы. Введите её в местной валюте, как в чеке</div>',
+    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Рассчитать</button>',
+      mount: el => { const i = el.querySelector('[data-amt]'), b = el.querySelector('[data-a=go]'); i.addEventListener('input', () => { i.value = i.value.replace(/[^\d]/g, ''); b.disabled = !(Number(i.value) > 0); }); setTimeout(() => i.focus(), 350); },
+      on: { go: async (b, e, el) => { busy(b, true); const q = await WLAPI.qrWorldQuote(s, Number(el.querySelector('[data-amt]').value)); busy(b, false); quote(q, true); } } });
+}
+async function quoteRu(s) {
+  const el = page('Оплата по QR', '<div class="ss-st wait" style="padding-top:80px"><div class="ic">' + I.load + '</div><p style="margin-top:14px">Узнаём сумму и курс…</p></div>');
+  const q = await WLAPI.qrQuote(s); if (!el.isConnected) return; quote(q, false, true);
+}
+function quote(q, world, replace) {
+  let stop;
+  const head = world ? num(q.fiat_amount, 0) + ' ' + q.currency : num(q.amount_rub) + ' ₽';
+  const who = world ? COUNTRIES[q.country][0] + ' ' + esc(q.merchant_name) : esc(q.merchant_name || 'Получатель по QR');
+  page('Подтвердите оплату', '<div class="ss-hero"><div class="lbl">' + who + '</div><div class="amt">' + head + '</div><div class="sub">спишется <b>' + num(q.amount) + ' USDT</b></div></div>'
+    + '<div class="ss-timer"><i></i>Курс держим <b>' + (world ? '2:00' : '0:30') + '</b></div>'
+    + card(kv('Получатель', esc(q.merchant_name || '—')) + (world ? kv('Страна', COUNTRIES[q.country][1]) : kv('Тип', 'QR СБП')) + kv('Курс', num(q.rate) + ' ' + (world ? q.currency : '₽') + ' за 1 USDT') + kv('Спишется', num(q.amount) + ' USDT', 'tot')).replace('ss-card', 'ss-card" style="margin-top:14px')
+    + (world ? note('Цена зафиксирована до оплаты. Комиссия уже внутри курса') : ''),
+    { replace, foot: '<button class="ss-btn" type="button" data-a="pay">Оплатить ' + num(q.amount) + ' USDT</button>',
+      mount: el => { stop = countdown(el, q.expires_at, () => { const b = el.querySelector('[data-a=pay]'); b.textContent = 'Обновить курс'; b.dataset.a = 'again'; }); }, close: () => stop && stop(),
+      on: { pay: async btn => { stop && stop(); busy(btn, true); payStatus(q, world); },
+            again: async btn => { busy(btn, true); const nq = world ? await WLAPI.qrWorldQuote('', Number(q.fiat_amount)) : await WLAPI.qrQuote(''); quote(nq, world, true); } } });
+}
+async function payStatus(q, world) {
+  const el = page('Оплата', status('wait', 'Платим', 'Резервируем ' + num(q.amount) + ' USDT и отправляем продавцу'), { root: rootOf(), foot: '<button class="ss-btn ghost" type="button" data-a="done">Готово</button>', on: { done: closeAll } });
+  const r = await WLAPI.pay(q, world); if (!el.isConnected) return;
+  el.querySelector('.ss-m').innerHTML = status('ok', 'Оплачено', (world ? num(q.fiat_amount, 0) + ' ' + q.currency : num(q.amount_rub) + ' ₽') + ' · ' + esc(q.merchant_name))
+    + card(kv('Списано', num(q.amount) + ' USDT') + kv('Курс', num(q.rate) + ' ' + (world ? q.currency : '₽') + ' за 1 USDT') + kv('Время', new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }))).replace('ss-card', 'ss-card" style="margin-top:22px');
+  haptic('ok');
+}
+async function countries() {
+  const me = await WLAPI.me();
+  page('Страны для QR', card(me.qr_world_countries.map(c => row('<span class="ss-ico ss-flag">' + COUNTRIES[c][0] + '</span>', COUNTRIES[c][1], 'платите в ' + COUNTRIES[c][2], '')).join('')) + note('Курс и итоговая цена видны до оплаты. В отдельных странах и на малых суммах итог может быть выше, до 6%'));
+}
+
+/* ---------- Карты ---------- */
+const PROD = { sg: ['Сингапур', 'Apple Pay и Google Pay'], us: ['США', 'без Apple Pay'] };
+const STAT = { issuing: ['выпускается', 'warn'], inactive: ['ждёт пополнения', 'warn'], active: ['активна', 'ok'], frozen: ['заморожена', ''], closed: ['закрыта', 'bad'], failed: ['не выпущена', 'bad'] };
+const cardVis = (c, sm) => '<div class="ss-cardv' + (sm ? ' sm' : '') + (c.status === 'frozen' ? ' frozen' : '') + '"><div class="top"><span>Ваш Wallet</span><small>VIRTUAL</small></div>' + (sm ? '' : '<div class="chip"></div>')
+  + '<div class="num">•••• •••• •••• ' + esc(c.last4) + '</div><div class="bot"><div><small>Баланс</small><b>' + usd(c.balance) + '</b></div><small>' + PROD[c.product][0] + '</small></div></div>';
+async function cards() {
+  const list = await WLAPI.cards();
+  if (list.length) return cardView(list[0], {});
+  const me = await WLAPI.me();
+  page('Карта', '<div class="ss-cardv" style="margin-top:6px"><div class="top"><span>Ваш Wallet</span><small>VIRTUAL</small></div><div class="chip"></div><div class="num">•••• •••• •••• ····</div><div class="bot"><div><small>Карта в долларах</small><b>USD</b></div></div></div>'
+    + '<p class="ss-pmut" style="margin:16px 4px 0;font-size:14px">Платите онлайн и в магазинах по всему миру. Пополнение из USDT, заморозка в один тап</p>'
+    + sec('Выберите карту') + card(me.card_products.map(p => row(ico(I.card), PROD[p.product][0], PROD[p.product][1] + ' · пополнение ' + String(p.topup_fee_pct).replace('.', ',') + '%', p.status === 'available' ? num(p.issue) + ' USDT' : '<span class="ss-tag">скоро</span>', p.status === 'available' ? 'p_' + p.product : '')).join(''))
+    + note('Проверку личности держатель проходит на странице эмитента карты'),
+    { on: Object.fromEntries(me.card_products.map(p => ['p_' + p.product, () => issue(p)])) });
+}
+function issue(p) {
+  page('Выпуск карты', '<div class="ss-hero"><div class="lbl">Карта ' + PROD[p.product][0] + '</div><div class="amt">' + num(p.issue) + ' USDT</div><div class="sub">разово, за выпуск</div></div>'
+    + card(kv('Пополнение', String(p.topup_fee_pct).replace('.', ',') + '% сверху') + kv('Вывод с карты', p.product === 'sg' ? '2% от суммы' : 'нет') + kv('Apple Pay, Google Pay', p.apple_pay ? 'есть' : 'нет') + kv('Первое пополнение', 'от $10'))
+    + note('Первое пополнение активирует карту. Спишем ' + num(p.issue) + ' USDT с баланса. Если выпуск не состоится, деньги вернутся'),
+    { foot: '<button class="ss-btn" type="button" data-a="go">Выпустить за ' + num(p.issue) + ' USDT</button>',
+      on: { go: async btn => { busy(btn, true); const r = await WLAPI.issueCard(p.product); haptic('ok'); cardView(r.card, { root: rootOf(), fresh: true }); } } });
+}
+function cardView(c, v) {
+  const fresh = v.fresh;
+  const ops = c.ops || [];
+  const st = STAT[c.status] || [c.status, ''];
+  const el = page('Карта •' + c.last4, (fresh ? note('Карта выпущена. Пополните её от $10, чтобы активировать') : '') + '<div style="margin-top:' + (fresh ? 14 : 6) + 'px">' + cardVis(c) + '</div>'
+    + '<div style="text-align:center;margin-top:12px"><span class="ss-tag ' + st[1] + '" style="margin:0">' + st[0] + '</span></div>'
+    + '<div class="ss-acts"><button class="ss-act" type="button" data-a="top"' + (c.status === 'frozen' ? ' disabled' : '') + '><i>' + I.plus + '</i>Пополнить</button>'
+    + '<button class="ss-act" type="button" data-a="wd"' + (c.product === 'us' || c.status === 'inactive' ? ' disabled' : '') + '><i>' + I.up + '</i>Вывести</button>'
+    + '<button class="ss-act" type="button" data-a="det"><i>' + I.eye + '</i>Реквизиты</button>'
+    + '<button class="ss-act" type="button" data-a="frz"><i>' + I.snow + '</i>' + (c.status === 'frozen' ? 'Разморозить' : 'Заморозить') + '</button></div>'
+    + sec('Операции по карте') + (ops.length ? card(ops.map(o => row(ico(o.type === 'topup' ? I.plus : o.type === 'withdraw' ? I.up : I.card), esc(o.merchant), new Date(o.at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), o.amount + ' $', '')).join('')) : '<div class="ss-empty" style="padding:24px">Покупок пока нет</div>')
+    + note('Коды подтверждения покупок (3-D Secure) и привязки к Apple Pay придут сообщением в этот бот'),
+    { root: v.root, replace: v.replace,
+      on: { top: () => cardTop(c), wd: () => cardWd(c), det: btn => cardDet(c, btn),
+            frz: async btn => { busy(btn, true); await WLAPI.freeze(c, c.status !== 'frozen'); haptic('ok'); toast(c.status === 'frozen' ? 'Карта заморожена' : 'Карта разморожена'); cardView(c, { replace: true }); } } });
+  return el;
+}
+function cardTop(c) {
+  const p = DEMO.me.card_products.find(x => x.product === c.product), first = c.status === 'inactive', min = first ? 10 : 1;
+  page('Пополнить карту', cardVis(c, true) + '<label class="ss-field"><div class="ss-in big"><span class="suf" style="opacity:1">$</span><input inputmode="decimal" placeholder="0" data-amt></div></label>'
+    + '<div class="ss-chips">' + [10, 50, 100, 300].map(v => '<button class="ss-chip" type="button" data-a="q" data-v="' + v + '">$' + v + '</button>').join('') + '</div>'
+    + card(kv('Комиссия ' + String(p.topup_fee_pct).replace('.', ',') + '%', '<span data-fee>—</span>') + kv('Спишется с баланса', '<span data-tot>—</span>', 'tot')).replace('ss-card', 'ss-card" style="margin-top:16px')
+    + (first ? note('Первое пополнение от $10 активирует карту. Эмитент подтверждает это за несколько минут') : ''),
+    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Пополнить</button>',
+      mount: el => { const i = el.querySelector('[data-amt]'); i.addEventListener('input', () => calc(el)); setTimeout(() => i.focus(), 350); },
+      on: { q: (a, e, el) => { el.querySelector('[data-amt]').value = a.dataset.v; calc(el); },
+            go: async (btn, e, el) => { busy(btn, true); const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')); const r = await WLAPI.topUpCard(c, a); haptic('ok');
+              page('Карта', status('ok', 'Пополнено', usd(a) + ' на карте •' + c.last4) + card(kv('Комиссия', num(r.fee) + ' USDT') + kv('Списано', num(r.total) + ' USDT', 'tot')).replace('ss-card', 'ss-card" style="margin-top:22px'),
+                { replace: true, foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: () => cardView(c, { root: rootOf() }) } }); } } });
+  function calc(el) { const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')) || 0, fee = Math.ceil(a * p.topup_fee_pct) / 100;
+    el.querySelector('[data-fee]').textContent = a ? num(fee) + ' USDT' : '—'; el.querySelector('[data-tot]').textContent = a ? num(a + fee) + ' USDT' : '—';
+    el.querySelector('[data-a=go]').disabled = !(a >= min && a + fee <= DEMO.bal.USDT); }
+}
+function cardWd(c) {
+  page('Вывести с карты', cardVis(c, true) + '<label class="ss-field"><div class="ss-in big"><span class="suf" style="opacity:1">$</span><input inputmode="decimal" placeholder="0" data-amt><button type="button" data-a="all">Всё</button></div></label>'
+    + card(kv('Комиссия 2%', '<span data-fee>—</span>') + kv('Придёт на баланс', '<span data-tot>—</span>', 'tot')).replace('ss-card', 'ss-card" style="margin-top:16px')
+    + note('Деньги вернутся на ваш баланс в USDT. Вывод меньше $1 возможен только всем остатком и без комиссии'),
+    { foot: '<button class="ss-btn" type="button" data-a="go" disabled>Вывести</button>',
+      mount: el => el.querySelector('[data-amt]').addEventListener('input', () => calc(el)),
+      on: { all: (a, e, el) => { el.querySelector('[data-amt]').value = c.balance; calc(el); },
+            go: async (btn, e, el) => { busy(btn, true); const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')); const r = await WLAPI.withdrawCard(c, a); haptic('ok');
+              page('Карта', status('ok', 'Выведено', num(r.total) + ' USDT вернулись на баланс'), { replace: true, foot: '<button class="ss-btn ghost" type="button" data-a="done">К карте</button>', on: { done: () => cardView(c, { root: rootOf() }) } }); } } });
+  function calc(el) { const a = Number(el.querySelector('[data-amt]').value.replace(',', '.')) || 0, fee = a < 1 ? 0 : Math.ceil(a * 2) / 100;
+    el.querySelector('[data-fee]').textContent = a ? num(fee) + ' USDT' : '—'; el.querySelector('[data-tot]').textContent = a ? num(a - fee) + ' USDT' : '—';
+    el.querySelector('[data-a=go]').disabled = !(a > 0 && a <= Number(c.balance) && (a >= 1 || a === Number(c.balance))); }
+}
+async function cardDet(c, btn) {
+  if (c.product === 'us') return toast('Для карты США реквизиты по API не выдаются');
+  busy(btn, true); const r = await WLAPI.cardDetails(c); busy(btn, false);
+  page('Реквизиты', status('', 'Страница эмитента', 'Номер карты, срок и CVV показывает эмитент на своей странице. Ссылка действует 60 секунд, через нас эти данные не проходят')
+    + '<div class="ss-timer"><i></i>Ссылка действует <b>1:00</b></div>',
+    { foot: '<button class="ss-btn" type="button" data-a="open">Открыть реквизиты</button>', mount: el => countdown(el, r.expires_at),
+      on: { open: () => r.url ? (tg() ? tg().openLink(r.url) : open(r.url)) : toast('Демо: в живом режиме откроется страница эмитента') } });
+}
+
+/* ---------- История ---------- */
+const KIND = { all: 'Все', deposit: 'Пополнения', qr: 'Оплаты', card: 'Карта', withdraw: 'Выводы' };
+async function history() {
+  const all = await WLAPI.history(); let f = 'all';
+  const draw = el => {
+    const items = all.filter(h => f === 'all' || h.kind === f), groups = {};
+    items.forEach(h => { const d = new Date(h.at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); (groups[d] = groups[d] || []).push(h); });
+    el.querySelector('[data-list]').innerHTML = items.length ? Object.entries(groups).map(([d, hs]) => sec(d) + card(hs.map(h => row(h.kind === 'deposit' ? ico(I.down) : h.kind === 'withdraw' ? ico(I.up) : h.kind === 'card' ? ico(I.card) : ico(I.qr), esc(h.title), esc(h.sub),
+      '<span style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount)) + '</span><small>' + h.asset + '</small>', 'h_' + h.id)).join(''))).join('') : '<div class="ss-empty">Здесь пока пусто</div>';
+  };
+  const el = page('История', '<div class="ss-seg">' + Object.entries(KIND).map(([k, v]) => '<button class="ss-chip' + (k === 'all' ? ' on' : '') + '" type="button" data-a="f" data-k="' + k + '">' + v + '</button>').join('') + '</div><div data-list></div>',
+    { on: { f: (a, e, el) => { f = a.dataset.k; el.querySelectorAll('[data-a=f]').forEach(x => x.classList.toggle('on', x === a)); draw(el); } } });
+  draw(el);
+  el.addEventListener('click', e => { const a = e.target.closest('[data-a^="h_"]'); if (!a) return; const h = all.find(x => 'h_' + x.id === a.dataset.a); h && histItem(h); });
+}
+function histItem(h) {
+  page(h.title, '<div class="ss-hero"><div class="lbl">' + esc(h.sub) + '</div><div class="amt" style="color:' + (h.amount > 0 ? '#1FA463' : 'inherit') + '">' + (h.amount > 0 ? '+' : '−') + num(Math.abs(h.amount)) + ' ' + h.asset + '</div><div class="sub">' + new Date(h.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</div></div>'
+    + card(Object.entries(h.d || {}).map(([k, v]) => kv(k, esc(v))).join('') + kv('Статус', '<span class="ss-tag ok" style="margin:0">выполнено</span>')));
+}
+
+/* ---------- Профиль ---------- */
+function profile() {
+  const u = (tg() && tg().initDataUnsafe && tg().initDataUnsafe.user) || {};
+  const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Гость';
+  page('Профиль', '<div class="ss-hero"><div class="ss-ico" style="width:72px;height:72px;margin:0 auto;border-radius:50%;font-size:28px">' + esc(name[0]) + '</div><div class="amt" style="font-size:24px;margin-top:12px">' + esc(name) + '</div><div class="sub">' + (u.username ? '@' + esc(u.username) : 'Telegram') + (WLAPI.mode === 'demo' ? ' · <span class="ss-demo">демо-данные</span>' : '') + '</div></div>'
+    + sec('Помощь') + card(row(ico(I.help), 'Поддержка', 'ответим в Telegram', '', 'sup') + row(ico(I.doc), 'Условия и AML-политика', 'документы сервиса', '', 'docs'))
+    + sec('Оформление') + card(row(ico(I.paint), 'Тема и цвет бренда', 'для демо партнёрам', '', 'theme')),
+    { on: { sup: () => toast('Партнёр укажет свою поддержку'), docs: () => toast('Партнёр подставит свои документы'), theme: () => { const b = document.querySelector('[data-ver]'); b && b.click(); } } });
+}
+
+const ROUTES = { services, deposit, withdraw, qr: () => qr(), cards, history, profile, countries };
+window.WL_open = (name, arg) => { const t = document.querySelector('.wl-tip'); if (t) t.remove(); try { localStorage.setItem('wl-tip', '1'); } catch (e) {} return (ROUTES[name] || services)(arg); };
+window.WL_closeAll = () => { while (stack.length) { const p = stack.pop(); p.o.close && p.o.close(); p.el.remove(); } syncBack(); };
+})();
+
+</script>
+<script>
 class DCLogic {
   constructor(props, rerender) { this.props = props; this.state = {}; this._r = rerender; }
   setState(p) { Object.assign(this.state, p); this._r(); }
@@ -1016,7 +3915,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletColor: screen === 'wallet' ? on : off,
       servicesColor: screen === 'services' ? on : off,
       qrRing: screen === 'qr' ? '3px solid #FFFFFF' : '3px solid transparent',
@@ -1060,7 +3959,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletColor: screen === 'wallet' ? accent : off,
       qrColor: screen === 'qr' ? accent : off,
       servicesColor: screen === 'services' ? accent : off,
@@ -1104,7 +4003,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletColor: w.color, walletBorder: w.border,
       qrColor: q.color, qrBorder: q.border,
       servicesColor: s.color, servicesBorder: s.border,
@@ -1130,7 +4029,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletBg: w.bg, walletColor: w.color,
       qrBg: q.bg, qrColor: q.color,
       servicesBg: s.bg, servicesColor: s.color,
@@ -1175,7 +4074,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletBg: w.bg, walletColor: w.color,
       qrBg: q.bg, qrColor: q.color,
       servicesBg: s.bg, servicesColor: s.color,
@@ -1207,7 +4106,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletMark: mark('wallet'),
       qrMark: mark('qr'),
       servicesMark: mark('services'),
@@ -1245,7 +4144,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletBg: w.bg, walletColor: w.color,
       qrBg: q.bg, qrColor: q.color,
       servicesBg: s.bg, servicesColor: s.color,
@@ -1294,7 +4193,7 @@ class Component extends DCLogic {
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
-      goServices: go('services'),
+      goServices: () => window.WL_open('services'),
       walletColor: col('wallet'),
       qrColor: col('qr'),
       servicesColor: col('services'),
@@ -1306,7 +4205,7 @@ class Component extends DCLogic {
 
  return Component; })()
 ];
-const META = [{"id": "noch", "title": "Ночь", "sub": "базовая, ближе всех к GoSwap", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"]}, {"id": "den", "title": "День", "sub": "светлая, банковская", "bg": "#F4F4F1", "accent": "#111114", "options": ["#111114", "#0A6E52", "#1D4ED8", "#B91C1C"]}, {"id": "terminal", "title": "Терминал", "sub": "крипто и трейдинг-сообщества", "bg": "#0A0F0D", "accent": "#39E58C", "options": ["#39E58C", "#F5C542", "#4CC9F0", "#FF7A45"]}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"]}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"]}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"]}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"]}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"]}];
+const META = [{"id": "noch", "title": "Ночь", "sub": "базовая, ближе всех к GoSwap", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 22%, #17171D)", "ico-fg": "color-mix(in srgb, var(--s-acc) 55%, #fff)", "dw": "700", "bg": "#0B0B0F", "fg": "#F4F4F6", "mut": "#8C8C99", "card": "#17171D", "cfg": "#F4F4F6", "cmut": "#8C8C99", "line": "rgba(255,255,255,.07)", "r": "20px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#17171D", "ffg": "#F4F4F6", "fbd": "1px solid rgba(255,255,255,.09)"}}, {"id": "den", "title": "День", "sub": "светлая, банковская", "bg": "#F4F4F1", "accent": "#111114", "options": ["#111114", "#0A6E52", "#1D4ED8", "#B91C1C"], "tok": {"bd": "1px solid #E6E6E0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "#F1F1EC", "ico-fg": "#111114", "dw": "700", "bg": "#F4F4F1", "fg": "#111114", "mut": "#6B6B70", "card": "#FFFFFF", "cfg": "#111114", "cmut": "#6B6B70", "line": "rgba(17,17,20,.07)", "r": "18px", "br": "14px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111114", "fbd": "1px solid #D6D6CF"}}, {"id": "terminal", "title": "Терминал", "sub": "крипто и трейдинг-сообщества", "bg": "#0A0F0D", "accent": "#39E58C", "options": ["#39E58C", "#F5C542", "#4CC9F0", "#FF7A45"], "tok": {"bd": "1px solid #2A3A32", "sh": "none", "up": "uppercase", "btn-bg": "var(--s-acc)", "btn-fg": "#0A0F0D", "btn-bd": "0", "btn-sh": "none", "ico": "transparent", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#0A0F0D", "fg": "#D8F3E4", "mut": "#6F8A7B", "card": "#0F1713", "cfg": "#D8F3E4", "cmut": "#6F8A7B", "line": "#1C2A23", "r": "4px", "br": "4px", "font": "'JetBrains Mono', ui-monospace, monospace", "disp": "'JetBrains Mono', ui-monospace, monospace", "field": "#0A0F0D", "ffg": "#D8F3E4", "fbd": "1px solid #2A3A32"}}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"], "tok": {"bd": "0", "sh": "0 6px 20px rgba(31,42,40,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F3ECE0", "fg": "#1F2A28", "mut": "#6E6A60", "card": "#FFF9F0", "cfg": "#1F2A28", "cmut": "#6E6A60", "line": "rgba(31,42,40,.08)", "r": "24px", "br": "999px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFF9F0", "ffg": "#1F2A28", "fbd": "1px solid rgba(31,42,40,.12)"}}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"], "tok": {"bd": "2px solid #111111", "sh": "3px 3px 0 #111111", "up": "uppercase", "btn-bg": "#111111", "btn-fg": "var(--s-acc)", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "#111111", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "acc", "fg": "#111111", "mut": "rgba(17,17,17,.62)", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#555555", "line": "rgba(0,0,0,.1)", "r": "14px", "br": "14px", "font": "Manrope, system-ui, sans-serif", "disp": "Unbounded, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"], "tok": {"bd": "2px solid #111111", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#111111", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "var(--s-acc)", "ico-fg": "#111111", "dw": "700", "bg": "#FFFFFF", "fg": "#111111", "mut": "#6B6B6B", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#6B6B6B", "line": "rgba(0,0,0,.12)", "r": "0px", "br": "0px", "font": "'IBM Plex Sans', system-ui, sans-serif", "disp": "'IBM Plex Sans', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(30,35,50,.07)", "up": "none", "btn-bg": "#121216", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#ECEDF0", "fg": "#121216", "mut": "#6C6F7A", "card": "#FFFFFF", "cfg": "#121216", "cmut": "#6C6F7A", "line": "rgba(18,18,22,.06)", "r": "22px", "br": "16px", "font": "Montserrat, system-ui, sans-serif", "disp": "Montserrat, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#121216", "fbd": "1px solid rgba(18,18,22,.08)"}}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, #F4F1EA)", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#1A1F1C", "fg": "#F4F1EA", "mut": "rgba(244,241,234,.6)", "card": "#F4F1EA", "cfg": "#1A1F1C", "cmut": "#6B6E68", "line": "rgba(26,31,28,.1)", "r": "20px", "br": "14px", "font": "Inter, system-ui, sans-serif", "disp": "Lora, Georgia, serif", "field": "#242A26", "ffg": "#F4F1EA", "fbd": "1px solid rgba(244,241,234,.1)"}}];
 const SPL = {"noch": "<div class=\"m\"><i></i><b>W</b></div><p>Ваш Wallet</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div class=\"w\"><span>Ваш Wallet</span></div><div class=\"bar\"><i></i></div>", "terminal": "<div class=\"t\"><p style=\"--d:0s\">&gt; wallet --boot</p><p style=\"--d:.2s\">&gt; keys ......... <b>ok</b></p><p style=\"--d:.4s\">&gt; tron node .... <b>ok</b></p><p style=\"--d:.6s\">&gt; rates ........ <b>ok</b></p><p style=\"--d:.8s\" class=\"r\">&gt; ready<span class=\"c\"></span></p></div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Ваш Wallet</p>", "plakat": "<b style=\"--r:-5deg;--d:0s\">ВАШ</b><b style=\"--r:3deg;--d:.13s\">WALLET</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<svg viewBox=\"0 0 150 112\" aria-hidden=\"true\"><circle class=\"hi\" cx=\"104\" cy=\"65\" r=\"10\"/><path pathLength=\"1\" d=\"M18 36 C17 30 21 27 27 27 L122 28 C128 28 131 31 131 37 L132 92 C132 98 128 101 122 101 L27 100 C21 100 17 97 17 91 Z\"/><path pathLength=\"1\" style=\"--d:.3s\" d=\"M98 54 L132 54 L132 76 L98 76 C92 76 89 72 89 65 C89 58 92 54 98 54 Z\"/><circle pathLength=\"1\" style=\"--d:.5s\" cx=\"101\" cy=\"65\" r=\"3.5\"/><path pathLength=\"1\" style=\"--d:.15s\" d=\"M27 27 L96 9 C101 8 104 10 105 14 L108 27\"/></svg><p><span>Ваш Wallet</span></p><div class=\"k\">РИСУЕМ КОШЕЛЁК</div>", "siyanie": "<div class=\"o\"><i></i></div><p>Ваш Wallet</p>", "rynok": "<svg viewBox=\"0 0 220 96\" aria-hidden=\"true\"><path class=\"ar\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12 L212 96 L4 96 Z\"/><path class=\"ln\" pathLength=\"1\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12\"/><circle class=\"dt\" cx=\"212\" cy=\"12\" r=\"6\"/></svg><p>Ваш Wallet</p><div class=\"k\">ОТКРЫВАЕМ</div>"};
 
 function look(scope, path) {
@@ -1347,6 +4246,13 @@ const comps = {};
 let cur = Math.max(0, META.findIndex(m => m.id === (new URLSearchParams(location.search).get('t') || store.get('wl-theme'))));
 const accentOf = i => store.get('wl-accent-' + META[i].id) || META[i].accent;
 const bgOf = i => META[i].bg || accentOf(i);
+/* токены темы для общих экранов разделов */
+function onAcc(hex) { const h = hex.replace('#', ''); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150 ? '#111111' : '#FFFFFF'; }
+function applyTokens(i) {
+  const st = document.documentElement.style, t = META[i].tok, a = accentOf(i);
+  st.setProperty('--s-acc', a); st.setProperty('--s-on-acc', onAcc(a));
+  for (const k in t) st.setProperty('--s-' + k, k === 'bg' && t[k] === 'acc' ? a : t[k]);
+}
 if (new URLSearchParams(location.search).get('t')) store.set('wl-theme', META[cur].id);  // выбор из бота запоминаем
 
 function paint() {
@@ -1358,6 +4264,7 @@ function paint() {
   document.getElementById('tpl-' + m.id).content.childNodes.forEach(n => walk(n, c.renderVals(), frag));
   app.replaceChildren(frag);
   app.querySelector('[data-ver]')?.addEventListener('click', openSheet);
+  applyTokens(cur);
   document.documentElement.style.background = document.body.style.background = bgOf(cur);
   const tg = window.Telegram?.WebApp;
   try { tg?.setHeaderColor(bgOf(cur)); tg?.setBackgroundColor(bgOf(cur)); tg?.setBottomBarColor?.(bgOf(cur)); } catch (e) {}
@@ -1379,7 +4286,7 @@ function splash(i, ms) {
   spT = setTimeout(hide, ms);
 }
 
-function setTheme(i) { cur = i; store.set('wl-theme', META[i].id); const u = new URL(location.href); u.searchParams.set('t', META[i].id); history.replaceState(null, '', u); paint(); }
+function setTheme(i) { window.WL_closeAll && window.WL_closeAll(); cur = i; store.set('wl-theme', META[i].id); const u = new URL(location.href); u.searchParams.set('t', META[i].id); history.replaceState(null, '', u); paint(); }
 function setAccent(c) { store.set('wl-accent-' + META[cur].id, c); paint(); }
 function haptic() { try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch (e) {} }
 
@@ -1404,6 +4311,13 @@ function openSheet() {
 }
 
 function fitVh() { const h = window.Telegram?.WebApp?.viewportStableHeight; document.documentElement.style.setProperty('--vh', h ? h + 'px' : window.innerHeight + 'px'); }
+/* кнопки главной ведут в общие разделы */
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.matches('[data-ver]')) return;
+  const t = b.textContent.replace(/\s+/g, ' ').trim();
+  const to = /скан/i.test(t) ? 'qr' : /пополн|ввод/i.test(t) ? 'deposit' : /вывест|вывод/i.test(t) ? 'withdraw' : /карт/i.test(t) ? 'cards' : null;
+  if (to) { haptic(); window.WL_open(to); }
+});
 fitVh(); addEventListener('resize', fitVh);
 splash(cur, 1300);
 paint();
