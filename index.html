@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -69,15 +69,18 @@ button{font:inherit;cursor:pointer}
 @keyframes sp-rise{from{transform:translateY(105%)}}
 @keyframes sp-fill{from{transform:scaleX(0)}}
 
-/* 3 Терминал: загрузка строками */
-.sp-terminal .t{width:272px;font:500 13px/1.75 'JetBrains Mono',ui-monospace,monospace;color:#8FA89A}
-.sp-terminal .t p{margin:0;white-space:pre;clip-path:inset(0 100% 0 0);animation:sp-type .22s steps(18) var(--d) forwards}
-.sp-terminal .t b{color:var(--a);font-weight:700}
-.sp-terminal .t .r{color:var(--a)}
-.sp-terminal .t .c{display:inline-block;width:8px;height:15px;background:var(--a);vertical-align:-2px;margin-left:4px;animation:sp-blink .5s steps(1) infinite}
-.sp-terminal .k{color:var(--a);font-family:'JetBrains Mono',monospace}
-@keyframes sp-type{to{clip-path:inset(0 0 0 0)}}
-@keyframes sp-blink{50%{opacity:0}}
+/* Посадочный: талон печатается, самолёт летит по пунктиру */
+.sp-posadka .tk{width:286px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(21,23,26,.12);clip-path:inset(0 0 100% 0);animation:sp-print .7s cubic-bezier(.3,.8,.3,1) .05s forwards}
+.sp-posadka .hd{background:var(--a);color:#fff;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;padding:11px 14px}
+.sp-posadka .rt{display:flex;align-items:center;gap:8px;padding:14px 14px 6px;font:800 26px/1 'Inter Tight',system-ui,sans-serif;color:#15171A}
+.sp-posadka .rt i{flex:1;position:relative;height:2px;border-top:2px dashed #C9C6BC}
+.sp-posadka .rt i svg{position:absolute;top:-12px;left:0;width:20px;height:20px;fill:var(--a);transform:rotate(90deg);animation:sp-fly .9s .45s cubic-bezier(.5,0,.3,1) both}
+.sp-posadka .cut{margin:10px 0;border-top:2px dashed #E2DFD6}
+.sp-posadka .nm{padding:0 14px;font:800 18px/1 'Inter Tight',system-ui,sans-serif;color:#15171A}
+.sp-posadka .bc{height:26px;margin:12px 14px 14px;background:repeating-linear-gradient(90deg,#15171A 0 2px,transparent 2px 4px,#15171A 4px 5px,transparent 5px 8px,#15171A 8px 11px,transparent 11px 12px)}
+.sp-posadka .k{color:#15171A;font-family:'IBM Plex Mono',monospace}
+@keyframes sp-print{to{clip-path:inset(0 0 0 0)}}
+@keyframes sp-fly{from{left:0}to{left:calc(100% - 20px)}}
 
 /* 4 Тропики: солнце встаёт над волнами */
 .sp-tropiki svg{width:132px;height:132px;filter:drop-shadow(0 10px 24px rgba(31,42,40,.12))}
@@ -271,6 +274,58 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 .ss-demo{display:inline-block;font:600 10px/1 var(--s-font);letter-spacing:.08em;padding:4px 6px;border-radius:5px;background:color-mix(in srgb,var(--s-fg) 10%,transparent);color:var(--s-mut);text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.ss{transition:none}.ss-scan i,.ss-timer i{animation:none}}
 
+/* Карты: вступление веером, витрина-карусель, где платить, вопросы */
+.ss-sheet{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:ss-fade .2s ease-out}
+.ss-sheet > div{width:100%;max-width:560px;background:var(--s-card);color:var(--s-cfg);border-radius:26px 26px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));font-family:var(--s-font);text-align:center;animation:ss-rise .35s cubic-bezier(.2,.8,.2,1)}
+.ss-sheet .x{display:block;margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:color-mix(in srgb,var(--s-cfg) 8%,transparent);color:var(--s-cfg);font-size:14px}
+.ss-sheet h3{margin:10px 0 6px;font:var(--s-dw) 26px/1.15 var(--s-disp);text-transform:var(--s-up);opacity:0;animation:ss-in .4s 1s forwards}
+.ss-sheet p{margin:0 auto 18px;max-width:300px;color:var(--s-cmut);font-size:14.5px;opacity:0;animation:ss-in .4s 1.12s forwards}
+.ss-sheet .ss-btn{opacity:0;animation:ss-in .4s 1.25s forwards}
+@keyframes ss-fade{from{opacity:0}} @keyframes ss-rise{from{transform:translateY(60%)}} @keyframes ss-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ss-fan{position:relative;height:262px;margin:0 0 10px}
+.ss-vc{position:absolute;left:50%;top:50%;width:122px;height:192px;margin:-96px 0 0 -61px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.22);opacity:0;transform:translateY(26px) scale(.86);animation:ss-fan .85s cubic-bezier(.2,.9,.25,1.12) forwards}
+.ss-vc:before{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.3),transparent)}
+.ss-vc .lg{width:26px;height:26px;position:relative}
+.ss-vc .ch{width:26px;height:19px;border-radius:4px;background:linear-gradient(135deg,#f3d98b,#b99543);position:relative}
+.ss-vc .bt{display:flex;justify-content:space-between;align-items:flex-end;font:600 10px/1 ui-monospace,monospace;letter-spacing:.08em;position:relative}
+.ss-vc.d{background:linear-gradient(160deg,#34363b,#0c0d0f);--tx:-64px;--ty:-14px;--r:-15deg;animation-delay:.12s;z-index:1}
+.ss-vc.a{background:linear-gradient(160deg,color-mix(in srgb,var(--s-acc) 92%,#fff),color-mix(in srgb,var(--s-acc) 70%,#000));--tx:0px;--ty:4px;--r:-3deg;animation-delay:.24s;z-index:2}
+.ss-vc.l{background:linear-gradient(160deg,color-mix(in srgb,var(--s-acc) 35%,#fff),color-mix(in srgb,var(--s-acc) 60%,#6a5cff));--tx:62px;--ty:20px;--r:11deg;animation-delay:.36s;z-index:3}
+@keyframes ss-fan{to{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(1)}}
+.ss-pays{display:flex;gap:8px;justify-content:center;opacity:0;animation:ss-in .4s .9s forwards}
+.ss-pays span{padding:6px 11px;border-radius:9px;background:#fff;color:#111;font:600 13px/1 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.ss-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:6px 16px 10px;scrollbar-width:none}
+.ss-car::-webkit-scrollbar{display:none}
+.ss-car > div{flex:none;width:82%;scroll-snap-align:center}
+.ss-car .ss-cardv{box-shadow:0 14px 30px color-mix(in srgb,var(--s-acc) 26%,transparent)}
+.ss-car .ss-cardv.us{background:linear-gradient(135deg,#3a3d44,#0f1012);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.ss-car .ss-cardv.ph{background:linear-gradient(135deg,#c9ccd3,#8d919b);box-shadow:none}
+.ss-cardv .pays{display:flex;gap:5px;position:relative}
+.ss-cardv .pays span{padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.22);font:600 10.5px/1 system-ui,sans-serif;backdrop-filter:blur(6px)}
+.ss-dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.ss-dots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--s-fg) 22%,transparent);transition:width .2s,background .2s}
+.ss-dots i.on{width:18px;background:var(--s-fg)}
+.ss-prod{text-align:center;padding:12px 8px 4px}
+.ss-prod h3{margin:0;font:var(--s-dw) 26px/1.15 var(--s-disp);text-transform:var(--s-up)}
+.ss-prod p{margin:6px auto 10px;color:var(--s-mut);font-size:14px;max-width:300px}
+.ss-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--s-card);color:var(--s-cfg);border:var(--s-bd);box-shadow:var(--s-sh);font-size:13px;font-weight:600}
+.ss-pill svg{width:15px;height:15px;color:#1FA463}
+.ss-svc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;padding:6px 14px 16px}
+.ss-svc div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--s-cmut);min-width:0}
+.ss-svc b{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 20px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.02em;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.ss-svc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ss-chk{display:flex;gap:10px;align-items:flex-start;padding:9px 16px;font-size:14px}
+.ss-chk svg{flex:none;width:18px;height:18px;color:#1FA463;margin-top:1px;stroke-width:2.4}
+.ss-chk span{color:var(--s-cmut)}
+.ss-faq{border-top:1px solid var(--s-line)}
+.ss-faq:first-child{border-top:0}
+.ss-faq button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:transparent;text-align:left;font-weight:600;font-size:14.5px;color:var(--s-cfg)}
+.ss-faq button i{font-style:normal;font-size:20px;line-height:1;color:var(--s-cmut);transition:transform .2s}
+.ss-faq.on button i{transform:rotate(45deg)}
+.ss-faq div{display:none;padding:0 16px 14px;color:var(--s-cmut);font-size:13.5px;line-height:1.45}
+.ss-faq.on div{display:block}
+@media (prefers-reduced-motion:reduce){.ss-vc,.ss-pays,.ss-sheet h3,.ss-sheet p,.ss-sheet .ss-btn{animation-duration:.01s!important;animation-delay:0s!important}}
+
 </style>
 </head>
 <body>
@@ -279,11 +334,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="11" style="fill:var(--s-acc)"></rect><circle cx="18.5" cy="20.5" r="10" fill="#FFFFFF"></circle><circle cx="24" cy="16.5" r="8.6" style="fill:var(--s-acc)"></circle><circle cx="29" cy="27.5" r="1.7" fill="#FFFFFF"></circle></svg></div>
-    <div style="font-size: 17px; font-weight: 600">Полночь</div>
+    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="11" style="fill:var(--s-acc)"></rect><ellipse cx="20" cy="21" rx="15.5" ry="6" transform="rotate(-18 20 21)" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.6"></ellipse><path d="M12.5 11.5 20 29l7.5-17.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="34.6" cy="16.3" r="2.1" fill="#FFFFFF"></circle></svg></div>
+    <div style="font-size: 17px; font-weight: 600">Vezde</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #17171D; color: #F4F4F6; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #17171D; color: #F4F4F6; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -415,11 +470,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="10" style="fill:var(--s-acc)"></rect><path d="M11 25a9 9 0 0 1 18 0z" fill="#FFFFFF"></path><rect x="8" y="27.5" width="24" height="2.4" rx="1.2" fill="#FFFFFF"></rect></svg></div>
-    <div style="font-size: 17px; font-weight: 600">Ясно</div>
+    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="11" style="fill:var(--s-acc)"></rect><ellipse cx="20" cy="21" rx="15.5" ry="6" transform="rotate(-18 20 21)" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.6"></ellipse><path d="M12.5 11.5 20 29l7.5-17.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="34.6" cy="16.3" r="2.1" fill="#FFFFFF"></circle></svg></div>
+    <div style="font-size: 17px; font-weight: 600">Vezde</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2E2DC; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2E2DC; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -520,94 +575,144 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 </div>
 
 </div></template>
-<template id="tpl-terminal"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #0A0F0D; color: #D8F3E4; font-family: 'JetBrains Mono', ui-monospace, monospace; display: flex; flex-direction: column; overflow: hidden">
+<template id="tpl-posadka"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #EFEDE6; color: #15171A; font-family: 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid #1E2A24">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 10px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 32px; height: 32px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect x="1" y="1" width="38" height="38" rx="3" fill="none" style="stroke:var(--s-acc)" stroke-width="1.6"></rect><path d="M16 10.5 14 29.5M25 10.5 23 29.5M10.5 16.5h19M9.5 23.5h19" fill="none" style="stroke:var(--s-acc)" stroke-width="2.4" stroke-linecap="square"></path><rect x="28.5" y="28" width="5" height="2.6" style="fill:var(--s-acc)"></rect></svg></div>
-    <div style="font-size: 15px; font-weight: 700">хеш<span style="color: {{accent}}">_</span></div>
+    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="9" style="fill:var(--s-acc)"></rect><path d="M9.5 10.5h16l5 5.25-5 5.25h-16z" fill="#FFFFFF"></path><rect x="15.5" y="21" width="4.2" height="10.5" rx="1" fill="#FFFFFF"></rect></svg></div>
+    <div style="font-size: 18px; font-weight: 800; letter-spacing: -0.3px">Tuda</div>
   </div>
-  <div style="display: flex; align-items: center; gap: 12px; font-size: 11px; color: #7E9A8B">
-    <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}"></span>
-    online
-    <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 4px; border: 1px solid #2A3A32; background: #0F1713; color: #D8F3E4; display: flex; align-items: center; justify-content: center">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
-    </button>
-  </div>
+  <button aria-label="Профиль" data-prof="1" style="width: 42px; height: 42px; border-radius: 21px; border: 1.5px solid #15171A; background: transparent; color: #15171A; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+  </button>
 </div>
 
-<div style="flex-grow: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
+<div style="flex-grow: 1; min-height: 0; padding: 0 16px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
 
 <sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
-  <div style="padding: 22px 0 18px">
-    <div style="font-size: 12px; color: #7E9A8B">&gt; общий_баланс</div>
-    <div style="font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-top: 8px">$1 246.83</div>
-    <div style="font-size: 13px; color: #7E9A8B; margin-top: 4px">≈ 100 993 RUB</div>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-    <button style="height: 46px; border: 0; border-radius: 4px; background: {{accent}}; color: #06140C; font-size: 13px; font-weight: 700">+ ВВОД</button>
-    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">↑ ВЫВОД</button>
-    <button style="height: 46px; border: 1px solid #2A3A32; border-radius: 4px; background: #0F1713; color: #D8F3E4; font-size: 13px; font-weight: 500">▭ КАРТЫ</button>
-  </div>
-  <div style="margin-top: 26px; border: 1px solid #1E2A24; border-radius: 6px; overflow: hidden">
-    <div style="display: grid; grid-template-columns: 1.1fr 1.2fr 0.9fr 1.2fr; padding: 10px 12px; font-size: 11px; color: #7E9A8B; background: #0F1713; border-bottom: 1px solid #1E2A24">
-      <span>ТИКЕР</span><span>ЦЕНА</span><span style="text-align: right">КОЛ</span><span style="text-align: right">USD</span>
+  <div style="position: relative; margin-top: 6px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(21,23,26,0.08); overflow: hidden">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: {{accent}}; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.6px">
+      <span>ПОСАДОЧНЫЙ ТАЛОН</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path></svg>
     </div>
-    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
-      <div style="display: grid; grid-template-columns: 1.1fr 1.2fr 0.9fr 1.2fr; align-items: center; height: 52px; padding: 0 12px; font-size: 13px; border-bottom: {{c.line}}">
-        <span style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{c.bg}}"></span>{{c.sym}}</span>
-        <span style="color: #A9C4B6">{{c.price}}</span>
-        <span style="text-align: right">{{c.amount}}</span>
-        <span style="text-align: right; color: {{c.usdColor}}">{{c.usd}}</span>
+    <div style="padding: 14px 16px 12px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 1.4px; color: #7A7C80">ОТКУДА</div>
+          <div style="font-size: 34px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.05">USDT</div>
+        </div>
+        <div style="flex: 1; margin: 0 10px 12px; border-top: 1.5px dashed #C9C6BC; position: relative">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="{{accent}}" style="position: absolute; left: 50%; top: -11px; margin-left: -10px; transform: rotate(90deg)" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path></svg>
+        </div>
+        <div style="text-align: right">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 1.4px; color: #7A7C80">КУДА</div>
+          <div style="font-size: 34px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.05">ВЕЗДЕ</div>
+        </div>
+      </div>
+      <div style="margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 1.4px; color: #7A7C80">БАЛАНС</div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <div style="font-size: 40px; font-weight: 800; letter-spacing: -1.2px">$1 246.83</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7A7C80">≈ 100 993 ₽</div>
+      </div>
+    </div>
+    <div style="position: relative; height: 18px">
+      <div style="position: absolute; left: -9px; top: 0; width: 18px; height: 18px; border-radius: 9px; background: #EFEDE6"></div>
+      <div style="position: absolute; right: -9px; top: 0; width: 18px; height: 18px; border-radius: 9px; background: #EFEDE6"></div>
+      <div style="position: absolute; left: 16px; right: 16px; top: 8px; border-top: 2px dashed #D9D6CC"></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 6px 16px 4px; font-family: 'IBM Plex Mono', monospace">
+      <div><div style="font-size: 10px; letter-spacing: 1.3px; color: #7A7C80">ВЫХОД</div><div style="font-size: 15px; font-weight: 500; margin-top: 2px">QR · 19</div></div>
+      <div><div style="font-size: 10px; letter-spacing: 1.3px; color: #7A7C80">КЛАСС</div><div style="font-size: 15px; font-weight: 500; margin-top: 2px">USD-карта</div></div>
+      <div style="text-align: right"><div style="font-size: 10px; letter-spacing: 1.3px; color: #7A7C80">СЕТИ</div><div style="font-size: 15px; font-weight: 500; margin-top: 2px">5 + BTC</div></div>
+    </div>
+    <div style="height: 30px; margin: 10px 16px 14px; background: repeating-linear-gradient(90deg, #15171A 0 2px, transparent 2px 4px, #15171A 4px 5px, transparent 5px 8px, #15171A 8px 11px, transparent 11px 12px); opacity: 0.88"></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+    <button style="height: 48px; border: 1.5px solid #15171A; border-radius: 12px; background: #15171A; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.6px">Пополнить</button>
+    <button style="height: 48px; border: 1.5px solid #15171A; border-radius: 12px; background: transparent; color: #15171A; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.6px">Вывести</button>
+    <button style="height: 48px; border: 1.5px solid #15171A; border-radius: 12px; background: transparent; color: #15171A; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.6px">Карты</button>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 8px">
+    <div style="font-size: 17px; font-weight: 800">Штампы</div>
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7A7C80; letter-spacing: 1px">ГДЕ ПЛАТИТЬ ПО QR</div>
+  </div>
+  <div style="display: flex; gap: 10px; overflow: hidden">
+    <sc-for list="{{ stamps }}" as="s">
+      <div style="flex: none; width: 66px; height: 66px; border-radius: {{s.r}}; border: 2px dashed {{s.c}}; color: {{s.c}}; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate({{s.rot}}); font-family: 'IBM Plex Mono', monospace">
+        <div style="font-size: 17px; font-weight: 500">{{s.code}}</div>
+        <div style="font-size: 9px; letter-spacing: 1px; margin-top: 2px">{{s.cur}}</div>
       </div>
     </sc-for>
   </div>
-  <div style="font-size: 11px; color: #7E9A8B; margin-top: 10px">котировка обмена держится 30 с</div>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 8px">
+    <div style="font-size: 17px; font-weight: 800">Багаж</div>
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7A7C80; letter-spacing: 1px">МОНЕТЫ</div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 14px; padding: 2px 14px">
+    <sc-for list="{{ coins }}" as="c">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #E2DFD6">
+        <div style="width: 34px; height: 34px; border-radius: 8px; background: {{c.bg}}; color: {{c.fg}}; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center">{{c.glyph}}</div>
+        <div style="flex: 1"><div style="font-weight: 700; font-size: 15px">{{c.sym}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #7A7C80">{{c.price}}</div></div>
+        <div style="text-align: right"><div style="font-weight: 700; font-size: 15px">{{c.amount}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #7A7C80">{{c.usd}}</div></div>
+      </div>
+    </sc-for>
+  </div>
 </sc-if>
 
 <sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
-  <div style="padding: 22px 0 16px">
-    <div style="font-size: 12px; color: #7E9A8B">&gt; оплата_qr</div>
-    <div style="font-size: 24px; font-weight: 700; margin-top: 8px">Оплата по QR</div>
-    <div style="font-size: 13px; color: #A9C4B6; margin-top: 6px">QR-код СБП, списание с USDT</div>
+  <div style="padding: 8px 2px 14px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #7A7C80">ДОСМОТР · ОПЛАТА</div>
+    <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.6px; margin-top: 4px">Платите по QR в любой стране</div>
+    <div style="font-size: 14.5px; color: #5B5D60; margin-top: 6px">Сумма в местной валюте, списание в USDT по курсу на экране</div>
   </div>
-  <div style="height: 196px; border-radius: 6px; border: 1px dashed {{accent}}; background: #0F1713; display: flex; align-items: center; justify-content: center">
-    <svg width="130" height="130" viewBox="0 0 150 150" fill="none" aria-hidden="true">
-      <g stroke="#D8F3E4" stroke-width="5"><rect x="20" y="20" width="40" height="40"></rect><rect x="90" y="20" width="40" height="40"></rect><rect x="20" y="90" width="40" height="40"></rect></g>
-      <path d="M90 90h14v14M130 90v40H90M110 110v20" stroke="#D8F3E4" stroke-width="5"></path>
-      <path d="M0 75h150" stroke="{{accent}}" stroke-width="2"></path>
+  <div style="position: relative; height: 200px; border-radius: 18px; background: #15171A; display: flex; align-items: center; justify-content: center; overflow: hidden">
+    <div style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 22px)"></div>
+    <svg width="140" height="140" viewBox="0 0 150 150" fill="none" aria-hidden="true" style="position: relative">
+      <path d="M4 34V4h30M116 4h30v30M146 116v30h-30M34 146H4v-30" stroke="{{accent}}" stroke-width="5"></path>
+      <g stroke="#FFFFFF" stroke-width="5"><rect x="36" y="36" width="28" height="28"></rect><rect x="86" y="36" width="28" height="28"></rect><rect x="36" y="86" width="28" height="28"></rect></g>
+      <path d="M86 86h10v10M114 86v28H86M100 100v14" stroke="#FFFFFF" stroke-width="5"></path>
     </svg>
   </div>
-  <div style="margin-top: 16px; font-size: 13px; line-height: 1.6">
-    <div style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #1E2A24"><span style="color: {{accent}}">01</span><span>Наведите камеру на QR или выберите фото</span></div>
-    <div style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #1E2A24"><span style="color: {{accent}}">02</span><span>Проверьте сумму, USDT спишется по курсу на экране</span></div>
-    <div style="display: flex; gap: 12px; padding: 8px 0"><span style="color: {{accent}}">03</span><span>Статус придёт на экран и в бот</span></div>
+  <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap">
+    <div style="padding: 7px 10px; border: 1.5px solid #15171A; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">VN · VND</div>
+    <div style="padding: 7px 10px; border: 1.5px solid #15171A; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">TH · THB</div>
+    <div style="padding: 7px 10px; border: 1.5px solid #15171A; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">ID · IDR</div>
+    <div style="padding: 7px 10px; border: 1.5px solid #15171A; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">BR · BRL</div>
+    <div style="padding: 7px 10px; border: 1.5px dashed #7A7C80; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #7A7C80">+15</div>
   </div>
-  <button style="width: 100%; height: 52px; margin-top: 16px; border: 0; border-radius: 4px; background: {{accent}}; color: #06140C; font-size: 14px; font-weight: 700">СКАНИРОВАТЬ QR</button>
+  <div style="background: #FFFFFF; border-radius: 14px; padding: 4px 14px; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+    <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #E2DFD6"><span style="color: {{accent}}">01</span><span>Наведите камеру на QR продавца</span></div>
+    <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #E2DFD6"><span style="color: {{accent}}">02</span><span>Проверьте сумму и курс</span></div>
+    <div style="display: flex; gap: 12px; padding: 10px 0"><span style="color: {{accent}}">03</span><span>Оплачено: чек придёт в бот</span></div>
+  </div>
+  <button style="width: 100%; height: 54px; margin-top: 14px; border: 0; border-radius: 14px; background: {{accent}}; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; letter-spacing: 1px">СКАНИРОВАТЬ QR</button>
 </sc-if>
 
 <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
-  <div style="padding: 22px 0 16px">
-    <div style="font-size: 12px; color: #7E9A8B">&gt; сервисы</div>
-    <div style="font-size: 24px; font-weight: 700; margin-top: 8px">Сервисы</div>
-  </div>
-  <div style="border: 1px solid #1E2A24; border-radius: 6px; overflow: hidden">
-    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-      <button style="width: 100%; height: 64px; border: 0; border-bottom: {{s.line}}; background: #0A0F0D; color: #D8F3E4; padding: 0 14px; display: flex; align-items: center; gap: 14px; text-align: left">
-        <span style="font-size: 12px; color: {{accent}}">{{s.num}}</span>
-        <span style="flex-grow: 1"><span style="display: block; font-size: 14px; font-weight: 700">{{s.title}}</span><span style="display: block; font-size: 12px; color: #7E9A8B; margin-top: 2px">{{s.sub}}</span></span>
-        <span aria-hidden="true" style="font-size: 14px; color: #7E9A8B">→</span>
-      </button>
-    </sc-for>
+  <div style="padding: 8px 2px 14px">
+    <div style="font-size: 30px; font-weight: 800">Сервисы</div>
   </div>
 </sc-if>
 
 </div>
 
-<div style="border-top: 1px solid #1E2A24; padding: 10px 16px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-  <button onClick="{{ goWallet }}" style="height: 48px; border: {{walletBorder}}; border-radius: 4px; background: transparent; color: {{walletColor}}; font-size: 12px; font-weight: 700">[ кошелёк ]</button>
-  <button onClick="{{ goQr }}" style="height: 48px; border: {{qrBorder}}; border-radius: 4px; background: transparent; color: {{qrColor}}; font-size: 12px; font-weight: 700">[ qr ]</button>
-  <button onClick="{{ goServices }}" style="height: 48px; border: {{servicesBorder}}; border-radius: 4px; background: transparent; color: {{servicesColor}}; font-size: 12px; font-weight: 700">[ сервисы ]</button>
+<div style="padding: 8px 16px 20px">
+  <div style="height: 64px; border-radius: 16px; background: #15171A; display: flex; align-items: center; justify-content: space-around; font-family: 'IBM Plex Mono', monospace">
+    <button onClick="{{ goWallet }}" style="width: 100px; height: 52px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; letter-spacing: 0.8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M15 7v10" stroke-dasharray="2 2"></path></svg>
+      КОШЕЛЁК
+    </button>
+    <button onClick="{{ goQr }}" aria-label="Оплата по QR" style="width: 54px; height: 54px; border-radius: 12px; border: {{qrRing}}; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    </button>
+    <button onClick="{{ goServices }}" style="width: 100px; height: 52px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; letter-spacing: 0.8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>
+      СЕРВИСЫ
+    </button>
+  </div>
 </div>
 
 </div></template>
@@ -615,11 +720,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 38px; height: 38px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><defs><clipPath id="lg-tr"><circle cx="20" cy="20" r="20"></circle></clipPath></defs><g clip-path="url(#lg-tr)"><rect width="40" height="40" fill="#FBF6EC"></rect><circle cx="20" cy="19" r="8.5" fill="#F0A35E"></circle><path d="M-2 25q5.5-4 11 0t11 0 11 0 11 0V42H-2z" style="fill:var(--s-acc)"></path><path d="M-2 31q5.5-4 11 0t11 0 11 0 11 0V42H-2z" fill="#FFFFFF" opacity=".35"></path></g></svg></div>
-    <div style="font-size: 18px; font-weight: 700">Сиеста</div>
+    <div style="width: 38px; height: 38px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><circle cx="20" cy="20" r="20" fill="#FBF6EC"></circle><path d="M8 20a12 12 0 0 0 24 0z" style="fill:var(--s-acc)"></path><circle cx="20" cy="20" r="12" fill="none" stroke="#1F2A28" stroke-width="1.8"></circle><ellipse cx="20" cy="20" rx="5" ry="12" fill="none" stroke="#1F2A28" stroke-width="1.4"></ellipse><path d="M8 20h24" stroke="#1F2A28" stroke-width="1.4"></path></svg></div>
+    <div style="font-size: 18px; font-weight: 700">Polmira</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFF9F0; color: #1F2A2A; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFF9F0; color: #1F2A2A; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -716,11 +821,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 38px; height: 38px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><polygon points="20.00,0.50 24.01,5.03 29.75,3.11 30.96,9.04 36.89,10.25 34.97,15.99 39.50,20.00 34.97,24.01 36.89,29.75 30.96,30.96 29.75,36.89 24.01,34.97 20.00,39.50 15.99,34.97 10.25,36.89 9.04,30.96 3.11,29.75 5.03,24.01 0.50,20.00 5.03,15.99 3.11,10.25 9.04,9.04 10.25,3.11 15.99,5.03" fill="#111111"></polygon><text x="20.3" y="25.6" text-anchor="middle" font-family="Unbounded, system-ui, sans-serif" font-weight="800" font-size="14.5" style="fill:var(--s-acc)">Б!</text></svg></div>
-    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase">БАХ!</div>
+    <div style="width: 38px; height: 38px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><circle cx="20" cy="20" r="20" fill="#111111"></circle><path d="M29.96 8.13A15.5 15.5 0 1 1 10.04 8.13" fill="none" style="stroke:var(--s-acc)" stroke-width="2.6" stroke-linecap="round"></path><path d="M6.6 9.2l3.6-1.3.4 3.9" fill="none" style="stroke:var(--s-acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><text x="20.5" y="26" text-anchor="middle" font-family="Unbounded, system-ui, sans-serif" font-weight="800" font-size="16.5" style="fill:var(--s-acc)">K</text></svg></div>
+    <div style="font-family: Unbounded, system-ui, sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase">KRUGOM!</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -803,11 +908,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect x="0.75" y="0.75" width="38.5" height="38.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"></rect><path d="M8 27.5c5-1.6 14-2.2 24-4.6" fill="none" style="stroke:var(--s-acc)" stroke-width="7" stroke-linecap="round"></path><path d="M8.5 26c3.2-9 6.6-14.4 8.6-12.6 2 1.9-3.6 11.8-.6 11.9 2.6.1 4.6-8.4 7-8.3 2.2.1-1.2 7.6 1.6 7.7 2 .1 3.6-2.8 6.4-5.4" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div style="font-size: 17px; font-weight: 700; letter-spacing: 0.2px">Росчерк</div>
+    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect x="0.75" y="0.75" width="38.5" height="38.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"></rect><circle cx="28" cy="30.5" r="5" style="fill:var(--s-acc)"></circle><path d="M13 9v22.5M27 9 15 21.2l13 9.3" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="27" cy="9" r="2.2" fill="#111111"></circle></svg></div>
+    <div style="font-size: 17px; font-weight: 700; letter-spacing: 0.2px">Kurs</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -927,14 +1032,14 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 10px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 40px; height: 40px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><defs><radialGradient id="lg-si" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".45" style="stop-color:var(--s-acc)"></stop><stop offset="1" style="stop-color:color-mix(in srgb, var(--s-acc) 65%, #000)"></stop></radialGradient></defs><circle cx="20" cy="20" r="20" fill="#FFFFFF"></circle><circle cx="20" cy="20" r="14.5" fill="none" style="stroke:var(--s-acc)" stroke-opacity=".28" stroke-width="1.4"></circle><circle cx="20" cy="20" r="9.5" fill="url(#lg-si)"></circle></svg></div>
+    <div style="width: 40px; height: 40px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><defs><radialGradient id="lg-si" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".42" style="stop-color:var(--s-acc)"></stop><stop offset="1" style="stop-color:color-mix(in srgb, var(--s-acc) 62%, #000)"></stop></radialGradient></defs><circle cx="20" cy="20" r="20" fill="#FFFFFF"></circle><circle cx="20" cy="20" r="13.5" fill="url(#lg-si)"></circle><path d="M24.6 14.6c-1-1.5-2.7-2.3-4.6-2.3-2.5 0-4.2 1.3-4.2 3.2 0 4.3 9 2.7 9 7.2 0 2.1-1.9 3.6-4.7 3.6-2.1 0-3.9-.9-5-2.6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path></svg></div>
     <div>
-      <div style="font-size: 15px; font-weight: 700">Ореол</div>
+      <div style="font-size: 15px; font-weight: 700">Sfera</div>
       <div style="font-size: 12px; font-weight: 500; color: #5F6068">кошелёк в Telegram</div>
     </div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; color: #121216; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; color: #121216; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -1046,11 +1151,11 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 14px">
   <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="10" style="fill:var(--s-acc)"></rect><path d="M9 28l6.5-6.2 4.6 3.4L30.5 13.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="30.5" cy="13.5" r="2.9" fill="#FFFFFF"></circle></svg></div>
-    <div style="font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600">Тренд</div>
+    <div style="width: 36px; height: 36px; flex: none"><svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="40" height="40" rx="10" style="fill:var(--s-acc)"></rect><circle cx="20" cy="20" r="11" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><path d="M9.9 15.5h20.2M9 20h22M9.9 24.5h20.2" stroke="#FFFFFF" stroke-width="1.6"></path></svg></div>
+    <div style="font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600">Shirota</div>
   </div>
-  <button aria-label="Сменить дизайн" data-ver="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
   </button>
 </div>
 
@@ -3792,15 +3897,71 @@ const PROD = { sg: ['Сингапур', 'Apple Pay и Google Pay'], us: ['США
 const STAT = { issuing: ['выпускается', 'warn'], inactive: ['ждёт пополнения', 'warn'], active: ['активна', 'ok'], frozen: ['заморожена', ''], closed: ['закрыта', 'bad'], failed: ['не выпущена', 'bad'] };
 const cardVis = (c, sm) => '<div class="ss-cardv' + (sm ? ' sm' : '') + (c.status === 'frozen' ? ' frozen' : '') + '"><div class="top"><span>' + esc(brand()) + '</span><small>VIRTUAL</small></div>' + (sm ? '' : '<div class="chip"></div>')
   + '<div class="num">•••• •••• •••• ' + esc(c.last4) + '</div><div class="bot"><div><small>Баланс</small><b>' + usd(c.balance) + '</b></div><small>' + PROD[c.product][0] + '</small></div></div>';
+/* сервисы для блока «Где платить картой»: показываем, где работает карта (список сверить с GoSwap перед продакшном) */
+const SVC = [['N', 'Netflix', '#E50914'], ['S', 'Spotify', '#1DB954'], ['AI', 'ChatGPT', '#10A37F'], ['▶', 'YouTube', '#FF0000'],
+  ['A', 'App Store', '#0D96F6'], ['G', 'Google', '#4285F4'], ['St', 'Steam', '#1B2838'], ['a', 'Amazon', '#FF9900'],
+  ['air', 'Airbnb', '#FF5A5F'], ['B.', 'Booking', '#003580'], ['U', 'Uber', '#000000'], ['D', 'Discord', '#5865F2']];
+const FAQ = [
+  ['Сервис отклонил карту, что делать?', 'Проверьте, что на карте хватает денег и она не заморожена. Если продавец не принимает такие карты, причина отказа придёт уведомлением, а деньги останутся на карте'],
+  ['Как добавить карту в Apple Pay?', 'Откройте реквизиты карты и добавьте её в Wallet. Код подтверждения привязки придёт сообщением в бот'],
+  ['Где номер карты и CVV?', 'Их показывает эмитент на своей странице: кнопка «Реквизиты» на карте. Ссылка действует 60 секунд, через нас эти данные не проходят'],
+  ['Есть ли лимиты?', 'Да, есть суточный лимит на пополнения карты. Он виден при пополнении'],
+];
+const vcard = cls => '<div class="ss-vc ' + cls + '"><div class="lg">' + ((window.WL_BRAND && window.WL_BRAND.svg) || '') + '</div><div class="ch"></div><div class="bt"><span>•• 4242</span><span>USD</span></div></div>';
+let cardsIntroShown = false;
+function cardsIntro() {
+  const sh = document.createElement('div'); sh.className = 'ss-sheet';
+  sh.innerHTML = '<div role="dialog" aria-label="Новые карты"><button class="x" type="button" aria-label="Закрыть">✕</button>'
+    + '<div class="ss-fan">' + vcard('d') + vcard('a') + vcard('l') + '</div>'
+    + '<div class="ss-pays"><span>Apple Pay</span><span>G Pay</span></div>'
+    + '<h3>Карта, которой платишь везде</h3><p>Виртуальная карта в долларах для подписок, покупок онлайн и Apple Pay в магазинах. Выпуск обычно сразу</p>'
+    + '<button class="ss-btn" type="button">Выбрать карту</button></div>';
+  const close = () => { sh.style.transition = 'opacity .2s'; sh.style.opacity = '0'; setTimeout(() => sh.remove(), 200); };
+  sh.addEventListener('click', e => { if (e.target === sh || e.target.closest('.x') || e.target.closest('.ss-btn')) { haptic(); close(); } });
+  document.body.appendChild(sh);
+}
 async function cards() {
   const list = await WLAPI.cards();
   if (list.length) return cardView(list[0], {});
   const me = await WLAPI.me();
-  page('Карта', '<div class="ss-cardv" style="margin-top:6px"><div class="top"><span>' + esc(brand()) + '</span><small>VIRTUAL</small></div><div class="chip"></div><div class="num">•••• •••• •••• ····</div><div class="bot"><div><small>Карта в долларах</small><b>USD</b></div></div></div>'
-    + '<p class="ss-pmut" style="margin:16px 4px 0;font-size:14px">Платите онлайн и в магазинах по всему миру. Пополнение из USDT, заморозка в один тап</p>'
-    + sec('Выберите карту') + card(me.card_products.map(p => row(ico(I.card), PROD[p.product][0], PROD[p.product][1] + ' · пополнение ' + String(p.topup_fee_pct).replace('.', ',') + '%', p.status === 'available' ? num(p.issue) + ' USDT' : '<span class="ss-tag">скоро</span>', p.status === 'available' ? 'p_' + p.product : '')).join(''))
-    + note('Проверку личности держатель проходит на странице эмитента карты'),
-    { on: Object.fromEntries(me.card_products.map(p => ['p_' + p.product, () => issue(p)])) });
+  const prods = me.card_products;
+  let kind = 'v', idx = 0;
+  const slide = p => '<div>' + '<div class="ss-cardv' + (p.product === 'us' ? ' us' : '') + '"><div class="top"><span>' + esc(brand()) + '</span><span class="pays">' + (p.apple_pay ? '<span>Apple Pay</span><span>G Pay</span>' : '<small>VIRTUAL</small>') + '</span></div><div class="chip"></div><div class="num">•••• •••• •••• ····</div><div class="bot"><div><small>Карта в долларах</small><b>USD</b></div><small>' + PROD[p.product][0] + '</small></div></div></div>';
+  const phys = '<div><div class="ss-cardv ph"><div class="top"><span>' + esc(brand()) + '</span><small>PHYSICAL</small></div><div class="chip"></div><div class="num">•••• •••• •••• ····</div><div class="bot"><div><small>Пластиковая карта</small><b>Скоро</b></div></div></div></div>';
+  const body = '<div class="ss-seg" style="justify-content:center"><button class="ss-chip on" type="button" data-a="kv">Виртуальная</button><button class="ss-chip" type="button" data-a="kp">Физическая</button></div>'
+    + '<div class="ss-car" data-car>' + prods.map(slide).join('') + '</div><div class="ss-dots" data-dots>' + prods.map((p, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('') + '</div>'
+    + '<div class="ss-prod" data-prod></div>'
+    + sec('Где платить картой') + card('<div class="ss-svc">' + SVC.map(v => '<div><b style="background:' + v[2] + '">' + v[0] + '</b><span>' + v[1] + '</span></div>').join('') + '</div>' + '<div class="ss-hint" style="padding:0 14px 14px;margin:0">Подписки и покупки онлайн по всему миру. Отдельные сервисы могут отклонять карту</div>')
+    + sec('Условия') + '<div data-terms></div>'
+    + sec('Как это работает') + card([['1', 'Пополните кошелёк в USDT'], ['2', 'Пополните карту из баланса'], ['3', 'Платите онлайн и в магазинах']].map(r => '<div class="ss-chk"><b style="width:18px;color:var(--s-acc)">' + r[0] + '</b>' + r[1] + '</div>').join('').replace(/^/, '<div style="padding:6px 0">') + '</div>')
+    + sec('Частые вопросы') + card(FAQ.map(f => '<div class="ss-faq"><button type="button" data-a="faq">' + f[0] + '<i>+</i></button><div>' + f[1] + '</div></div>').join(''));
+  const fill = el => {
+    const prod = el.querySelector('[data-prod]'), terms = el.querySelector('[data-terms]'), go = el.querySelector('[data-a=go]');
+    if (kind === 'p') {
+      prod.innerHTML = '<h3>Физическая карта</h3><p>Пластиковая карта появится позже. Пока выпустите виртуальную: она работает сразу</p><span class="ss-pill">' + I.clock + 'Скоро</span>';
+      terms.innerHTML = ''; go.disabled = true; go.textContent = 'Скоро'; return;
+    }
+    const p = prods[idx];
+    prod.innerHTML = '<h3>Карта ' + PROD[p.product][0] + '</h3><p>' + (p.apple_pay ? 'Для подписок, сервисов и покупок онлайн. Добавляется в Apple Pay и Google Pay' : 'Для подписок, сервисов и покупок онлайн') + '</p><span class="ss-pill">' + I.check + 'Мгновенный выпуск</span>';
+    terms.innerHTML = card('<div style="padding:6px 0">' + [['Выпуск', num(p.issue) + ' USDT, разово'], ['Пополнение', String(p.topup_fee_pct).replace('.', ',') + '% сверху'], ['Вывод с карты', p.product === 'sg' ? '2% от суммы' : 'нет'],
+      ['Apple Pay и Google Pay', p.apple_pay ? 'есть' : 'нет'], ['Первое пополнение', 'от $10, активирует карту']].map(t => '<div class="ss-chk">' + I.check + '<div>' + t[0] + ' <span>· ' + t[1] + '</span></div></div>').join('') + '</div>');
+    const ok = p.status === 'available'; go.disabled = !ok; go.textContent = ok ? 'Выпустить карту · ' + num(p.issue) + ' USDT' : 'Скоро';
+  };
+  page('Выбор карты', body, {
+    foot: '<button class="ss-btn" type="button" data-a="go">Выпустить</button>',
+    mount: el => {
+      fill(el);
+      const car = el.querySelector('[data-car]');
+      car.addEventListener('scroll', () => { const w = car.firstElementChild.getBoundingClientRect().width + 12; const n = Math.round(car.scrollLeft / w);
+        if (n !== idx && kind === 'v') { idx = Math.max(0, Math.min(prods.length - 1, n)); el.querySelectorAll('[data-dots] i').forEach((d, k) => d.classList.toggle('on', k === idx)); fill(el); } }, { passive: true });
+      if (!cardsIntroShown) { cardsIntroShown = true; setTimeout(cardsIntro, 250); }
+    },
+    on: {
+      kv: (a, e, el) => { kind = 'v'; idx = 0; el.querySelectorAll('[data-a=kv],[data-a=kp]').forEach(x => x.classList.toggle('on', x === a)); el.querySelector('[data-car]').innerHTML = prods.map(slide).join(''); el.querySelector('[data-dots]').innerHTML = prods.map((p, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join(''); fill(el); },
+      kp: (a, e, el) => { kind = 'p'; el.querySelectorAll('[data-a=kv],[data-a=kp]').forEach(x => x.classList.toggle('on', x === a)); el.querySelector('[data-car]').innerHTML = phys; el.querySelector('[data-dots]').innerHTML = ''; fill(el); },
+      faq: a => a.parentElement.classList.toggle('on'),
+      go: () => issue(prods[idx]),
+    } });
 }
 function issue(p) {
   page('Выпуск карты', '<div class="ss-hero"><div class="lbl">Карта ' + PROD[p.product][0] + '</div><div class="amt">' + num(p.issue) + ' USDT</div><div class="sub">разово, за выпуск</div></div>'
@@ -3890,8 +4051,8 @@ function profile() {
   const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Гость';
   page('Профиль', '<div class="ss-hero"><div class="ss-ico" style="width:72px;height:72px;margin:0 auto;border-radius:50%;font-size:28px">' + esc(name[0]) + '</div><div class="amt" style="font-size:24px;margin-top:12px">' + esc(name) + '</div><div class="sub">' + (u.username ? '@' + esc(u.username) : 'Telegram') + (WLAPI.mode === 'demo' ? ' · <span class="ss-demo">демо-данные</span>' : '') + '</div></div>'
     + sec('Помощь') + card(row(ico(I.help), 'Поддержка', 'ответим в Telegram', '', 'sup') + row(ico(I.doc), 'Условия и AML-политика', 'документы сервиса', '', 'docs'))
-    + sec('Оформление') + card(row(ico(I.paint), 'Тема и цвет бренда', 'для демо партнёрам', '', 'theme')),
-    { on: { sup: () => toast('Партнёр укажет свою поддержку'), docs: () => toast('Партнёр подставит свои документы'), theme: () => { const b = document.querySelector('[data-ver]'); b && b.click(); } } });
+    + note('Оформление и цвет бренда выбираются в боте, кнопкой «Старт»'),
+    { on: { sup: () => toast('Партнёр укажет свою поддержку'), docs: () => toast('Партнёр подставит свои документы') } });
 }
 
 const ROUTES = { services, deposit, withdraw, qr: () => qr(), cards, history, profile, countries };
@@ -3979,27 +4140,8 @@ class Component extends DCLogic {
   renderVals() {
     const screen = (this.state && this.state.screen) || 'wallet';
     const go = (s) => () => this.setState({ screen: s });
-    const accent = this.props.accent ?? '#39E58C';
-    const line = '1px solid #1E2A24';
-    const tab = (id) => ({
-      color: screen === id ? accent : '#7E9A8B',
-      border: screen === id ? '1px solid ' + accent : '1px solid #1E2A24'
-    });
-    const coins = [
-      { sym: 'USDT', bg: '#26A17B', price: '1.00', amount: '1000', usd: '1000.00' },
-      { sym: 'TRX', bg: '#EB0029', price: '0.3291', amount: '750', usd: '246.83' },
-      { sym: 'BNB', bg: '#F3BA2F', price: '744.60', amount: '0', usd: '0.00' },
-      { sym: 'ETH', bg: '#627EEA', price: '2348', amount: '0', usd: '0.00' }
-    ];
-    const services = [
-      { num: '01', title: 'Чеки', sub: 'деньги ссылкой' },
-      { num: '02', title: 'Оплата по QR', sub: 'СБП с баланса USDT' },
-      { num: '03', title: 'Перевод по @нику', sub: 'внутри бесплатно' },
-      { num: '04', title: 'Stars', sub: 'себе или другу' },
-      { num: '05', title: 'Premium', sub: '3, 6 или 12 месяцев' },
-      { num: '06', title: 'AML-проверка', sub: 'адрес до сделки' }
-    ];
-    const w = tab('wallet'), q = tab('qr'), s = tab('services');
+    const accent = this.props.accent ?? '#E2492F';
+    const on = '#FFFFFF', off = '#8A8C90';
     return {
       accent,
       isWallet: screen === 'wallet',
@@ -4008,11 +4150,21 @@ class Component extends DCLogic {
       goWallet: go('wallet'),
       goQr: go('qr'),
       goServices: () => window.WL_open('services'),
-      walletColor: w.color, walletBorder: w.border,
-      qrColor: q.color, qrBorder: q.border,
-      servicesColor: s.color, servicesBorder: s.border,
-      coins: coins.map((c, i) => ({ ...c, line: i < coins.length - 1 ? line : '0', usdColor: c.usd === '0.00' ? '#7E9A8B' : accent })),
-      services: services.map((x, i) => ({ ...x, line: i < services.length - 1 ? line : '0' }))
+      walletColor: screen === 'wallet' ? on : off,
+      servicesColor: screen === 'services' ? on : off,
+      qrRing: screen === 'qr' ? '3px solid #FFFFFF' : '3px solid transparent',
+      stamps: [
+        { code: 'VN', cur: 'ДОНГ', c: accent, r: '50%', rot: '-8deg' },
+        { code: 'TH', cur: 'БАТ', c: '#15171A', r: '10px', rot: '6deg' },
+        { code: 'ID', cur: 'РУПИЯ', c: '#1F4FD8', r: '50%', rot: '-3deg' },
+        { code: 'BR', cur: 'РЕАЛ', c: '#0F7B5F', r: '10px', rot: '9deg' },
+        { code: 'KE', cur: 'ШИЛЛИНГ', c: accent, r: '50%', rot: '-6deg' }
+      ],
+      coins: [
+        { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', price: '$1.00', amount: '1 000', usd: '$1 000.00' },
+        { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', price: '$0.3291', amount: '750', usd: '$246.83' },
+        { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#1A1A1A', price: '$744.60', amount: '0', usd: '$0.00' }
+      ]
     };
   }
 }
@@ -4209,8 +4361,8 @@ class Component extends DCLogic {
 
  return Component; })()
 ];
-const META = [{"id": "noch", "title": "Ночь", "sub": "базовая, ближе всех к GoSwap", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 22%, #17171D)", "ico-fg": "color-mix(in srgb, var(--s-acc) 55%, #fff)", "dw": "700", "bg": "#0B0B0F", "fg": "#F4F4F6", "mut": "#8C8C99", "card": "#17171D", "cfg": "#F4F4F6", "cmut": "#8C8C99", "line": "rgba(255,255,255,.07)", "r": "20px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#17171D", "ffg": "#F4F4F6", "fbd": "1px solid rgba(255,255,255,.09)"}, "brand": {"name": "Полночь", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><circle cx=\"18.5\" cy=\"20.5\" r=\"10\" fill=\"#FFFFFF\"></circle><circle cx=\"24\" cy=\"16.5\" r=\"8.6\" style=\"fill:var(--s-acc)\"></circle><circle cx=\"29\" cy=\"27.5\" r=\"1.7\" fill=\"#FFFFFF\"></circle></svg>"}}, {"id": "den", "title": "День", "sub": "светлая, банковская", "bg": "#F4F4F1", "accent": "#111114", "options": ["#111114", "#0A6E52", "#1D4ED8", "#B91C1C"], "tok": {"bd": "1px solid #E6E6E0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "#F1F1EC", "ico-fg": "#111114", "dw": "700", "bg": "#F4F4F1", "fg": "#111114", "mut": "#6B6B70", "card": "#FFFFFF", "cfg": "#111114", "cmut": "#6B6B70", "line": "rgba(17,17,20,.07)", "r": "18px", "br": "14px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111114", "fbd": "1px solid #D6D6CF"}, "brand": {"name": "Ясно", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"10\" style=\"fill:var(--s-acc)\"></rect><path d=\"M11 25a9 9 0 0 1 18 0z\" fill=\"#FFFFFF\"></path><rect x=\"8\" y=\"27.5\" width=\"24\" height=\"2.4\" rx=\"1.2\" fill=\"#FFFFFF\"></rect></svg>"}}, {"id": "terminal", "title": "Терминал", "sub": "крипто и трейдинг-сообщества", "bg": "#0A0F0D", "accent": "#39E58C", "options": ["#39E58C", "#F5C542", "#4CC9F0", "#FF7A45"], "tok": {"bd": "1px solid #2A3A32", "sh": "none", "up": "uppercase", "btn-bg": "var(--s-acc)", "btn-fg": "#0A0F0D", "btn-bd": "0", "btn-sh": "none", "ico": "transparent", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#0A0F0D", "fg": "#D8F3E4", "mut": "#6F8A7B", "card": "#0F1713", "cfg": "#D8F3E4", "cmut": "#6F8A7B", "line": "#1C2A23", "r": "4px", "br": "4px", "font": "'JetBrains Mono', ui-monospace, monospace", "disp": "'JetBrains Mono', ui-monospace, monospace", "field": "#0A0F0D", "ffg": "#D8F3E4", "fbd": "1px solid #2A3A32"}, "brand": {"name": "хеш", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect x=\"1\" y=\"1\" width=\"38\" height=\"38\" rx=\"3\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-width=\"1.6\"></rect><path d=\"M16 10.5 14 29.5M25 10.5 23 29.5M10.5 16.5h19M9.5 23.5h19\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-width=\"2.4\" stroke-linecap=\"square\"></path><rect x=\"28.5\" y=\"28\" width=\"5\" height=\"2.6\" style=\"fill:var(--s-acc)\"></rect></svg>"}}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"], "tok": {"bd": "0", "sh": "0 6px 20px rgba(31,42,40,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F3ECE0", "fg": "#1F2A28", "mut": "#6E6A60", "card": "#FFF9F0", "cfg": "#1F2A28", "cmut": "#6E6A60", "line": "rgba(31,42,40,.08)", "r": "24px", "br": "999px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFF9F0", "ffg": "#1F2A28", "fbd": "1px solid rgba(31,42,40,.12)"}, "brand": {"name": "Сиеста", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><defs><clipPath id=\"lg-tr\"><circle cx=\"20\" cy=\"20\" r=\"20\"></circle></clipPath></defs><g clip-path=\"url(#lg-tr)\"><rect width=\"40\" height=\"40\" fill=\"#FBF6EC\"></rect><circle cx=\"20\" cy=\"19\" r=\"8.5\" fill=\"#F0A35E\"></circle><path d=\"M-2 25q5.5-4 11 0t11 0 11 0 11 0V42H-2z\" style=\"fill:var(--s-acc)\"></path><path d=\"M-2 31q5.5-4 11 0t11 0 11 0 11 0V42H-2z\" fill=\"#FFFFFF\" opacity=\".35\"></path></g></svg>"}}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"], "tok": {"bd": "2px solid #111111", "sh": "3px 3px 0 #111111", "up": "uppercase", "btn-bg": "#111111", "btn-fg": "var(--s-acc)", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "#111111", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "acc", "fg": "#111111", "mut": "rgba(17,17,17,.62)", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#555555", "line": "rgba(0,0,0,.1)", "r": "14px", "br": "14px", "font": "Manrope, system-ui, sans-serif", "disp": "Unbounded, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}, "brand": {"name": "БАХ!", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><polygon points=\"20.00,0.50 24.01,5.03 29.75,3.11 30.96,9.04 36.89,10.25 34.97,15.99 39.50,20.00 34.97,24.01 36.89,29.75 30.96,30.96 29.75,36.89 24.01,34.97 20.00,39.50 15.99,34.97 10.25,36.89 9.04,30.96 3.11,29.75 5.03,24.01 0.50,20.00 5.03,15.99 3.11,10.25 9.04,9.04 10.25,3.11 15.99,5.03\" fill=\"#111111\"></polygon><text x=\"20.3\" y=\"25.6\" text-anchor=\"middle\" font-family=\"Unbounded, system-ui, sans-serif\" font-weight=\"800\" font-size=\"14.5\" style=\"fill:var(--s-acc)\">Б!</text></svg>"}}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"], "tok": {"bd": "2px solid #111111", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#111111", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "var(--s-acc)", "ico-fg": "#111111", "dw": "700", "bg": "#FFFFFF", "fg": "#111111", "mut": "#6B6B6B", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#6B6B6B", "line": "rgba(0,0,0,.12)", "r": "0px", "br": "0px", "font": "'IBM Plex Sans', system-ui, sans-serif", "disp": "'IBM Plex Sans', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}, "brand": {"name": "Росчерк", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect x=\"0.75\" y=\"0.75\" width=\"38.5\" height=\"38.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.5\"></rect><path d=\"M8 27.5c5-1.6 14-2.2 24-4.6\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M8.5 26c3.2-9 6.6-14.4 8.6-12.6 2 1.9-3.6 11.8-.6 11.9 2.6.1 4.6-8.4 7-8.3 2.2.1-1.2 7.6 1.6 7.7 2 .1 3.6-2.8 6.4-5.4\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"}}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(30,35,50,.07)", "up": "none", "btn-bg": "#121216", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#ECEDF0", "fg": "#121216", "mut": "#6C6F7A", "card": "#FFFFFF", "cfg": "#121216", "cmut": "#6C6F7A", "line": "rgba(18,18,22,.06)", "r": "22px", "br": "16px", "font": "Montserrat, system-ui, sans-serif", "disp": "Montserrat, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#121216", "fbd": "1px solid rgba(18,18,22,.08)"}, "brand": {"name": "Ореол", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><defs><radialGradient id=\"lg-si\" cx=\"38%\" cy=\"34%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\".45\" style=\"stop-color:var(--s-acc)\"></stop><stop offset=\"1\" style=\"stop-color:color-mix(in srgb, var(--s-acc) 65%, #000)\"></stop></radialGradient></defs><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFFFFF\"></circle><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-opacity=\".28\" stroke-width=\"1.4\"></circle><circle cx=\"20\" cy=\"20\" r=\"9.5\" fill=\"url(#lg-si)\"></circle></svg>"}}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, #F4F1EA)", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#1A1F1C", "fg": "#F4F1EA", "mut": "rgba(244,241,234,.6)", "card": "#F4F1EA", "cfg": "#1A1F1C", "cmut": "#6B6E68", "line": "rgba(26,31,28,.1)", "r": "20px", "br": "14px", "font": "Inter, system-ui, sans-serif", "disp": "Lora, Georgia, serif", "field": "#242A26", "ffg": "#F4F1EA", "fbd": "1px solid rgba(244,241,234,.1)"}, "brand": {"name": "Тренд", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"10\" style=\"fill:var(--s-acc)\"></rect><path d=\"M9 28l6.5-6.2 4.6 3.4L30.5 13.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"30.5\" cy=\"13.5\" r=\"2.9\" fill=\"#FFFFFF\"></circle></svg>"}}];
-const SPL = {"noch": "<div class=\"m\"><i></i><b><span style=\"width:38px;height:38px;display:block\"><svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><circle cx=\"18.5\" cy=\"20.5\" r=\"10\" fill=\"#FFFFFF\"></circle><circle cx=\"24\" cy=\"16.5\" r=\"8.6\" style=\"fill:var(--s-acc)\"></circle><circle cx=\"29\" cy=\"27.5\" r=\"1.7\" fill=\"#FFFFFF\"></circle></svg></span></b></div><p>Полночь</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div style=\"width:60px;height:60px;animation:sp-up .5s both\"><svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"10\" style=\"fill:var(--s-acc)\"></rect><path d=\"M11 25a9 9 0 0 1 18 0z\" fill=\"#FFFFFF\"></path><rect x=\"8\" y=\"27.5\" width=\"24\" height=\"2.4\" rx=\"1.2\" fill=\"#FFFFFF\"></rect></svg></div><div class=\"w\"><span>Ясно</span></div><div class=\"bar\"><i></i></div>", "terminal": "<div class=\"t\"><p style=\"--d:0s\">&gt; хеш --boot</p><p style=\"--d:.2s\">&gt; keys ......... <b>ok</b></p><p style=\"--d:.4s\">&gt; tron node .... <b>ok</b></p><p style=\"--d:.6s\">&gt; rates ........ <b>ok</b></p><p style=\"--d:.8s\" class=\"r\">&gt; ready<span class=\"c\"></span></p></div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Сиеста</p>", "plakat": "<b style=\"--r:-5deg;--d:0s\">БАХ!</b><b style=\"--r:3deg;--d:.13s\">КОШЕЛЁК</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<svg viewBox=\"5 8 31 24\" aria-hidden=\"true\"><path pathLength=\"1\" style=\"--d:.55s;stroke:var(--a);stroke-width:4.2\" d=\"M8 27.5c5-1.6 14-2.2 24-4.6\"/><path pathLength=\"1\" d=\"M8.5 26c3.2-9 6.6-14.4 8.6-12.6 2 1.9-3.6 11.8-.6 11.9 2.6.1 4.6-8.4 7-8.3 2.2.1-1.2 7.6 1.6 7.7 2 .1 3.6-2.8 6.4-5.4\"/></svg><p><span>Росчерк</span></p><div class=\"k\">СТАВИМ ПОДПИСЬ</div>", "siyanie": "<div class=\"o\"><i></i></div><p>Ореол</p>", "rynok": "<svg viewBox=\"0 0 220 96\" aria-hidden=\"true\"><path class=\"ar\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12 L212 96 L4 96 Z\"/><path class=\"ln\" pathLength=\"1\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12\"/><circle class=\"dt\" cx=\"212\" cy=\"12\" r=\"6\"/></svg><p>Тренд</p><div class=\"k\">ОТКРЫВАЕМ</div>"};
+const META = [{"id": "noch", "title": "День и ночь", "sub": "тёмный режим", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 22%, #17171D)", "ico-fg": "color-mix(in srgb, var(--s-acc) 55%, #fff)", "dw": "700", "bg": "#0B0B0F", "fg": "#F4F4F6", "mut": "#8C8C99", "card": "#17171D", "cfg": "#F4F4F6", "cmut": "#8C8C99", "line": "rgba(255,255,255,.07)", "r": "20px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#17171D", "ffg": "#F4F4F6", "fbd": "1px solid rgba(255,255,255,.09)"}, "brand": {"name": "Vezde", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><ellipse cx=\"20\" cy=\"21\" rx=\"15.5\" ry=\"6\" transform=\"rotate(-18 20 21)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"1.6\"></ellipse><path d=\"M12.5 11.5 20 29l7.5-17.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"34.6\" cy=\"16.3\" r=\"2.1\" fill=\"#FFFFFF\"></circle></svg>"}, "group": "dn"}, {"id": "den", "title": "День и ночь", "sub": "светлый режим", "bg": "#F4F4F1", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "1px solid #E6E6E0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "#F1F1EC", "ico-fg": "#111114", "dw": "700", "bg": "#F4F4F1", "fg": "#111114", "mut": "#6B6B70", "card": "#FFFFFF", "cfg": "#111114", "cmut": "#6B6B70", "line": "rgba(17,17,20,.07)", "r": "18px", "br": "14px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111114", "fbd": "1px solid #D6D6CF"}, "brand": {"name": "Vezde", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><ellipse cx=\"20\" cy=\"21\" rx=\"15.5\" ry=\"6\" transform=\"rotate(-18 20 21)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"1.6\"></ellipse><path d=\"M12.5 11.5 20 29l7.5-17.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"34.6\" cy=\"16.3\" r=\"2.1\" fill=\"#FFFFFF\"></circle></svg>"}, "group": "dn"}, {"id": "posadka", "title": "Посадочный", "sub": "кошелёк как посадочный талон: платишь везде", "bg": "#EFEDE6", "accent": "#E2492F", "options": ["#E2492F", "#1F4FD8", "#0F7B5F", "#7A3FE0"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(21,23,26,.07)", "up": "none", "btn-bg": "#15171A", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "#F3F1EB", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#EFEDE6", "fg": "#15171A", "mut": "#6B6D71", "card": "#FFFFFF", "cfg": "#15171A", "cmut": "#7A7C80", "line": "rgba(21,23,26,.08)", "r": "16px", "br": "14px", "font": "'Inter Tight', system-ui, sans-serif", "disp": "'Inter Tight', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#15171A", "fbd": "1.5px solid #15171A"}, "brand": {"name": "Tuda", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"9\" style=\"fill:var(--s-acc)\"></rect><path d=\"M9.5 10.5h16l5 5.25-5 5.25h-16z\" fill=\"#FFFFFF\"></path><rect x=\"15.5\" y=\"21\" width=\"4.2\" height=\"10.5\" rx=\"1\" fill=\"#FFFFFF\"></rect></svg>"}, "group": null}, {"id": "tropiki", "title": "Тропики", "sub": "travel-блогеры и турагентства", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"], "tok": {"bd": "0", "sh": "0 6px 20px rgba(31,42,40,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F3ECE0", "fg": "#1F2A28", "mut": "#6E6A60", "card": "#FFF9F0", "cfg": "#1F2A28", "cmut": "#6E6A60", "line": "rgba(31,42,40,.08)", "r": "24px", "br": "999px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFF9F0", "ffg": "#1F2A28", "fbd": "1px solid rgba(31,42,40,.12)"}, "brand": {"name": "Polmira", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FBF6EC\"></circle><path d=\"M8 20a12 12 0 0 0 24 0z\" style=\"fill:var(--s-acc)\"></path><circle cx=\"20\" cy=\"20\" r=\"12\" fill=\"none\" stroke=\"#1F2A28\" stroke-width=\"1.8\"></circle><ellipse cx=\"20\" cy=\"20\" rx=\"5\" ry=\"12\" fill=\"none\" stroke=\"#1F2A28\" stroke-width=\"1.4\"></ellipse><path d=\"M8 20h24\" stroke=\"#1F2A28\" stroke-width=\"1.4\"></path></svg>"}, "group": null}, {"id": "plakat", "title": "Плакат", "sub": "молодёжь и игровые проекты", "bg": null, "accent": "#FFE14D", "options": ["#FFE14D", "#7CC4FF", "#FF8FB1", "#B6F36A"], "tok": {"bd": "2px solid #111111", "sh": "3px 3px 0 #111111", "up": "uppercase", "btn-bg": "#111111", "btn-fg": "var(--s-acc)", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "#111111", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "acc", "fg": "#111111", "mut": "rgba(17,17,17,.62)", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#555555", "line": "rgba(0,0,0,.1)", "r": "14px", "br": "14px", "font": "Manrope, system-ui, sans-serif", "disp": "Unbounded, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}, "brand": {"name": "KRUGOM!", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#111111\"></circle><path d=\"M29.96 8.13A15.5 15.5 0 1 1 10.04 8.13\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path><path d=\"M6.6 9.2l3.6-1.3.4 3.9\" fill=\"none\" style=\"stroke:var(--s-acc)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text x=\"20.5\" y=\"26\" text-anchor=\"middle\" font-family=\"Unbounded, system-ui, sans-serif\" font-weight=\"800\" font-size=\"16.5\" style=\"fill:var(--s-acc)\">K</text></svg>"}, "group": null}, {"id": "tush", "title": "Тушь", "sub": "идея Minna Bank: линии, рисунки, один маркер", "bg": "#FFFFFF", "accent": "#E4FF3A", "options": ["#E4FF3A", "#FF8A5B", "#7DF0FF", "#FFB3D9"], "tok": {"bd": "2px solid #111111", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#111111", "btn-bd": "2px solid #111111", "btn-sh": "none", "ico": "var(--s-acc)", "ico-fg": "#111111", "dw": "700", "bg": "#FFFFFF", "fg": "#111111", "mut": "#6B6B6B", "card": "#FFFFFF", "cfg": "#111111", "cmut": "#6B6B6B", "line": "rgba(0,0,0,.12)", "r": "0px", "br": "0px", "font": "'IBM Plex Sans', system-ui, sans-serif", "disp": "'IBM Plex Sans', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111111", "fbd": "2px solid #111111"}, "brand": {"name": "Kurs", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect x=\"0.75\" y=\"0.75\" width=\"38.5\" height=\"38.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.5\"></rect><circle cx=\"28\" cy=\"30.5\" r=\"5\" style=\"fill:var(--s-acc)\"></circle><path d=\"M13 9v22.5M27 9 15 21.2l13 9.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"27\" cy=\"9\" r=\"2.2\" fill=\"#111111\"></circle></svg>"}, "group": null}, {"id": "siyanie", "title": "Сияние", "sub": "идея Plata: серебро, плитки, светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(30,35,50,.07)", "up": "none", "btn-bg": "#121216", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#ECEDF0", "fg": "#121216", "mut": "#6C6F7A", "card": "#FFFFFF", "cfg": "#121216", "cmut": "#6C6F7A", "line": "rgba(18,18,22,.06)", "r": "22px", "br": "16px", "font": "Montserrat, system-ui, sans-serif", "disp": "Montserrat, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#121216", "fbd": "1px solid rgba(18,18,22,.08)"}, "brand": {"name": "Sfera", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><defs><radialGradient id=\"lg-si\" cx=\"36%\" cy=\"32%\" r=\"72%\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\".42\" style=\"stop-color:var(--s-acc)\"></stop><stop offset=\"1\" style=\"stop-color:color-mix(in srgb, var(--s-acc) 62%, #000)\"></stop></radialGradient></defs><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFFFFF\"></circle><circle cx=\"20\" cy=\"20\" r=\"13.5\" fill=\"url(#lg-si)\"></circle><path d=\"M24.6 14.6c-1-1.5-2.7-2.3-4.6-2.3-2.5 0-4.2 1.3-4.2 3.2 0 4.3 9 2.7 9 7.2 0 2.1-1.9 3.6-4.7 3.6-2.1 0-3.9-.9-5-2.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></svg>"}, "group": null}, {"id": "rynok", "title": "Рынок", "sub": "идея Stake: тёмный свет, график, засечки", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, #F4F1EA)", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#1A1F1C", "fg": "#F4F1EA", "mut": "rgba(244,241,234,.6)", "card": "#F4F1EA", "cfg": "#1A1F1C", "cmut": "#6B6E68", "line": "rgba(26,31,28,.1)", "r": "20px", "br": "14px", "font": "Inter, system-ui, sans-serif", "disp": "Lora, Georgia, serif", "field": "#242A26", "ffg": "#F4F1EA", "fbd": "1px solid rgba(244,241,234,.1)"}, "brand": {"name": "Shirota", "svg": "<svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"10\" style=\"fill:var(--s-acc)\"></rect><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"></circle><path d=\"M9.9 15.5h20.2M9 20h22M9.9 24.5h20.2\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"></path></svg>"}, "group": null}];
+const SPL = {"noch": "<div class=\"m\"><i></i><b><span style=\"width:38px;height:38px;display:block\"><svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><ellipse cx=\"20\" cy=\"21\" rx=\"15.5\" ry=\"6\" transform=\"rotate(-18 20 21)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"1.6\"></ellipse><path d=\"M12.5 11.5 20 29l7.5-17.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"34.6\" cy=\"16.3\" r=\"2.1\" fill=\"#FFFFFF\"></circle></svg></span></b></div><p>Vezde</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div style=\"width:60px;height:60px;animation:sp-up .5s both\"><svg viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" style=\"display:block\"><rect width=\"40\" height=\"40\" rx=\"11\" style=\"fill:var(--s-acc)\"></rect><ellipse cx=\"20\" cy=\"21\" rx=\"15.5\" ry=\"6\" transform=\"rotate(-18 20 21)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"1.6\"></ellipse><path d=\"M12.5 11.5 20 29l7.5-17.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"34.6\" cy=\"16.3\" r=\"2.1\" fill=\"#FFFFFF\"></circle></svg></div><div class=\"w\"><span>Vezde</span></div><div class=\"bar\"><i></i></div>", "posadka": "<div class=\"tk\"><div class=\"hd\">ПОСАДОЧНЫЙ ТАЛОН</div><div class=\"rt\"><b>USDT</b><i><svg viewBox=\"0 0 24 24\"><path d=\"M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></i><b>ВЕЗДЕ</b></div><div class=\"cut\"></div><div class=\"nm\">Tuda</div><div class=\"bc\"></div></div><div class=\"k\">ПОСАДКА ОТКРЫТА</div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Polmira</p>", "plakat": "<b style=\"--r:-5deg;--d:0s\">KRUGOM!</b><b style=\"--r:3deg;--d:.13s\">КОШЕЛЁК</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<svg viewBox=\"5 8 31 24\" aria-hidden=\"true\"><path pathLength=\"1\" style=\"--d:.55s;stroke:var(--a);stroke-width:4.2\" d=\"M8 27.5c5-1.6 14-2.2 24-4.6\"/><path pathLength=\"1\" d=\"M8.5 26c3.2-9 6.6-14.4 8.6-12.6 2 1.9-3.6 11.8-.6 11.9 2.6.1 4.6-8.4 7-8.3 2.2.1-1.2 7.6 1.6 7.7 2 .1 3.6-2.8 6.4-5.4\"/></svg><p><span>Kurs</span></p><div class=\"k\">СТАВИМ ПОДПИСЬ</div>", "siyanie": "<div class=\"o\"><i></i></div><p>Sfera</p>", "rynok": "<svg viewBox=\"0 0 220 96\" aria-hidden=\"true\"><path class=\"ar\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12 L212 96 L4 96 Z\"/><path class=\"ln\" pathLength=\"1\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12\"/><circle class=\"dt\" cx=\"212\" cy=\"12\" r=\"6\"/></svg><p>Shirota</p><div class=\"k\">ОТКРЫВАЕМ</div>"};
 
 function look(scope, path) {
   path = path.trim();
@@ -4247,8 +4399,12 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { 
 const app = document.getElementById('app');
 const QS = new URLSearchParams(location.search);
 const comps = {};
-let cur = Math.max(0, META.findIndex(m => m.id === (new URLSearchParams(location.search).get('t') || store.get('wl-theme'))));
-const accentOf = i => store.get('wl-accent-' + META[i].id) || META[i].accent;
+const firstId = QS.get('t') || store.get('wl-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'den' : 'noch');
+let cur = Math.max(0, META.findIndex(m => m.id === firstId));
+const akey = i => 'wl-accent-' + (META[i].group || META[i].id);
+const accentOf = i => store.get(akey(i)) || META[i].accent;
+/* цвет бренда из бота: ?a=2563EB */
+if (/^[0-9a-f]{6}$/i.test(QS.get('a') || '')) store.set(akey(cur), '#' + QS.get('a').toUpperCase());
 const bgOf = i => META[i].bg || accentOf(i);
 /* токены темы для общих экранов разделов */
 function onAcc(hex) { const h = hex.replace('#', ''); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150 ? '#111111' : '#FFFFFF'; }
@@ -4257,7 +4413,7 @@ function applyTokens(i) {
   st.setProperty('--s-acc', a); st.setProperty('--s-on-acc', onAcc(a));
   for (const k in t) st.setProperty('--s-' + k, k === 'bg' && t[k] === 'acc' ? a : t[k]);
 }
-if (new URLSearchParams(location.search).get('t')) store.set('wl-theme', META[cur].id);  // выбор из бота запоминаем
+if (QS.get('t')) store.set('wl-theme', META[cur].id);  // выбор из бота запоминаем
 
 function paint() {
   const m = META[cur];
@@ -4267,7 +4423,6 @@ function paint() {
   const frag = document.createDocumentFragment();
   document.getElementById('tpl-' + m.id).content.childNodes.forEach(n => walk(n, c.renderVals(), frag));
   app.replaceChildren(frag);
-  app.querySelector('[data-ver]')?.addEventListener('click', openSheet);
   applyTokens(cur); window.WL_BRAND = m.brand;
   document.documentElement.style.background = document.body.style.background = bgOf(cur);
   const tg = window.Telegram?.WebApp;
@@ -4290,34 +4445,13 @@ function splash(i, ms) {
   spT = setTimeout(hide, ms);
 }
 
-function setTheme(i) { window.WL_closeAll && window.WL_closeAll(); cur = i; store.set('wl-theme', META[i].id); const u = new URL(location.href); u.searchParams.set('t', META[i].id); history.replaceState(null, '', u); paint(); }
-function setAccent(c) { store.set('wl-accent-' + META[cur].id, c); paint(); }
 function haptic() { try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch (e) {} }
-
-function openSheet() {
-  document.querySelector('.wl-tip')?.remove(); store.set('wl-tip', '1');
-  const s = document.createElement('div'); s.className = 'wl-s';
-  const draw = () => {
-    s.innerHTML = '<div class="wl-x" role="dialog" aria-label="Дизайн"><div class="wl-h"><h3>Дизайн</h3><button class="wl-c" type="button" aria-label="Закрыть">✕</button></div>'
-      + '<p class="wl-p">8 тем на одном каркасе. Выбор запоминается</p>'
-      + META.map((m, i) => '<button class="wl-it' + (i === cur ? ' on' : '') + '" type="button" data-i="' + i + '"><i></i><span style="flex:1"><b>' + (i + 1) + '. ' + m.title + '</b><small><b class="wl-bn">' + m.brand.name + '</b> · ' + m.sub + '</small></span><span class="wl-lg" style="--s-acc:' + accentOf(i) + ';background:' + bgOf(i) + '">' + m.brand.svg + '</span></button>').join('')
-      + '<div class="wl-sec">Цвет бренда · ' + META[cur].title + '</div><div class="wl-sw">'
-      + META[cur].options.map(c => '<button type="button" aria-label="Цвет ' + c + '" data-c="' + c + '" class="' + (c.toLowerCase() === accentOf(cur).toLowerCase() ? 'on' : '') + '" style="background:' + c + '"></button>').join('')
-      + '</div></div>';
-  };
-  draw();
-  s.addEventListener('click', e => {
-    if (e.target === s || e.target.closest('.wl-c')) { s.remove(); return; }
-    const it = e.target.closest('[data-i]'); if (it) { haptic(); if (+it.dataset.i === cur) { s.remove(); return; } s.remove(); splash(+it.dataset.i, 1000); setTheme(+it.dataset.i); return; }
-    const sw = e.target.closest('[data-c]'); if (sw) { haptic(); setAccent(sw.dataset.c); draw(); }
-  });
-  document.body.appendChild(s);
-}
 
 function fitVh() { const h = window.Telegram?.WebApp?.viewportStableHeight; document.documentElement.style.setProperty('--vh', h ? h + 'px' : window.innerHeight + 'px'); }
 /* кнопки главной ведут в общие разделы */
 app.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.matches('[data-ver]')) return;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('[data-prof]')) { haptic(); window.WL_open('profile'); return; }
   const t = b.textContent.replace(/\s+/g, ' ').trim();
   const to = /скан/i.test(t) ? 'qr' : /пополн|ввод/i.test(t) ? 'deposit' : /вывест|вывод/i.test(t) ? 'withdraw' : /карт/i.test(t) ? 'cards' : null;
   if (to) { haptic(); window.WL_open(to); }
@@ -4325,10 +4459,6 @@ app.addEventListener('click', e => {
 fitVh(); addEventListener('resize', fitVh);
 splash(cur, 1300);
 paint();
-if (!store.get('wl-tip')) setTimeout(() => {
-  const t = document.createElement('div'); t.className = 'wl-tip'; t.textContent = 'Жми сюда, чтобы сменить дизайн и цвет';
-  document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
-}, QS.get('s') === '0' ? 0 : 1400);
 /* Telegram SDK - после показа страницы, не перед ней */
 addEventListener('load', () => {
   const sc = document.createElement('script'); sc.src = 'https://telegram.org/js/telegram-web-app.js';
