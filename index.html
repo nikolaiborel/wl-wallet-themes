@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -129,14 +129,15 @@ button{font:inherit;cursor:pointer}
 @keyframes sp-pulse{from{transform:scale(.8);opacity:.55}to{transform:scale(1.25);opacity:.95}}
 @keyframes sp-pop{from{transform:scale(.4);opacity:0}}
 
-/* 9 Рынок: мягкий свет, график рисуется */
-.sp-rynok{background:radial-gradient(90% 60% at 50% 38%,color-mix(in srgb,var(--a) 28%,var(--bg)),var(--bg) 70%)}
-.sp-rynok svg{width:220px;height:96px;overflow:visible}
-.sp-rynok .ln{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px var(--a));animation:sp-draw .85s cubic-bezier(.5,0,.3,1) forwards}
-.sp-rynok .ar{fill:var(--a);opacity:.16;animation:sp-in .4s .6s both}
-.sp-rynok .dt{fill:#F4F1EA;stroke:var(--a);stroke-width:3;transform-origin:212px 12px;animation:sp-pop .35s .8s both}
-.sp-rynok p{margin:0;color:#F4F1EA;font:600 30px/1 Lora,Georgia,serif;animation:sp-up .5s .2s both}
-.sp-rynok .k{color:#F4F1EA;font-family:Inter,system-ui,sans-serif}
+/* 9 Shirota: чёрная карта, по ней пробегает лаймовый свет */
+.sp-rynok{background:#0B0B0C}
+.sp-rynok .cd{position:relative;width:250px;height:156px;border-radius:18px;overflow:hidden;background:#141516 url(assets/t-lime.webp) center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.6);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;animation:sp-card2 .7s cubic-bezier(.2,.9,.25,1.05) both}
+.sp-rynok .cd i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sp-shine .9s .5s ease-in-out both}
+.sp-rynok .cd b{position:relative;font:500 16px/1 Inter,system-ui,sans-serif;color:#F2F2F2}
+.sp-rynok .cd span{position:relative;font:500 16px/1 Inter,system-ui,sans-serif;color:#F2F2F2;letter-spacing:.08em}
+.sp-rynok p{margin:0;color:var(--a);font:800 26px/1 Inter,system-ui,sans-serif;animation:sp-up .5s .4s both}
+@keyframes sp-card2{from{transform:translateY(40px) scale(.94);opacity:0}}
+@keyframes sp-shine{to{transform:translateX(120%)}}
 
 @media (prefers-reduced-motion:reduce){.sp *,.sp *:before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
@@ -351,6 +352,10 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 .ss .ss-bento i svg{width:56%;height:56%;fill:var(--f,#000);stroke:none}
 .ss-bento i.big{border-radius:22%}
 .ss .ss-bento i.big svg{width:54%;height:54%}
+
+/* Shirota: карты из тёмной фактуры с росчерком, оттенок цвета бренда только в фоне */
+html[data-theme=rynok] .ss-cardv:not(.us):not(.ph),html[data-theme=rynok] .ss-vc.a{background:linear-gradient(var(--s-acc),var(--s-acc)),#141516 url(assets/t-lime.webp) center/cover;background-blend-mode:color,normal}
+.ss-cardv .num{white-space:nowrap;font-size:17px;letter-spacing:.1em}
 
 </style>
 </head>
@@ -1115,102 +1120,110 @@ button.ss-row:active{background:color-mix(in srgb,var(--s-cfg) 5%,transparent)}
 </div>
 
 </div></template>
-<template id="tpl-rynok"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: radial-gradient(130% 70% at 50% 0%, #3B4A40 0%, #1A1F1C 55%, #121513 100%); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
-
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 14px">
-  <div style="display: flex; align-items: center; gap: 10px">
-    <div style="width: 36px; height: 36px; flex: none"><div style="width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)"><img src="assets/m-shirota.webp" alt="" style="width:100%;height:100%;display:block;object-fit:contain"></div></div>
-    <div style="font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 600">Shirota</div>
-  </div>
-  <button aria-label="Профиль" data-prof="1" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
-  </button>
-</div>
+<template id="tpl-rynok"><div style="width: 100%; height: var(--vh, 100dvh); box-sizing: border-box; background: #0B0B0C; color: #F2F2F2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
 <div style="flex-grow: 1; min-height: 0; padding: 0 16px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch">
 
 <sc-if value="{{ isWallet }}" hint-placeholder-val="{{ true }}">
-  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 20px 18px 18px">
-    <div style="font-size: 13px; color: #5C635F">Общий баланс</div>
-    <div style="font-family: Lora, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.5px; margin-top: 4px">$1 246.83</div>
-    <div style="font-size: 13px; font-weight: 500; color: {{accent}}; margin-top: 2px">≈ 100 993 ₽</div>
-    <svg width="100%" height="110" viewBox="0 0 320 110" preserveAspectRatio="none" fill="none" aria-hidden="true" style="display: block; margin-top: 12px">
-      <path d="M0 92 L18 86 L34 90 L52 78 L70 82 L88 70 L104 74 L122 60 L140 66 L156 52 L174 58 L190 40 L208 48 L224 34 L242 42 L258 26 L276 32 L294 18 L310 22 L320 14" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round"></path>
-      <circle cx="320" cy="14" r="4" fill="{{accent}}"></circle>
-    </svg>
-    <div style="display: flex; gap: 6px; margin-top: 10px">
-      <span style="padding: 5px 12px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; font-size: 12px; font-weight: 600">День</span>
-      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Неделя</span>
-      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Месяц</span>
-      <span style="padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #5C635F">Год</span>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 18px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button aria-label="Профиль" data-prof="1" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background: #1C1D1F; color: #F2F2F2; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+      </button>
+      <div data-hello="1" style="font-size: 19px; font-weight: 600">Привет!</div>
     </div>
-    <div style="font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 600; margin: 18px 0 4px">Активы</div>
-    <sc-for list="{{ coins }}" as="c" hint-placeholder-count="4">
-      <div style="display: flex; align-items: center; gap: 12px; height: 48px; margin: {{c.margin}}; padding: {{c.pad}}; background: {{c.bg}}; border-radius: 14px; box-shadow: {{c.shadow}}">
-        <div aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{c.dot}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{c.glyph}}</div>
-        <div style="flex-grow: 1; font-size: 14px; font-weight: 600">{{c.sym}}</div>
-        <div style="font-size: 14px; color: #3A403C">{{c.amount}}</div>
-        <div style="min-width: 78px; text-align: center; padding: 4px 8px; border-radius: 8px; background: {{c.badgeBg}}; color: {{c.badgeFg}}; font-size: 12px; font-weight: 600">{{c.usd}}</div>
+    <button data-go="history" aria-label="История" style="width: 42px; height: 42px; border-radius: 21px; border: 0; background: transparent; color: #F2F2F2; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+    </button>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px">
+    <div style="font-size: 42px; font-weight: 800; letter-spacing: -1.4px; line-height: 1">$1 246.83</div>
+    <div style="padding: 6px 10px; border-radius: 12px; background: {{accent}}; color: #0B0B0C; font-size: 14px; font-weight: 800">≈ 100 993 ₽</div>
+  </div>
+
+  <div style="position: relative; margin-top: 22px; height: 186px; border-radius: 20px; background: #141516 url(assets/t-lime.webp) center/cover; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.5)">
+    <div style="position: absolute; inset: 0; background: {{accentWash}}; mix-blend-mode: color"></div>
+    <div style="position: relative; height: 100%; box-sizing: border-box; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div style="display: flex; align-items: center; gap: 9px">
+          <div style="width: 26px; height: 26px; flex: none"><div style="width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, #34363b, #0c0d0f);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)"><img src="assets/m-shirota.webp" alt="" style="width:100%;height:100%;display:block;object-fit:contain"></div></div>
+          <div style="font-size: 18px; font-weight: 500">Shirota</div>
+        </div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"></path></svg>
       </div>
-    </sc-for>
+      <div style="font-size: 19px; font-weight: 500; letter-spacing: 1.5px">•••• 4242</div>
+    </div>
   </div>
-  <div style="display: flex; height: 52px; margin-top: 14px; border-radius: 26px; overflow: hidden">
-    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Пополнить</button>
-    <div aria-hidden="true" style="width: 2px; background: #121513"></div>
-    <button style="flex: 1; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Карты</button>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 22px">
+    <button style="border: 0; background: transparent; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500">
+      <span style="width: 58px; height: 58px; border-radius: 29px; background: #1C1D1F; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      Пополнить
+    </button>
+    <button style="border: 0; background: transparent; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500">
+      <span style="width: 58px; height: 58px; border-radius: 29px; background: #1C1D1F; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
+      Вывести
+    </button>
+    <button data-go="qr" style="border: 0; background: transparent; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500">
+      <span style="width: 58px; height: 58px; border-radius: 29px; background: #1C1D1F; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg></span>
+      Оплатить
+    </button>
+    <button style="border: 0; background: transparent; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500">
+      <span style="width: 58px; height: 58px; border-radius: 29px; background: #1C1D1F; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg></span>
+      Карты
+    </button>
   </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 26px 2px 10px">
+    <div style="font-size: 22px; font-weight: 700">Активы</div>
+    <button data-go="history" style="border: 0; background: transparent; color: {{accent}}; font-size: 14px; font-weight: 600; padding: 0">См. всё ›</button>
+  </div>
+  <sc-for list="{{ coins }}" as="c">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px; background: #161718">
+      <div style="width: 42px; height: 42px; border-radius: 21px; background: {{c.bg}}; color: {{c.fg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">{{c.glyph}}</div>
+      <div style="flex: 1"><div style="font-weight: 600; font-size: 16px">{{c.sym}}</div><div style="font-size: 13px; color: #8B8B90">{{c.name}}</div></div>
+      <div style="text-align: right"><div style="font-weight: 600; font-size: 15px">{{c.amount}}</div><div style="font-size: 13px; color: #8B8B90">{{c.usd}}</div></div>
+    </div>
+  </sc-for>
 </sc-if>
 
 <sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
-  <div style="font-family: Lora, Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1.15; text-align: center; padding: 6px 10px 18px">Платите по QR<br>с баланса USDT</div>
-  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 18px">
-    <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #DDE1DE">
-      <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: #141816; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">QR</span>
-      <span style="font-size: 14px; font-weight: 600">СБП · любой магазин</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 14px 0 10px"><span style="color: #5C635F">Шаг 1</span><span>Отсканируйте код</span></div>
-    <div style="display: flex; justify-content: space-between; align-items: center; height: 52px; margin: 0 -30px; padding: 0 30px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); font-size: 15px; font-weight: 600"><span>Шаг 2</span><span>Сверьте сумму</span></div>
-    <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 14px 0 6px"><span style="color: #5C635F">Шаг 3</span><span>Статус придёт в бот</span></div>
-    <div style="font-size: 12px; color: #5C635F; margin-top: 10px; line-height: 1.5">USDT спишется по курсу, который вы видите на экране перед оплатой</div>
-    <div style="margin-top: 18px; height: 120px; border-radius: 18px; background: #141816; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
-      <button style="border: 0; background: {{accent}}; color: #FFFFFF; height: 48px; padding: 0 28px; border-radius: 24px; font-size: 15px; font-weight: 600">Сканировать QR</button>
-    </div>
+  <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.6px; padding: 22px 2px 6px">Оплата по QR</div>
+  <div style="font-size: 15px; color: #8B8B90; padding: 0 2px 18px">В 19 странах: сумма в местной валюте, списание в USDT</div>
+  <div style="height: 230px; border-radius: 20px; background: #161718; display: flex; align-items: center; justify-content: center">
+    <svg width="130" height="130" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+      <path d="M4 34V12a8 8 0 0 1 8-8h22M116 4h22a8 8 0 0 1 8 8v22M146 116v22a8 8 0 0 1-8 8h-22M34 146H12a8 8 0 0 1-8-8v-22" stroke="{{accent}}" stroke-width="5" stroke-linecap="round"></path>
+      <g stroke="#F2F2F2" stroke-width="5" stroke-linejoin="round"><rect x="36" y="36" width="28" height="28" rx="4"></rect><rect x="86" y="36" width="28" height="28" rx="4"></rect><rect x="36" y="86" width="28" height="28" rx="4"></rect></g>
+      <path d="M86 86h10v10M114 86v28H86M100 100v14" stroke="#F2F2F2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
   </div>
+  <div style="display: flex; justify-content: space-between; padding: 18px 18px; margin-top: 10px; border-radius: 16px; background: #161718; font-size: 15px">
+    <span style="color: #8B8B90">Курс</span><span style="font-weight: 600">фиксируем до оплаты</span>
+  </div>
+  <button style="width: 100%; height: 58px; margin-top: 16px; border: 0; border-radius: 18px; background: {{accent}}; color: #0B0B0C; font-size: 17px; font-weight: 700">Сканировать QR</button>
 </sc-if>
 
 <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
-  <div style="font-family: Lora, Georgia, serif; font-size: 30px; font-weight: 500; padding: 6px 4px 16px">Сервисы</div>
-  <div style="background: #F4F5F3; color: #141816; border-radius: 24px; padding: 14px 18px 18px">
-    <sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
-      <div style="display: flex; align-items: center; gap: 12px; height: 56px; margin: {{s.margin}}; padding: {{s.pad}}; background: {{s.bg}}; border-radius: 14px; box-shadow: {{s.shadow}}">
-        <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: #141816; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{s.mark}}</span>
-        <span style="flex-grow: 1"><span style="display: block; font-size: 15px; font-weight: 600">{{s.title}}</span><span style="display: block; font-size: 12px; color: #5C635F">{{s.sub}}</span></span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
-      </div>
-    </sc-for>
-    <div style="font-family: Lora, Georgia, serif; font-size: 18px; font-weight: 600; margin: 18px 0 10px">Telegram и защита</div>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 20px">★</span><span><span style="display: block; font-size: 14px; font-weight: 600">Stars</span><span style="display: block; font-size: 11px; color: #5C635F">себе или другу</span></span></button>
-      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 16px; font-weight: 700">P</span><span><span style="display: block; font-size: 14px; font-weight: 600">Premium</span><span style="display: block; font-size: 11px; color: #5C635F">3, 6, 12 мес.</span></span></button>
-      <button style="height: 104px; border: 0; border-radius: 16px; background: #FFFFFF; color: #141816; padding: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between"><span aria-hidden="true" style="font-size: 12px; font-weight: 700">AML</span><span><span style="display: block; font-size: 14px; font-weight: 600">Проверка</span><span style="display: block; font-size: 11px; color: #5C635F">адрес до сделки</span></span></button>
-    </div>
-  </div>
+  <div style="font-size: 32px; font-weight: 800; padding: 22px 2px">Сервисы</div>
 </sc-if>
 
 </div>
 
-<div style="padding: 12px 16px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
-  <button onClick="{{ goWallet }}" style="height: 56px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"></path><path d="M15 7h5v5"></path></svg>
-    Кошелёк
+<div style="background: #111213; padding: 8px 8px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+  <button onClick="{{ goWallet }}" style="height: 52px; border: 0; background: transparent; color: {{walletColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"></path></svg>
+    Главная
   </button>
-  <button onClick="{{ goQr }}" style="height: 56px; border: 0; background: transparent; color: {{qrColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
-    Оплата QR
+  <button data-go="cards" style="height: 52px; border: 0; background: transparent; color: #8B8B90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg>
+    Карта
   </button>
-  <button onClick="{{ goServices }}" style="height: 56px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
+  <button onClick="{{ goQr }}" aria-label="Оплата по QR" style="height: 52px; border: 0; background: transparent; color: {{qrColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2M20 14v6h-6"></path></svg>
+    QR
+  </button>
+  <button onClick="{{ goServices }}" style="height: 52px; border: 0; background: transparent; color: {{servicesColor}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>
     Сервисы
   </button>
 </div>
@@ -4280,43 +4293,33 @@ class Component extends DCLogic {
   renderVals() {
     const screen = (this.state && this.state.screen) || 'wallet';
     const go = (s) => () => this.setState({ screen: s });
-    const accent = this.props.accent ?? '#1E8A56';
-    const lift = (on) => on
-      ? { margin: '4px -28px', pad: '0 28px', bg: '#FFFFFF', shadow: '0 10px 30px rgba(0,0,0,0.18)' }
-      : { margin: '0', pad: '0', bg: 'transparent', shadow: 'none' };
-    const coins = [
-      { sym: 'USDT', glyph: '₮', dot: '#26A17B', fg: '#FFFFFF', amount: '1 000', usd: '$1 000.00', has: true },
-      { sym: 'TRX', glyph: 'T', dot: '#EB0029', fg: '#FFFFFF', amount: '750', usd: '$246.83', has: true },
-      { sym: 'BNB', glyph: 'B', dot: '#F3BA2F', fg: '#141816', amount: '0', usd: '$0.00', has: false },
-      { sym: 'ETH', glyph: 'Ξ', dot: '#627EEA', fg: '#FFFFFF', amount: '0', usd: '$0.00', has: false }
-    ];
-    const services = [
-      { mark: 'Ч', title: 'Чеки', sub: 'деньги одной ссылкой' },
-      { mark: '@', title: 'Перевод по @нику', sub: 'мгновенно, без комиссии' },
-      { mark: 'QR', title: 'Оплата по QR', sub: 'СБП с баланса USDT' }
-    ];
-    const col = (id) => screen === id ? '#FFFFFF' : '#9AA39D';
+    const accent = this.props.accent ?? '#C6F432';
+    const off = '#8B8B90';
     return {
       accent,
+      accentWash: accent.toUpperCase() === '#C6F432' ? 'transparent' : accent,
       isWallet: screen === 'wallet',
       isQr: screen === 'qr',
       isServices: screen === 'services',
       goWallet: go('wallet'),
       goQr: go('qr'),
       goServices: () => window.WL_open('services'),
-      walletColor: col('wallet'),
-      qrColor: col('qr'),
-      servicesColor: col('services'),
-      coins: coins.map((c, i) => ({ ...c, ...lift(i === 0), badgeBg: c.has ? accent : '#E3E6E4', badgeFg: c.has ? '#FFFFFF' : '#3A403C' })),
-      services: services.map((s, i) => ({ ...s, ...lift(i === 0) }))
+      walletColor: screen === 'wallet' ? accent : off,
+      qrColor: screen === 'qr' ? accent : off,
+      servicesColor: screen === 'services' ? accent : off,
+      coins: [
+        { sym: 'USDT', name: 'Tether', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', amount: '1 000.00 USDT', usd: '$1 000.00' },
+        { sym: 'TRX', name: 'Tron', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', amount: '750.00 TRX', usd: '$246.83' },
+        { sym: 'BTC', name: 'Bitcoin', glyph: '₿', bg: '#F7931A', fg: '#FFFFFF', amount: '0.0000 BTC', usd: '$0.00' }
+      ]
     };
   }
 }
 
  return Component; })()
 ];
-const META = [{"id": "noch", "title": "Vezde", "sub": "строгий банковский, тёмный режим", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 22%, #17171D)", "ico-fg": "color-mix(in srgb, var(--s-acc) 55%, #fff)", "dw": "700", "bg": "#0B0B0F", "fg": "#F4F4F6", "mut": "#8C8C99", "card": "#17171D", "cfg": "#F4F4F6", "cmut": "#8C8C99", "line": "rgba(255,255,255,.07)", "r": "20px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#17171D", "ffg": "#F4F4F6", "fbd": "1px solid rgba(255,255,255,.09)"}, "brand": {"name": "Vezde", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": "dn"}, {"id": "den", "title": "Vezde", "sub": "строгий банковский, светлый режим", "bg": "#F4F4F1", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "1px solid #E6E6E0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "#F1F1EC", "ico-fg": "#111114", "dw": "700", "bg": "#F4F4F1", "fg": "#111114", "mut": "#6B6B70", "card": "#FFFFFF", "cfg": "#111114", "cmut": "#6B6B70", "line": "rgba(17,17,20,.07)", "r": "18px", "br": "14px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111114", "fbd": "1px solid #D6D6CF"}, "brand": {"name": "Vezde", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": "dn"}, {"id": "vitrina", "title": "Ubiko", "sub": "светлые плитки и объёмные глянцевые иконки", "bg": "#FFFFFF", "accent": "#3D7BFF", "options": ["#3D7BFF", "#FF7A1A", "#1FAE6B", "#7B61FF"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "#141414", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "#FFFFFF", "ico-fg": "var(--s-acc)", "dw": "500", "bg": "#FFFFFF", "fg": "#141414", "mut": "#7A7A7A", "card": "#F2F2F2", "cfg": "#141414", "cmut": "#7A7A7A", "line": "rgba(0,0,0,.06)", "r": "24px", "br": "999px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#F2F2F2", "ffg": "#141414", "fbd": "0"}, "brand": {"name": "Ubiko", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-ubiko.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "seif", "title": "Seyf", "sub": "кошелёк-хранилище: сталь, штурвал, ячейки", "bg": "#131416", "accent": "#C9A227", "options": ["#C9A227", "#3FA9F5", "#2FBF71", "#E5484D"], "tok": {"bd": "1px solid #232529", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "transparent", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#0F1012", "fg": "#ECEDEF", "mut": "#6E7177", "card": "#16171A", "cfg": "#ECEDEF", "cmut": "#6E7177", "line": "#1F2124", "r": "14px", "br": "12px", "font": "Manrope, system-ui, sans-serif", "disp": "Manrope, system-ui, sans-serif", "field": "#16171A", "ffg": "#ECEDEF", "fbd": "1px solid #2A2C30"}, "brand": {"name": "Seyf", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:#1A1B1E;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/s-wheel.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "tropiki", "title": "Polmira", "sub": "тёплый и мягкий, про путешествия", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"], "tok": {"bd": "0", "sh": "0 6px 20px rgba(31,42,40,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F3ECE0", "fg": "#1F2A28", "mut": "#6E6A60", "card": "#FFF9F0", "cfg": "#1F2A28", "cmut": "#6E6A60", "line": "rgba(31,42,40,.08)", "r": "24px", "br": "999px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFF9F0", "ffg": "#1F2A28", "fbd": "1px solid rgba(31,42,40,.12)"}, "brand": {"name": "Polmira", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-polmira.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "tush", "title": "Kurs", "sub": "насыщенный синий, карта и круглые кнопки", "bg": null, "accent": "#1F3DFF", "options": ["#1F3DFF", "#6A3DFF", "#0E9F6E", "#141414"], "tok": {"bd": "0", "sh": "0 4px 16px rgba(20,20,60,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 10%, #fff)", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F4F5FA", "fg": "#141414", "mut": "#7C7C86", "card": "#FFFFFF", "cfg": "#141414", "cmut": "#7C7C86", "line": "#F0F0F3", "r": "20px", "br": "16px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#141414", "fbd": "1px solid #E6E6EC"}, "brand": {"name": "Kurs", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-kurs.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "siyanie", "title": "Sfera", "sub": "серебро, белые плитки и светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(30,35,50,.07)", "up": "none", "btn-bg": "#121216", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#ECEDF0", "fg": "#121216", "mut": "#6C6F7A", "card": "#FFFFFF", "cfg": "#121216", "cmut": "#6C6F7A", "line": "rgba(18,18,22,.06)", "r": "22px", "br": "16px", "font": "Montserrat, system-ui, sans-serif", "disp": "Montserrat, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#121216", "fbd": "1px solid rgba(18,18,22,.08)"}, "brand": {"name": "Sfera", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-sfera.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "rynok", "title": "Shirota", "sub": "тёмный, с графиком и заголовками с засечками", "bg": "#1A1F1C", "accent": "#1E8A56", "options": ["#1E8A56", "#2D5BD7", "#B5532A", "#6C4BC4"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, #F4F1EA)", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#1A1F1C", "fg": "#F4F1EA", "mut": "rgba(244,241,234,.6)", "card": "#F4F1EA", "cfg": "#1A1F1C", "cmut": "#6B6E68", "line": "rgba(26,31,28,.1)", "r": "20px", "br": "14px", "font": "Inter, system-ui, sans-serif", "disp": "Lora, Georgia, serif", "field": "#242A26", "ffg": "#F4F1EA", "fbd": "1px solid rgba(244,241,234,.1)"}, "brand": {"name": "Shirota", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-shirota.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}];
-const SPL = {"noch": "<div class=\"m\"><i></i><b><span style=\"width:38px;height:38px;display:block\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></span></b></div><p>Vezde</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div style=\"width:60px;height:60px;animation:sp-up .5s both\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></div><div class=\"w\"><span>Vezde</span></div><div class=\"bar\"><i></i></div>", "posadka": "<div class=\"tk\"><div class=\"hd\">ПОСАДОЧНЫЙ ТАЛОН</div><div class=\"rt\"><b>USDT</b><i><svg viewBox=\"0 0 24 24\"><path d=\"M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></i><b>ВЕЗДЕ</b></div><div class=\"cut\"></div><div class=\"nm\">Tuda</div><div class=\"bc\"></div></div><div class=\"k\">ПОСАДКА ОТКРЫТА</div>", "seif": "<img class=\"wh\" src=\"assets/s-wheel.webp\" alt=\"\"><p>Seyf</p>", "vitrina": "<div class=\"mk\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-ubiko.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></div><p>Ubiko</p><div class=\"tl\"><img src=\"assets/i-qr.webp\" alt=\"\"><img src=\"assets/i-card.webp\" alt=\"\"><img src=\"assets/i-coin.webp\" alt=\"\"></div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Polmira</p>", "plakat": "<b style=\"--r:-5deg;--d:0s\">KRUGOM!</b><b style=\"--r:3deg;--d:.13s\">КОШЕЛЁК</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<div class=\"cd\"><div class=\"sh\"></div><b>Kurs</b><i></i><span>•••• 4242</span></div><p>Kurs</p>", "siyanie": "<div class=\"o\"><i></i></div><p>Sfera</p>", "rynok": "<svg viewBox=\"0 0 220 96\" aria-hidden=\"true\"><path class=\"ar\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12 L212 96 L4 96 Z\"/><path class=\"ln\" pathLength=\"1\" d=\"M4 84 L34 70 L58 76 L86 52 L112 60 L140 34 L166 42 L190 22 L212 12\"/><circle class=\"dt\" cx=\"212\" cy=\"12\" r=\"6\"/></svg><p>Shirota</p><div class=\"k\">ОТКРЫВАЕМ</div>"};
+const META = [{"id": "noch", "title": "Vezde", "sub": "строгий банковский, тёмный режим", "bg": "#0B0B0F", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 22%, #17171D)", "ico-fg": "color-mix(in srgb, var(--s-acc) 55%, #fff)", "dw": "700", "bg": "#0B0B0F", "fg": "#F4F4F6", "mut": "#8C8C99", "card": "#17171D", "cfg": "#F4F4F6", "cmut": "#8C8C99", "line": "rgba(255,255,255,.07)", "r": "20px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#17171D", "ffg": "#F4F4F6", "fbd": "1px solid rgba(255,255,255,.09)"}, "brand": {"name": "Vezde", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": "dn"}, {"id": "den", "title": "Vezde", "sub": "строгий банковский, светлый режим", "bg": "#F4F4F1", "accent": "#2563EB", "options": ["#2563EB", "#7C3AED", "#0F766E", "#DC2626"], "tok": {"bd": "1px solid #E6E6E0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "#F1F1EC", "ico-fg": "#111114", "dw": "700", "bg": "#F4F4F1", "fg": "#111114", "mut": "#6B6B70", "card": "#FFFFFF", "cfg": "#111114", "cmut": "#6B6B70", "line": "rgba(17,17,20,.07)", "r": "18px", "br": "14px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#111114", "fbd": "1px solid #D6D6CF"}, "brand": {"name": "Vezde", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": "dn"}, {"id": "vitrina", "title": "Ubiko", "sub": "светлые плитки и объёмные глянцевые иконки", "bg": "#FFFFFF", "accent": "#3D7BFF", "options": ["#3D7BFF", "#FF7A1A", "#1FAE6B", "#7B61FF"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "#141414", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "#FFFFFF", "ico-fg": "var(--s-acc)", "dw": "500", "bg": "#FFFFFF", "fg": "#141414", "mut": "#7A7A7A", "card": "#F2F2F2", "cfg": "#141414", "cmut": "#7A7A7A", "line": "rgba(0,0,0,.06)", "r": "24px", "br": "999px", "font": "'Golos Text', system-ui, sans-serif", "disp": "'Golos Text', system-ui, sans-serif", "field": "#F2F2F2", "ffg": "#141414", "fbd": "0"}, "brand": {"name": "Ubiko", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-ubiko.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "seif", "title": "Seyf", "sub": "кошелёк-хранилище: сталь, штурвал, ячейки", "bg": "#131416", "accent": "#C9A227", "options": ["#C9A227", "#3FA9F5", "#2FBF71", "#E5484D"], "tok": {"bd": "1px solid #232529", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "transparent", "ico-fg": "var(--s-acc)", "dw": "600", "bg": "#0F1012", "fg": "#ECEDEF", "mut": "#6E7177", "card": "#16171A", "cfg": "#ECEDEF", "cmut": "#6E7177", "line": "#1F2124", "r": "14px", "br": "12px", "font": "Manrope, system-ui, sans-serif", "disp": "Manrope, system-ui, sans-serif", "field": "#16171A", "ffg": "#ECEDEF", "fbd": "1px solid #2A2C30"}, "brand": {"name": "Seyf", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:#1A1B1E;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/s-wheel.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "tropiki", "title": "Polmira", "sub": "тёплый и мягкий, про путешествия", "bg": "#F3ECE0", "accent": "#0E7C7B", "options": ["#0E7C7B", "#B5432A", "#3D5A80", "#6B4E9B"], "tok": {"bd": "0", "sh": "0 6px 20px rgba(31,42,40,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F3ECE0", "fg": "#1F2A28", "mut": "#6E6A60", "card": "#FFF9F0", "cfg": "#1F2A28", "cmut": "#6E6A60", "line": "rgba(31,42,40,.08)", "r": "24px", "br": "999px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFF9F0", "ffg": "#1F2A28", "fbd": "1px solid rgba(31,42,40,.12)"}, "brand": {"name": "Polmira", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-polmira.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "tush", "title": "Kurs", "sub": "насыщенный синий, карта и круглые кнопки", "bg": null, "accent": "#1F3DFF", "options": ["#1F3DFF", "#6A3DFF", "#0E9F6E", "#141414"], "tok": {"bd": "0", "sh": "0 4px 16px rgba(20,20,60,.06)", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "var(--s-on-acc)", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 10%, #fff)", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#F4F5FA", "fg": "#141414", "mut": "#7C7C86", "card": "#FFFFFF", "cfg": "#141414", "cmut": "#7C7C86", "line": "#F0F0F3", "r": "20px", "br": "16px", "font": "Onest, system-ui, sans-serif", "disp": "Onest, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#141414", "fbd": "1px solid #E6E6EC"}, "brand": {"name": "Kurs", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-kurs.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "siyanie", "title": "Sfera", "sub": "серебро, белые плитки и светящийся шар", "bg": "#ECEDF0", "accent": "#FF4F1F", "options": ["#FF4F1F", "#8B5CFF", "#0FA3D6", "#E0247A"], "tok": {"bd": "0", "sh": "0 8px 24px rgba(30,35,50,.07)", "up": "none", "btn-bg": "#121216", "btn-fg": "#FFFFFF", "btn-bd": "0", "btn-sh": "none", "ico": "color-mix(in srgb, var(--s-acc) 16%, var(--s-card))", "ico-fg": "var(--s-acc)", "dw": "700", "bg": "#ECEDF0", "fg": "#121216", "mut": "#6C6F7A", "card": "#FFFFFF", "cfg": "#121216", "cmut": "#6C6F7A", "line": "rgba(18,18,22,.06)", "r": "22px", "br": "16px", "font": "Montserrat, system-ui, sans-serif", "disp": "Montserrat, system-ui, sans-serif", "field": "#FFFFFF", "ffg": "#121216", "fbd": "1px solid rgba(18,18,22,.08)"}, "brand": {"name": "Sfera", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-sfera.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}, {"id": "rynok", "title": "Shirota", "sub": "чёрный с неоновым лаймом и светящейся картой", "bg": "#0B0B0C", "accent": "#C6F432", "options": ["#C6F432", "#7CF0FF", "#FF8A3D", "#B69CFF"], "tok": {"bd": "0", "sh": "none", "up": "none", "btn-bg": "var(--s-acc)", "btn-fg": "#0B0B0C", "btn-bd": "0", "btn-sh": "none", "ico": "#1F2022", "ico-fg": "var(--s-acc)", "dw": "800", "bg": "#0B0B0C", "fg": "#F2F2F2", "mut": "#8B8B90", "card": "#161718", "cfg": "#F2F2F2", "cmut": "#8B8B90", "line": "#222326", "r": "18px", "br": "16px", "font": "Inter, system-ui, sans-serif", "disp": "Inter, system-ui, sans-serif", "field": "#161718", "ffg": "#F2F2F2", "fbd": "1px solid #26272A"}, "brand": {"name": "Shirota", "svg": "<div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, #34363b, #0c0d0f);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-shirota.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div>"}, "group": null}];
+const SPL = {"noch": "<div class=\"m\"><i></i><b><span style=\"width:38px;height:38px;display:block\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></span></b></div><p>Vezde</p><div class=\"k\">ЗАГРУЖАЕМ</div>", "den": "<div style=\"width:60px;height:60px;animation:sp-up .5s both\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-vezde.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></div><div class=\"w\"><span>Vezde</span></div><div class=\"bar\"><i></i></div>", "posadka": "<div class=\"tk\"><div class=\"hd\">ПОСАДОЧНЫЙ ТАЛОН</div><div class=\"rt\"><b>USDT</b><i><svg viewBox=\"0 0 24 24\"><path d=\"M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></i><b>ВЕЗДЕ</b></div><div class=\"cut\"></div><div class=\"nm\">Tuda</div><div class=\"bc\"></div></div><div class=\"k\">ПОСАДКА ОТКРЫТА</div>", "seif": "<img class=\"wh\" src=\"assets/s-wheel.webp\" alt=\"\"><p>Seyf</p>", "vitrina": "<div class=\"mk\"><div style=\"width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)\"><img src=\"assets/m-ubiko.webp\" alt=\"\" style=\"width:100%;height:100%;display:block;object-fit:contain\"></div></div><p>Ubiko</p><div class=\"tl\"><img src=\"assets/i-qr.webp\" alt=\"\"><img src=\"assets/i-card.webp\" alt=\"\"><img src=\"assets/i-coin.webp\" alt=\"\"></div>", "tropiki": "<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><defs><clipPath id=\"sp-c\"><circle cx=\"62\" cy=\"62\" r=\"58\"/></clipPath><clipPath id=\"sp-hz\"><rect x=\"0\" y=\"0\" width=\"124\" height=\"80\"/></clipPath></defs><g clip-path=\"url(#sp-c)\"><rect width=\"124\" height=\"124\" fill=\"#FBF6EC\"/><circle class=\"sun\" cx=\"62\" cy=\"64\" r=\"26\" clip-path=\"url(#sp-hz)\"/><path class=\"wv wv2\" d=\"M-40 78 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/><path class=\"wv\" d=\"M-40 87 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V130 H-40z\"/></g><circle cx=\"62\" cy=\"62\" r=\"58\" fill=\"none\" stroke=\"#1F2A28\" stroke-opacity=\".12\" stroke-width=\"1.5\"/></svg><p>Polmira</p>", "plakat": "<b style=\"--r:-5deg;--d:0s\">KRUGOM!</b><b style=\"--r:3deg;--d:.13s\">КОШЕЛЁК</b><b class=\"s\" style=\"--r:-2deg;--d:.28s\">ЗАГРУЖАЕМ</b>", "tush": "<div class=\"cd\"><div class=\"sh\"></div><b>Kurs</b><i></i><span>•••• 4242</span></div><p>Kurs</p>", "siyanie": "<div class=\"o\"><i></i></div><p>Sfera</p>", "rynok": "<div class=\"cd\"><i></i><b>Shirota</b><span>•••• 4242</span></div><p>Shirota</p>"};
 
 function look(scope, path) {
   path = path.trim();
@@ -4363,7 +4366,7 @@ const bgOf = i => META[i].bg || accentOf(i);
 /* токены темы для общих экранов разделов */
 function onAcc(hex) { const h = hex.replace('#', ''); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150 ? '#111111' : '#FFFFFF'; }
 function applyTokens(i) {
-  const st = document.documentElement.style, t = META[i].tok, a = accentOf(i);
+  const st = document.documentElement.style, t = META[i].tok, a = accentOf(i); document.documentElement.dataset.theme = META[i].id;
   st.setProperty('--s-acc', a); st.setProperty('--s-on-acc', onAcc(a));
   for (const k in t) st.setProperty('--s-' + k, k === 'bg' && t[k] === 'acc' ? a : t[k]);
 }
