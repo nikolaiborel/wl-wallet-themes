@@ -1178,6 +1178,31 @@ html[data-theme=tush] .ss-m [data-list] .ss-row{background:#fff;border-radius:18
     <div style="font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-top: 4px">$1 246.83</div>
     <div style="font-size: 14px; font-weight: 500; color: #5F6068; margin-top: 2px">≈ 100 993 ₽</div>
   </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
+    <div style="grid-row: span 2; background: #FFFFFF; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+      <div style="align-self: flex-start; font-size: 13px; font-weight: 600">Состав</div>
+      <div aria-hidden="true" style="position: relative; width: 118px; height: 118px; border-radius: 59px; background: radial-gradient(circle at 34% 26%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 42%), conic-gradient(#26A17B 0 79.4%, #FFFFFF 79.4% 80.6%, #EB0029 80.6% 99.4%, #FFFFFF 99.4% 100%); box-shadow: 0 14px 30px rgba(38, 161, 123, 0.28)">
+        <div style="position: absolute; inset: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <div style="font-size: 18px; font-weight: 700; line-height: 1">2</div>
+          <div style="font-size: 10px; font-weight: 600; color: #5F6068; margin-top: 2px">монеты</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap">
+        <span style="display: flex; align-items: center; gap: 4px"><i style="flex: none; width: 8px; height: 8px; border-radius: 4px; background: #26A17B"></i>USDT 80%</span>
+        <span style="display: flex; align-items: center; gap: 4px"><i style="flex: none; width: 8px; height: 8px; border-radius: 4px; background: #EB0029"></i>TRX 20%</span>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 16px">
+      <div style="font-size: 12px; font-weight: 600; color: #5F6068">USDT</div>
+      <div style="font-size: 22px; font-weight: 700; margin-top: 4px">1 000</div>
+      <div style="font-size: 12px; font-weight: 500; color: #5F6068">$1 000.00</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 16px">
+      <div style="font-size: 12px; font-weight: 600; color: #5F6068">TRX</div>
+      <div style="font-size: 22px; font-weight: 700; margin-top: 4px">750</div>
+      <div style="font-size: 12px; font-weight: 500; color: #5F6068">$246.83</div>
+    </div>
+  </div>
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
     <button style="height: 72px; border: 0; border-radius: 22px; background: #FFFFFF; color: #121216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
@@ -1192,21 +1217,9 @@ html[data-theme=tush] .ss-m [data-list] .ss-row{background:#fff;border-radius:18
       Карты
     </button>
   </div>
-  <div style="background: #FFFFFF; border-radius: 22px; padding: 16px; margin-top: 12px">
-    <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <div style="font-size: 15px; font-weight: 700">Монеты в кошельке</div>
-      <div style="font-size: 12px; font-weight: 600; color: #5F6068">доля в балансе</div>
-    </div>
-    <div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 12px 0 6px; background: #ECEDF0">
-      <sc-for list="{{ coins }}" as="c"><div style="width: {{c.pct}}; background: {{c.bg}}"></div></sc-for>
-    </div>
-    <sc-for list="{{ coins }}" as="c">
-      <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #F1F2F5">
-        <div style="width: 38px; height: 38px; border-radius: 19px; background: {{c.bg}}; color: {{c.fg}}; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">{{c.glyph}}</div>
-        <div style="flex: 1"><div style="font-size: 15px; font-weight: 700">{{c.sym}}</div><div style="font-size: 12.5px; font-weight: 500; color: #5F6068">{{c.amount}}</div></div>
-        <div style="text-align: right"><div style="font-size: 15px; font-weight: 700">{{c.usd}}</div><div style="font-size: 12.5px; font-weight: 600; color: #5F6068">{{c.pct}}</div></div>
-      </div>
-    </sc-for>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 0 16px; height: 56px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 13px; font-weight: 600">BNB, ETH и ещё 3 монеты</span>
+    <span style="font-size: 13px; font-weight: 600; color: #5F6068">$0.00</span>
   </div>
 </sc-if>
 
@@ -4470,12 +4483,6 @@ class Component extends DCLogic {
       walletBg: w.bg, walletColor: w.color,
       qrBg: q.bg, qrColor: q.color,
       servicesBg: s.bg, servicesColor: s.color,
-      coins: [
-        { sym: 'USDT', glyph: '₮', bg: '#26A17B', fg: '#FFFFFF', amount: '1 000 USDT', usd: '$1 000.00', pct: '80%' },
-        { sym: 'TRX', glyph: 'T', bg: '#EB0029', fg: '#FFFFFF', amount: '750 TRX', usd: '$246.83', pct: '20%' },
-        { sym: 'BNB', glyph: 'B', bg: '#F3BA2F', fg: '#1A1A1A', amount: '0 BNB', usd: '$0.00', pct: '0%' },
-        { sym: 'ETH', glyph: 'Ξ', bg: '#627EEA', fg: '#FFFFFF', amount: '0 ETH', usd: '$0.00', pct: '0%' }
-      ],
       quick: [
         { mark: 'Ч', title: 'Чеки', bg: accent, fg: '#FFFFFF' },
         { mark: '@', title: 'Перевод', bg: '#2EC5FF', fg: '#121216' },
