@@ -30,7 +30,8 @@ button{font:inherit;cursor:pointer}
 .wl-it:hover{background:#f5f3ee} .wl-it.on{background:#f1ede4}
 .wl-it i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #c9c4b8;box-sizing:border-box}
 .wl-it.on i{border:6px solid #16130f}
-.wl-it em{flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.wl-lg{flex:none;width:44px;height:44px;padding:6px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);box-sizing:border-box}
+.wl-it small .wl-bn{display:inline;font-weight:600;color:#16130f}
 .wl-it b{display:block;font-weight:600} .wl-it small{display:block;font-size:12.5px;color:#6f6a62;margin-top:1px}
 .wl-sec{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#6f6a62;margin:14px 6px 8px}
 .wl-sw{display:flex;gap:12px;padding:0 6px}
@@ -4299,7 +4300,7 @@ function openSheet() {
   const draw = () => {
     s.innerHTML = '<div class="wl-x" role="dialog" aria-label="Дизайн"><div class="wl-h"><h3>Дизайн</h3><button class="wl-c" type="button" aria-label="Закрыть">✕</button></div>'
       + '<p class="wl-p">8 тем на одном каркасе. Выбор запоминается</p>'
-      + META.map((m, i) => '<button class="wl-it' + (i === cur ? ' on' : '') + '" type="button" data-i="' + i + '"><i></i><span style="flex:1"><b>' + (i + 1) + '. ' + m.title + '</b><small>' + m.sub + '</small></span><em style="background:' + bgOf(i) + '"></em></button>').join('')
+      + META.map((m, i) => '<button class="wl-it' + (i === cur ? ' on' : '') + '" type="button" data-i="' + i + '"><i></i><span style="flex:1"><b>' + (i + 1) + '. ' + m.title + '</b><small><b class="wl-bn">' + m.brand.name + '</b> · ' + m.sub + '</small></span><span class="wl-lg" style="--s-acc:' + accentOf(i) + ';background:' + bgOf(i) + '">' + m.brand.svg + '</span></button>').join('')
       + '<div class="wl-sec">Цвет бренда · ' + META[cur].title + '</div><div class="wl-sw">'
       + META[cur].options.map(c => '<button type="button" aria-label="Цвет ' + c + '" data-c="' + c + '" class="' + (c.toLowerCase() === accentOf(cur).toLowerCase() ? 'on' : '') + '" style="background:' + c + '"></button>').join('')
       + '</div></div>';
