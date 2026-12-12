@@ -1479,6 +1479,7 @@ const comps = {};
 let cur = Math.max(0, META.findIndex(m => m.id === (new URLSearchParams(location.search).get('t') || store.get('wl-theme'))));
 const accentOf = i => store.get('wl-accent-' + META[i].id) || META[i].accent;
 const bgOf = i => META[i].bg || accentOf(i);
+if (new URLSearchParams(location.search).get('t')) store.set('wl-theme', META[cur].id);  // выбор из бота запоминаем
 
 function paint() {
   const m = META[cur];
