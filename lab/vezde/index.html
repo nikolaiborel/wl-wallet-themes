@@ -3697,7 +3697,7 @@ function assets(d,title='Активы'){
 const date=at=>new Date(at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
 function entry(h){
  const i=({deposit:'incoming',card:'cards',qr:'qr',withdraw:'withdraw'})[h.kind];
- return `<button class="entry ${h.kind}" data-do="transaction" data-id="${esc(h.id)}"><span class="type">${icon(i)}</span><span class="space"><b>${esc(h.title)}</b><small>${date(h.at)} · ${esc(h.sub.split(' · ').at(-1))}</small></span><span class="value"><b>${mask((h.amount<0?'−':'+')+fmt(Math.abs(h.amount)))}</b><small>${h.asset}</small></span></button>`;
+ return `<button class="entry ${h.kind}" data-do="transaction" data-id="${esc(h.id)}"><span class="type">${icon(i)}</span><span class="space"><b>${esc(h.title)}</b><small>${date(h.at)} · ${hidden ? ({qr:'Оплата по QR',deposit:'Пополнение',withdraw:'Вывод',card:'Карта'})[h.kind] : esc(h.sub.split(' · ').at(-1))}</small></span><span class="value"><b>${mask((h.amount<0?'−':'+')+fmt(Math.abs(h.amount)))}</b><small>${h.asset}</small></span></button>`;
 }
 const historyBlock=(d,count=3)=>`<section class="recent"><div class="heading"><h2>Операции</h2><button data-do="history">Все ${icon('next')}</button></div><div class="list">${d.hist.slice(0,count).map(entry).join('')||'<p>Здесь появятся ваши операции</p>'}</div></section>`;
 const screen=(head,content,foot='')=>`<div class="feed">${head}${content}</div>${foot}`;
