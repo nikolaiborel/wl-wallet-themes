@@ -1000,8 +1000,8 @@ html[data-theme=rynok] .ss-btn{border-radius:18px}
     <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 12px; border-radius: 14px; background: {{coral}}; font-size: 15px; font-weight: 800">≈ 100 993 ₽</div>
   </div>
 
-  <div style="position: relative; margin: 20px 40px 0; aspect-ratio: 1.586; border-radius: 16px; background: #FFFFFF; color: #141414; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,40,0.28)">
-    <svg width="100%" height="100%" viewBox="0 0 320 150" preserveAspectRatio="none" style="position: absolute; inset: 0" aria-hidden="true"><path d="M205 0H320V90H262L230 150H150L205 40Z" fill="{{accent}}"></path><path d="M262 90H320V150H232Z" fill="{{accent}}" opacity="0.55"></path></svg>
+  <div style="position: relative; margin: 20px 40px 0; aspect-ratio: 1.586; border-radius: 16px; background: #FFFFFF; color: #141414; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,0.95), 0 22px 44px rgba(0,0,40,0.45)">
+    <svg width="100%" height="100%" viewBox="0 0 320 150" preserveAspectRatio="none" style="position: absolute; inset: 0" aria-hidden="true"><defs><linearGradient id="ku-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{accentDeep}}"></stop><stop offset="1" stop-color="{{accentDark}}"></stop></linearGradient></defs><path d="M205 0H320V90H262L230 150H150L205 40Z" fill="url(#ku-g)"></path><path d="M262 90H320V150H232Z" fill="{{coral}}"></path></svg>
     <div style="position: relative; padding: 16px 18px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
       <div style="display: flex; align-items: center; gap: 8px">
         <div style="width: 24px; height: 24px; flex: none"><div style="width:100%;height:100%;border-radius:26%;background:linear-gradient(150deg, color-mix(in srgb, var(--s-acc) 72%, #fff), var(--s-acc) 55%, color-mix(in srgb, var(--s-acc) 72%, #000));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 6px rgba(0,0,0,.12)"><img src="assets/m-kurs.webp" alt="" style="width:100%;height:100%;display:block;object-fit:contain"></div></div>
@@ -4348,6 +4348,8 @@ class Component extends DCLogic {
     return {
       accent,
       coral: '#FF4D5E',
+      accentDeep: 'color-mix(in srgb, ' + accent + ' 60%, #050A40)',
+      accentDark: 'color-mix(in srgb, ' + accent + ' 35%, #02041A)',
       isWallet: screen === 'wallet',
       isQr: screen === 'qr',
       isServices: screen === 'services',
